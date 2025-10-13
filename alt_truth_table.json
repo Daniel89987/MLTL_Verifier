@@ -1,0 +1,31 @@
+{
+  "formula": "G((update ∧ ¬◇[0,3] reddit_post) → missed_post)",
+  "delta": 3,
+  "truth_table": [
+    {
+      "description": "Violation - update with no Reddit posts but missed_post is false",
+      "timeline": [
+        {"time": 0, "update": true, "reddit_post": false, "missed_post": false},
+        {"time": 1, "update": false, "reddit_post": false, "missed_post": false},
+        {"time": 2, "update": false, "reddit_post": false, "missed_post": false}
+      ],
+      "expected_result": false
+    },
+    {
+      "description": "Valid - update with no Reddit posts, correctly flagged",
+      "timeline": [
+        {"time": 0, "update": true, "reddit_post": false, "missed_post": true},
+        {"time": 1, "update": false, "reddit_post": false, "missed_post": false}
+      ],
+      "expected_result": true
+    },
+    {
+      "description": "Valid - update with Reddit post, no missed_post requirement",
+      "timeline": [
+        {"time": 0, "update": true, "reddit_post": false, "missed_post": false},
+        {"time": 1, "update": false, "reddit_post": true, "missed_post": false}
+      ],
+      "expected_result": true
+    }
+  ]
+}

@@ -10,7 +10,7 @@ software_update_details = []
 
 reddit_post_details = []
 
-json_file = "truth_table.json"
+json_file = "alt_truth_table.json"
 
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
@@ -212,10 +212,83 @@ def temp_reddit_posts(name):
 #Evaluate Truth Table case by case 
 #TODO: Simplify this function
 #TODO: Create truth table for missed communication
+def verify_with_truth_table(actual_results, truth_table, delta, oper, formula):
+	print(f"Verifying against {len(truth_table)} test cases...")
+
+	# FIRST: Check if our ACTUAL DATA matches the truth table expectations
+	actual_pattern = analyze_actual_pattern(actual_results)
+	print(f"Actual data analysis:")
+	print(f"  - Updates with matches: {actual_pattern['updates_with_matches']}")
+	#print(f"  - Total matching posts: {actual_pattern['total_matching_posts']}")
+	print(f"  - Has violations: {actual_pattern['has_violations']}")
+
+	all_passed = True
+	passed_count = 0
+
+	for i, test_case in enumerate(truth_table):
+		expected_result = test_case["expected_result"]
+		test_timeline = test_case["timeline"]
+		description = test_case.get("description", f"Test case {i+1}")
+
+		# Evaluate this test case timeline
+		actual_result = evaluate_test_case(test_timeline, delta, oper, formula)
+
+		# CRITICAL FIX: Also check if this test case aligns with our REAL DATA pattern
+		test_expects_violations = (expected_result == False)
+		actual_has_violations = actual_pattern['has_violations']
+
+		# The test case should be consistent with our real data
+		theory_matches_reality = (test_expects_violations == actual_has_violations)
+
+		if actual_result == expected_result and theory_matches_reality:
+			print(f"Test {i+1}: {description} - PASS")
+			print(f"   Theory matches reality: {theory_matches_reality}")
+			passed_count += 1
+		else:
+			print(f"Test {i+1}: {description} - FAIL")
+			print(f"   Expected: {expected_result}, Got: {actual_result}")
+			print(f"   Theory matches reality: {theory_matches_reality}")
+
+			if actual_result != expected_result:
+				print(f"   Theoretical evaluation failed")
+			if not theory_matches_reality:
+				print(f"   Reality check failed: Test expects violations={test_expects_violations}, but actual data has violations={actual_has_violations}")
+		    
+			all_passed = False
+
+	print(f"\nSummary: {passed_count}/{len(truth_table)} tests passed")
+
+	if not all_passed:
+		print("\nCRITICAL WARNING: Truth table doesn't match real data patterns!")
+		
+	else:
+		print("All truth table tests passed!")
+
+def analyze_actual_pattern(actual_results):
+	"""
+	Analyze what pattern our actual MLTL evaluation found
+	"""
+	updates_with_matches = 0
+	#total_matching_posts = 0
+
+	for result in actual_results:
+		#print(result)
+		if result['pattern_matched']:
+			updates_with_matches += 1
+			#total_matching_posts += len(result['matching_posts'])
+
+	return {
+		"updates_with_matches": updates_with_matches,
+		#"total_matching_posts": total_matching_posts,
+		"total_updates": len(actual_results),
+		"has_violations": updates_with_matches > 0
+	}
+
+
 def evaluate_test_case(timeline, delta, oper, formula):
-	"""
-	Evaluate: G((update ∧ ◇[0,delta] reddit_post) → attack_vector)
-	"""
+	
+	#Evaluate: G((update ∧ ◇[0,delta] reddit_post) → attack_vector)
+	
 	violations = []
 
 	#print(str(formula))
@@ -257,7 +330,7 @@ def evaluate_test_case(timeline, delta, oper, formula):
 
 	return len(violations) == 0  # True if no violations
 
-
+"""
 #Loads the truth table and evaluate it
 def verify_with_truth_table(actual_results, truth_table, delta, oper, formula):
 	print(f"Verifying against {len(truth_table)} test cases...")
@@ -286,7 +359,8 @@ def verify_with_truth_table(actual_results, truth_table, delta, oper, formula):
 		print("All truth table tests passed!")
 	else:
 		print("Some tests failed. Formula and the truth table don't match")
-	
+"""
+
 
 #Calculate if a reddit post is made within *delta days after the linux update was released
 def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, formula):
@@ -299,12 +373,15 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	
 	#Make a variable to keep track of updates affected
 	updates_with_matches = 0
+	
+	#Variable to keep track of how many times an update is not discussed within delta days
+	missed = 0
 	#all_matching_posts = []
 	
 	#Brute force our way into checking if there is a reddit post that is made within 
 	#*delta days of the update
 	software_index = 0
-	num_of_violations = 1
+	num_of_violations = 0
 	#print(software_update_dates[0])
 	times_matched = 0
 	#reddit_index_that_was_previously_used = 0
@@ -315,6 +392,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 		for reddit_day in reddit_post_dates:
 			difference = (reddit_day - software_day).days
 			if oper(int(difference), int(delta)) and int(difference) >= 0 and not pattern_matched and first_match:
+				num_of_violations += 1
 				pattern_matched = True
 				first_match = False
 				output = ""
@@ -338,9 +416,10 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 				print(name + " update date:", software_day)
 				#break
 			elif oper(int(difference), int(delta)) and int(difference) >= 0:
-				print("iteration")
+				#print("iteration")
 				pattern_matched = True
 				num_of_violations += 1
+			
 			reddit_index += 1
 		
 		software_index += 1
@@ -348,6 +427,8 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 			updates_with_matches += 1
 			#updates_with_matches.add(software_index)
 			#all_matching_posts.extend(matching_posts_for_this_update)
+		else:
+			missed += 1
 		
 		#Recording result details
 		actual_results.append({
@@ -363,12 +444,12 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	#updates_affected = len(updates_with_matches)
 	
 	output = f"Total reddit posts that matches the pattern found: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}"
-	output_violation = f"Total reddit posts that violates the pattern found: {num_of_violations}"
+	output_violation = f"For {missed} software updates, no Reddit discussion occurred within delta days"
 	
-	if oper == operator.lt:
-		print(output)
-	else:
+	if formula == "missed_post)":
 		print(output_violation)
+	else:
+		print(output)
 			
 	
 	#Truth table verification
@@ -410,7 +491,7 @@ if __name__ == "__main__":
 		
 	#Attack vector is found if there is a reddit post made within the *delta days after a 
 	#linux update is released
-	pass_operator = operator.gt
+	pass_operator = operator.lt
 	
 	if len(software_update_dates(name)) == 0:
 		print("\nError, no dataset available")
@@ -420,10 +501,11 @@ if __name__ == "__main__":
 		
 	else:
 		#if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, operator.lt):
+		"""
 		if result["pattern"]["negated"] == False:
 			print("Using less than")
 			pass_operator = operator.lt
-		
+		"""
 		if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, pass_operator, result["conclusion"]):
 			print("\nNo Action Needed")
 		else:

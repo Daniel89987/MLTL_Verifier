@@ -250,7 +250,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 					pattern_matched = True
 					output = f"Pattern matched, most recent match: there is a reddit post {difference} day(s) after a(n) {name} update, details below"
 				else:
-					output = f"Violation! : there is a reddit post {difference} day(s) after a(n) {name} update, details below"
+					output = f"Violation! There is a reddit post {difference} day(s) after a(n) {name} update, details below"
 				#print("\nMLTL condition not met!")
 				print(output)
 				
@@ -269,12 +269,14 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 			elif oper(int(difference), int(delta)) and int(difference) >= 0:
 				#print("iteration")
 				pattern_matched = True
-				num_of_violations += 1
+				if "attack_vec" in str(formula):
+					num_of_violations += 1
 			
 			reddit_index += 1
 		
 		software_index += 1
 		if "missed_post" in str(formula) and pattern_matched == False:
+			#print("Testing")
 			pattern_matched = True
 			num_of_violations += 1
 		if pattern_matched:
@@ -295,7 +297,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	total_reddit = len(reddit_post_dates)
 	#updates_affected = len(updates_with_matches)
 	
-	output = f"Total reddit posts that matches the pattern found: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}"
+	output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}"
 	output_violation = f"For {num_of_violations} software updates, no Reddit discussion occurred within delta days"
 	
 	if formula == "missed_post)":

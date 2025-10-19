@@ -143,7 +143,6 @@ class MLTLParser:
 #Parse the software data, store the release dates into an array and return it
 def software_update_dates(name):
 	url = "https://releasetrain.io/api/v/?q=" + name
-	#response = requests.get("https://releasetrain.io/api/v/?q={name}")
 	response = requests.get(url)
 	data = response.json()["versions"]
 	
@@ -170,7 +169,9 @@ def reddit_posts(name):
 	reddit_post_dates = []
 	
 	
-	for time in data:
+	for time in data["data"]:
+		#print()
+		#print(time)
 		if time["subreddit"].lower() == name:
 			reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
 			#reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]))
@@ -211,7 +212,7 @@ def temp_reddit_posts(name):
 
 
 #Calculate if a reddit post is made within *delta days after the linux update was released
-def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, formula):
+def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, formula, using_global):
 
 	#Initialize the boolean to keep track of MLTL condition
 	first_match = True
@@ -223,16 +224,14 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	updates_with_matches = 0
 	
 	#Variable to keep track of how many times an update is not discussed within delta days
-	#missed = 0
-	#all_matching_posts = []
+	
 	
 	#Brute force our way into checking if there is a reddit post that is made within 
 	#*delta days of the update
 	software_index = 0
 	num_of_violations = 0
-	#print(software_update_dates[0])
+	
 	times_matched = 0
-	#reddit_index_that_was_previously_used = 0
 	
 	for software_day in software_update_dates:
 		pattern_matched = False
@@ -241,8 +240,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 			difference = (reddit_day - software_day).days
 			
 			if oper(int(difference), int(delta)) and int(difference) >= 0 and not pattern_matched and first_match:
-				#num_of_violations += 1
-				#pattern_matched = True
+				
 				first_match = False
 				output = ""
 				if "attack_vec" in str(formula):
@@ -265,9 +263,10 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 				
 				print(name + " version:", software_update_details[software_index]["versionNumber"])
 				print(name + " update date:", software_day)
-				#break
+				if not using_global:
+					break
 			elif oper(int(difference), int(delta)) and int(difference) >= 0:
-				#print("iteration")
+				
 				pattern_matched = True
 				if "attack_vec" in str(formula):
 					num_of_violations += 1
@@ -300,10 +299,10 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}"
 	output_violation = f"For {num_of_violations} software updates, no Reddit discussion occurred within delta days"
 	
-	if formula == "missed_post)":
+	if formula == "missed_post)" and using_global:
 		print(output_violation)
 		#print(total_updates)
-	else:
+	elif using_global:
 		print(output)
 			
 	
@@ -327,6 +326,7 @@ if __name__ == "__main__":
 	result = parser.parse_implication(user_input)
 	print(result)
 	print(result["conclusion"])
+	#print(result["original_operators"]["□"])
 	print()
 	
 	#Ask the user to input the name of the software and delta value, which has to be
@@ -349,13 +349,11 @@ if __name__ == "__main__":
 		print("\nError, no matching subreddit found")
 		
 	else:
-		#if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, operator.lt):
-		"""
-		if result["pattern"]["negated"] == False:
-			print("Using less than")
-			pass_operator = operator.lt
-		"""
-		if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, pass_operator, result["conclusion"]):
+		using_global = False
+		if "□" in result["original_operators"]:
+			using_global = True
+		
+		if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, pass_operator, result["conclusion"], using_global):
 			print("\nNo Action Needed")
 		else:
 			print("\nPotential Action Needed!")

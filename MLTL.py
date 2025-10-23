@@ -10,7 +10,7 @@ software_update_details = []
 
 reddit_post_details = []
 
-json_file = "truth_table.json"
+#json_file = "truth_table.json"
 
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
@@ -163,7 +163,7 @@ def software_update_dates(name):
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
 def reddit_posts(name):
-	response = requests.get("https://releasetrain.io/api/reddit")
+	response = requests.get("https://releasetrain.io/api/reddit?limit=1000")
 	data = response.json()
 	
 	reddit_post_dates = []

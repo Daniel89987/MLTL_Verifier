@@ -163,7 +163,7 @@ def software_update_dates(name):
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
 def reddit_posts(name):
-	response = requests.get("https://releasetrain.io/api/reddit?limit=1000")
+	response = requests.get("https://releasetrain.io/api/reddit/query/positive")
 	data = response.json()
 	
 	reddit_post_dates = []
@@ -177,37 +177,8 @@ def reddit_posts(name):
 			#reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]))
 			reddit_post_details.append(time)
 	#print(len(reddit_post_details))
-	"""
-	if len(reddit_post_dates) == 0:
-		print("Error, no matching subreddit found")
-		return False
-	"""
 	return reddit_post_dates
 	
-
-
-#Temporary function to deal with new datasets
-def temp_reddit_posts(name):
-	response = requests.get("https://releasetrain.io/api/reddit/by-subreddit?q=pandas&limit=10&page=1")
-	data = response.json()
-	
-	reddit_post_dates = []
-	
-	print("wtf")
-	for time in data["data"]:
-		#print(time)
-		if time["subreddit"].lower() == name:
-			reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
-			#reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]))
-			reddit_post_details.append(time)
-#print(len(reddit_post_details))
-			print(reddit_post_dates)
-	"""
-	if len(reddit_post_dates) == 0:
-		print("Error, no matching subreddit found")
-		return False
-	"""
-	return reddit_post_dates
 	
 
 

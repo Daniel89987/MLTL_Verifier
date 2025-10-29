@@ -10,8 +10,6 @@ software_update_details = []
 
 reddit_post_details = []
 
-#json_file = "truth_table.json"
-
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
 
@@ -29,20 +27,7 @@ class MLTLParser:
 		}
 		# Reverse map for detecting original operators
 		self.reverse_map = {v: k for k, v in self.symbol_map.items()}
-	"""
-	def normalize_symbols(self, input_str):
-		normalized = input_str
-		original_operators = {}
-
-		for word, symbol in self.symbol_map.items():
-			if word in input_str:
-				normalized = normalized.replace(word, symbol)
-			# Track what was originally used
-			if word in ['and', 'or', 'not', 'implies', 'eventually', 'always', 'next', 'until']:
-				original_operators[symbol] = word
-
-		return normalized, original_operators
-	"""
+	
 	def normalize_symbols(self, input_str):
 		normalized = input_str
 		original_operators = {}
@@ -149,7 +134,6 @@ def software_update_dates(name):
 	update_dates = []
 	
 	for time in data:
-		#update_dates.append(time["versionReleaseDate"])
 	
 		year = int(time["versionReleaseDate"][0:4])
 		month = int(time["versionReleaseDate"][4:6])
@@ -174,9 +158,7 @@ def reddit_posts(name):
 		#print(time)
 		if time["subreddit"].lower() == name:
 			reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
-			#reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]))
 			reddit_post_details.append(time)
-	#print(len(reddit_post_details))
 	return reddit_post_dates
 	
 	
@@ -187,9 +169,6 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 
 	#Initialize the boolean to keep track of MLTL condition
 	first_match = True
-	
-	#Initialize a list to verify it with the truth table later
-	#actual_results = []
 	
 	#Make a variable to keep track of updates affected
 	updates_with_matches = 0
@@ -251,18 +230,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 			num_of_violations += 1
 		if pattern_matched:
 			updates_with_matches += 1
-			#updates_with_matches.add(software_index)
-			#all_matching_posts.extend(matching_posts_for_this_update)
-		"""
-		#Recording result details
-		actual_results.append({
-			'update_index': software_index,
-			'update_date': software_day,
-			'pattern_matched': pattern_matched,
-			#'matching_posts': matching_posts_for_update,
-			'version': software_update_details[software_index]["versionNumber"]
-		})
-		"""
+			
 	total_updates = len(software_update_dates)
 	total_reddit = len(reddit_post_dates)
 	#updates_affected = len(updates_with_matches)

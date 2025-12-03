@@ -263,8 +263,8 @@ if __name__ == "__main__":
 	user_input = input("Enter your formula: ")
 	print("MLTL Formula Used: " + user_input + "\n")
 	result = parser.parse_implication(user_input)
-	print(result)
-	print(result["conclusion"])
+	#print(result)
+	#print(result["conclusion"])
 	#print(result["original_operators"]["□"])
 	print()
 	

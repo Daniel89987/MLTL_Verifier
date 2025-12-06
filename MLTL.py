@@ -139,7 +139,8 @@ def software_update_dates(name):
 		month = int(time["versionReleaseDate"][4:6])
 		day = int(time["versionReleaseDate"][6:8])
 		#print(time["isCve"])
-		if time["isCve"] == False:
+		#print(time)
+		if "isCve" in time and time["isCve"] == False:
 			update_dates.append(datetime(year, month, day).date())
 			software_update_details.append(time)
 	

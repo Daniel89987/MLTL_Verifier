@@ -160,6 +160,7 @@ def reddit_posts(name):
 		if time["subreddit"].lower() == name:
 			reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
 			reddit_post_details.append(time)
+			#print(time["title"])
 	return reddit_post_dates
 	
 	
@@ -167,10 +168,12 @@ def reddit_posts(name):
 def isAboutLatestUpdate():
 	terms = ["latest", "recent", "update", "updating", "just updated"]
 	count = 0
+	print(len(reddit_post_details))
 	for title in reddit_post_details:
 		for word in terms:
 			if word in title["title"].lower():
 				count += 1
+				break
 	return count
 
 #This function will parse the reddit data, checking if the post is about the CVE update
@@ -181,6 +184,7 @@ def isAboutCVE():
 		for word in terms:
 			if word in title["title"].lower():
 				count += 1
+				break
 	return count
 	
 
@@ -306,10 +310,12 @@ if __name__ == "__main__":
 	#linux update is released
 	pass_operator = operator.lt
 	
+	reddits = reddit_posts(name)
+	
 	if len(software_update_dates(name)) == 0:
 		print("\nError, no dataset available")
 		
-	elif len(reddit_posts(name)) == 0:
+	elif len(reddits) == 0:
 		print("\nError, no matching subreddit found")
 		
 	else:
@@ -317,7 +323,7 @@ if __name__ == "__main__":
 		if "□" in result["original_operators"]:
 			using_global = True
 		
-		if mltl_evaluate(software_update_dates(name), reddit_posts(name), name, delta, pass_operator, result["conclusion"], using_global):
+		if mltl_evaluate(software_update_dates(name), reddits, name, delta, pass_operator, result["conclusion"], using_global):
 			print("\nNo Action Needed")
 		else:
 			print("\nPotential Action Needed!")

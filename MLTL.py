@@ -163,7 +163,26 @@ def reddit_posts(name):
 	return reddit_post_dates
 	
 	
+#This function will parse the reddit data, checking if the post is about the recent update
+def isAboutLatestUpdate():
+	terms = ["latest", "recent", "update", "updating"]
+	count = 0
+	for title in reddit_post_details:
+		for word in terms:
+			if word in title["title"].lower():
+				count += 1
+	return count
 
+#This function will parse the reddit data, checking if the post is about the CVE update
+def isAboutCVE():
+	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach"]
+	count = 0
+	for title in reddit_post_details:
+		for word in terms:
+			if word in title["title"].lower():
+				count += 1
+	return count
+	
 
 #Calculate if a reddit post is made within *delta days after the linux update was released
 def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, formula, using_global):
@@ -234,9 +253,14 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 			
 	total_updates = len(software_update_dates)
 	total_reddit = len(reddit_post_dates)
+	
+	aboutLatest = isAboutLatestUpdate()
+	aboutCVE = isAboutCVE()
+	latestPercent = float(aboutLatest) / float(total_reddit) * 100.0
+	CVEPercent = float(aboutCVE) / float(total_reddit) * 100.0
 	#updates_affected = len(updates_with_matches)
 	
-	output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}"
+	output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}\n\nTotal number of reddit posts about the latest update: {aboutLatest}\nTotal number of reddit posts about CVE: {aboutCVE}\nIn other words\n{latestPercent}% of reddit posts are discussing the latest updates\n{CVEPercent}% of reddit posts are discussing the CVE updates"
 	output_violation = f"For {num_of_violations} software updates, no Reddit discussion occurred within delta days"
 	
 	if formula == "missed_post)" and using_global:

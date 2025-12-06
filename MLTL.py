@@ -165,7 +165,7 @@ def reddit_posts(name):
 	
 #This function will parse the reddit data, checking if the post is about the recent update
 def isAboutLatestUpdate():
-	terms = ["latest", "recent", "update", "updating"]
+	terms = ["latest", "recent", "update", "updating", "just updated"]
 	count = 0
 	for title in reddit_post_details:
 		for word in terms:
@@ -175,7 +175,7 @@ def isAboutLatestUpdate():
 
 #This function will parse the reddit data, checking if the post is about the CVE update
 def isAboutCVE():
-	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach"]
+	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
 	count = 0
 	for title in reddit_post_details:
 		for word in terms:

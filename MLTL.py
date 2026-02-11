@@ -2,6 +2,8 @@ import requests
 import json
 import re
 import operator
+import html
+import re
 from typing import List, Dict
 from datetime import datetime, timedelta
 
@@ -9,6 +11,8 @@ from datetime import datetime, timedelta
 software_update_details = []
 
 reddit_post_details = []
+
+reddit_comment_details = []
 
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
@@ -170,7 +174,13 @@ def reddit_posts(name):
 							reddit_post_details.append(time)
 							first_match = True
 							#print(time["comments"][0])
-							print(comment_body["body"])
+							text = html.unescape(comment_body["body"])
+							sentences = re.split(r'(?<=[.!?])\s+', text)
+							matches = [s for s in sentences if any(k in s.lower() for k in terms)]
+							for s in matches:
+								reddit_comment_details.append(s)
+								#print("-", s)
+							#print(sentences)
 							break
 			"""if "comments" in time:
 				print(len(time["comments"]))"""
@@ -280,6 +290,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	#updates_affected = len(updates_with_matches)
 	
 	#output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}\n\nTotal number of reddit posts about the latest update: {aboutLatest}\nTotal number of reddit posts about CVE: {aboutCVE}\nIn other words\n{latestPercent}% of reddit posts are discussing the latest updates\n{CVEPercent}% of reddit posts are discussing the CVE updates"
+	
 	output_violation = f"For {num_of_violations} software updates, no Reddit discussion occurred within delta days"
 	
 	if formula == "missed_post)" and using_global:
@@ -287,9 +298,9 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 		#print(total_updates)
 	elif using_global:
 		#print(output)
-		print("Post Found! Edit Details Later!")
-			
-	
+		print("The following comments in the posts are discussing potential security problems:\n")
+		for comment in reddit_comment_details:
+			print(comment)
 	
 	
 	return first_match

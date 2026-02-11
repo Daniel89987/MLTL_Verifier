@@ -149,7 +149,9 @@ def software_update_dates(name):
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
 def reddit_posts(name):
-	response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&commentsOnly=true%22")
+	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
 	data = response.json()
 	
 	reddit_post_dates = []
@@ -158,10 +160,20 @@ def reddit_posts(name):
 	for time in data["data"]:
 		#print()
 		#print(time)
+		first_match = False
 		if time["subreddit"].lower() == name:
-			reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
-			reddit_post_details.append(time)
-			#print(time["title"])
+			if "comments" in time:
+				for word in terms:
+					for comment_body in time["comments"]:
+						if word in comment_body["body"].lower() and first_match == False:
+							reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
+							reddit_post_details.append(time)
+							first_match = True
+							#print(time["comments"][0])
+							print(comment_body["body"])
+							break
+			"""if "comments" in time:
+				print(len(time["comments"]))"""
 	return reddit_post_dates
 	
 	
@@ -169,7 +181,7 @@ def reddit_posts(name):
 def isAboutLatestUpdate():
 	terms = ["latest", "recent", "update", "updating", "just updated"]
 	count = 0
-	print(len(reddit_post_details))
+	#print(len(reddit_post_details))
 	for title in reddit_post_details:
 		for word in terms:
 			if word in title["title"].lower():
@@ -184,7 +196,9 @@ def isAboutCVE():
 	for title in reddit_post_details:
 		for word in terms:
 			if word in title["title"].lower():
+			#if word in title["comment"].lower():
 				count += 1
+				#print(title["comments"]["body"])
 				break
 	return count
 	
@@ -265,14 +279,15 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	CVEPercent = float(aboutCVE) / float(total_reddit) * 100.0
 	#updates_affected = len(updates_with_matches)
 	
-	output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}\n\nTotal number of reddit posts about the latest update: {aboutLatest}\nTotal number of reddit posts about CVE: {aboutCVE}\nIn other words\n{latestPercent}% of reddit posts are discussing the latest updates\n{CVEPercent}% of reddit posts are discussing the CVE updates"
+	#output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}\n\nTotal number of reddit posts about the latest update: {aboutLatest}\nTotal number of reddit posts about CVE: {aboutCVE}\nIn other words\n{latestPercent}% of reddit posts are discussing the latest updates\n{CVEPercent}% of reddit posts are discussing the CVE updates"
 	output_violation = f"For {num_of_violations} software updates, no Reddit discussion occurred within delta days"
 	
 	if formula == "missed_post)" and using_global:
 		print(output_violation)
 		#print(total_updates)
 	elif using_global:
-		print(output)
+		#print(output)
+		print("Post Found! Edit Details Later!")
 			
 	
 	

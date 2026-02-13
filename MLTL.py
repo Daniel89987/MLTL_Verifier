@@ -6,6 +6,8 @@ import html
 import re
 from typing import List, Dict
 from datetime import datetime, timedelta
+from sentence_transformers import SentenceTransformer
+import numpy as np
 
 #Global variables
 software_update_details = []
@@ -13,6 +15,14 @@ software_update_details = []
 reddit_post_details = []
 
 reddit_comment_details = []
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+topic = (
+    "The text discusses a security vulnerability, exploit, or weakness in software, "
+    "an operating system, a browser, firmware, or an application, including impact, "
+    "attack methods, patches, CVEs, or security fixes."
+)
 
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
@@ -128,6 +138,28 @@ class MLTLParser:
 		}
 	
 
+def cosine(a, b):
+	a = a / np.linalg.norm(a)
+	b = b / np.linalg.norm(b)
+	return float(np.dot(a, b))
+
+topic_emb = model.encode(topic)
+
+def vuln_score(text: str) -> float:
+	emb = model.encode(text or "")
+	return cosine(emb, topic_emb)
+"""
+def is_vuln_related(text: str, threshold: float = 0.35) -> bool:
+	return vuln_score(text) >= threshold
+"""
+
+def print_vuln_texts(strings, threshold=0.35):
+	text_embs = model.encode(strings)
+
+	for text, emb in zip(strings, text_embs):
+		score = cosine(emb, topic_emb)
+		if score >= threshold:
+	   		 print(text)
 
 #Parse the software data, store the release dates into an array and return it
 def software_update_dates(name):
@@ -176,10 +208,13 @@ def reddit_posts(name):
 							#print(time["comments"][0])
 							text = html.unescape(comment_body["body"])
 							sentences = re.split(r'(?<=[.!?])\s+', text)
+							
 							matches = [s for s in sentences if any(k in s.lower() for k in terms)]
-							for s in matches:
-								reddit_comment_details.append(s)
+							#for s in matches:
+								#reddit_comment_details.append(s)
+								
 								#print("-", s)
+							print_vuln_texts(matches)
 							#print(sentences)
 							break
 			"""if "comments" in time:
@@ -299,8 +334,8 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	elif using_global:
 		#print(output)
 		print("The following comments in the posts are discussing potential security problems:\n")
-		for comment in reddit_comment_details:
-			print(comment)
+		#for comment in reddit_comment_details:
+			#print(comment)
 	
 	
 	return first_match

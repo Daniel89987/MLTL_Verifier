@@ -16,6 +16,8 @@ reddit_post_details = []
 
 reddit_comment_details = []
 
+positive_comments = []
+
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 topic = (
@@ -159,7 +161,8 @@ def print_vuln_texts(strings, threshold=0.35):
 	for text, emb in zip(strings, text_embs):
 		score = cosine(emb, topic_emb)
 		if score >= threshold:
-	   		 print(text)
+	   		 #print(text)
+	   		 positive_comments.append(text)
 
 #Parse the software data, store the release dates into an array and return it
 def software_update_dates(name):
@@ -333,9 +336,10 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 		#print(total_updates)
 	elif using_global:
 		#print(output)
-		print("The following comments in the posts are discussing potential security problems:\n")
-		#for comment in reddit_comment_details:
-			#print(comment)
+		print("The following comments in the post are discussing potential security problems:\n")
+		for comment in positive_comments:
+			print(comment)
+			print("\n")
 	
 	
 	return first_match

@@ -1,0 +1,26 @@
+Post Title: Rust Coreutils Continues Working Toward 100% GNU Compatibility, Proving Trolls Wrong
+Post Title: Linux Kernel Rust Code Sees Its First CVE Vulnerability
+Comment: Too many security bugs from C/C++ code means security teams want it phased out and the security teams have direct access to the CEOs in a way regular programmers don't.
+Comment Created (UTC, in mm/dd/yyyy): 2025/12/18
+
+Post Title: Well, new vulnerability in the rust code
+Comment: Worst case scenario is this causes a system crash, no RCE or security vulnerability.
+Comment Created (UTC, in mm/dd/yyyy): 2025/12/17
+
+Post Title: Gogs (self-hosted Git service written in Go) Zero-Day RCE (CVE-2025-8110) Actively Exploited
+Comment: However, in my opinion, it says a lot about the project when it takes until October to respond to a security vulnerability reported in July.
+Comment Created (UTC, in mm/dd/yyyy): 2025/12/12
+
+Post Title: libxml2 is now officially unmaintained
+Post Title: Avahi DoS vulnerability (CVE-2025-59529): Logic flaw allows unprivileged users to exhaust daemon resources
+Post Title: sudo-rs Affected By Multiple Security Vulnerabilities - Impacting Ubuntu 25.10
+Post Title: Firefox 145.0, See All New Features, Updates and Fixes
+Post Title: TARmageddon Strikes: High Profile Security Vulnerability In Popular Rust Library
+Post Title: New LockBit (ransomware as a service (RaaS)) 5.0 Targets Windows, Linux, ESXi
+Comment: Initial access vectors also include phishing emails with malicious attachments or links, brute-forcing weak RDP or VPN passwords, and exploiting vulnerabilities such as CVE-2018-13379 in Fortinet VPNs.
+Comment Created (UTC, in mm/dd/yyyy): 2025/9/29
+
+Post Title: Ubuntu 25.10's Move To Rust Coreutils Is Causing Major Breakage For Some Executables
+Comment: Still there have been 5 memory overflow or corruption errors in the last 5 years:  https://www.cvedetails.com/product/5075/GNU-Coreutils.html?vendor_id=72
+Comment Created (UTC, in mm/dd/yyyy): 2025/9/26
+

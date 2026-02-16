@@ -16,7 +16,13 @@ reddit_post_details = []
 
 reddit_comment_details = []
 
+#all_comment_dates = []
+
+#reddit_title_of_comments = []
+
 positive_comments = []
+
+#positive_comment_dates = []
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
@@ -28,7 +34,7 @@ topic = (
 
 #grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
-
+"""
 class MLTLParser:
 	def __init__(self):
 		self.symbol_map = {
@@ -89,7 +95,7 @@ class MLTLParser:
 		}
     
 	def detect_logical_operator(self, pattern_str, original_ops):
-		"""Detect which logical operator was used (and/or)"""
+		#Detect which logical operator was used (and/or)
 		if '∧' in pattern_str and '∧' in original_ops:
 			return original_ops['∧']  # 'and'
 		elif '∨' in pattern_str and '∨' in original_ops:
@@ -139,7 +145,7 @@ class MLTLParser:
 			'right_proposition': right_prop
 		}
 	
-
+"""
 def cosine(a, b):
 	a = a / np.linalg.norm(a)
 	b = b / np.linalg.norm(b)
@@ -155,14 +161,41 @@ def is_vuln_related(text: str, threshold: float = 0.35) -> bool:
 	return vuln_score(text) >= threshold
 """
 
-def print_vuln_texts(strings, threshold=0.35):
+def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 	text_embs = model.encode(strings)
+	index = 0
+	with open("output.txt", "a") as f:
+		f.write("Post Title: ")
+		f.write(title)
+		f.write("\n")
 
-	for text, emb in zip(strings, text_embs):
-		score = cosine(emb, topic_emb)
-		if score >= threshold:
-	   		 #print(text)
-	   		 positive_comments.append(text)
+		for text, emb in zip(strings, text_embs):
+			score = cosine(emb, topic_emb)
+			if score >= threshold:
+				#print(text)
+				
+				#positive_comments.append(text)
+				#for details in reddit_comment_details:
+				#if text == reddit_comment_details[index]["body"]:
+					#if text == details["body"]:
+						#positive_comments.append(reddit_comment_details[index])
+				#print(text)
+				#print(" THIS IS THE COMMENT BODY WE ARE COMPARING TO: ")
+				#print(reddit_comment_details[index]["body"])
+				#print(index)
+				f.write("Comment: ")
+				f.write(text)
+				f.write("\n")
+				f.write("Comment Created (UTC, in mm/dd/yyyy): ")
+				f.write(str(month))
+				f.write("/")
+				f.write(str(day))
+				f.write("/")
+				f.write(str(year))
+				f.write("\n")
+				f.write("\n")
+				#positive_comment_dates.append(all_comment_dates[index])
+			index+=1
 
 #Parse the software data, store the release dates into an array and return it
 def software_update_dates(name):
@@ -187,6 +220,10 @@ def software_update_dates(name):
 	return update_dates
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
+#TODO: Problems with comment date mismatching with post dates
+#TODO: Might have to return to drawing board, positive comments does not seem to match the title of positive posts
+#TODO: POSITIVE COMMENT IS NOT BEING APPENDED TO
+"""
 def reddit_posts(name):
 	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
 	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&commentsOnly=true%22")
@@ -208,7 +245,16 @@ def reddit_posts(name):
 							reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
 							reddit_post_details.append(time)
 							first_match = True
-							#print(time["comments"][0])
+							print(comment_body["created_utc"])
+							
+							#reddit_title_of_comments.append(time["title"])
+							
+							year = int(comment_body["created_utc"][0:4])
+							month = int(comment_body["created_utc"][5:7])
+							day = int(comment_body["created_utc"][8:10])
+							
+							#all_comment_dates.append(datetime(year, month, day).date())
+							
 							text = html.unescape(comment_body["body"])
 							sentences = re.split(r'(?<=[.!?])\s+', text)
 							
@@ -220,11 +266,58 @@ def reddit_posts(name):
 							print_vuln_texts(matches)
 							#print(sentences)
 							break
-			"""if "comments" in time:
-				print(len(time["comments"]))"""
+			#if "comments" in time:
+				#print(len(time["comments"]))
 	return reddit_post_dates
+	"""
+def reddit_posts(name):
+	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&commentsOnly=true%22")
+	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
+	data = response.json()
+	
+	reddit_post_dates = []
 	
 	
+	for time in data["data"]:
+		#print()
+		#print(time)
+		first_match = False
+		if time["subreddit"].lower() == name:
+			if "comments" in time:
+				for word in terms:
+					for comment_body in time["comments"]:
+						if word in comment_body["body"].lower() and first_match == False:
+							reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
+							reddit_post_details.append(time)
+							first_match = True
+							print(comment_body["created_utc"])
+							
+							#reddit_title_of_comments.append(time["title"])
+							reddit_comment_details.append(comment_body)
+							#print(comment_body)
+							
+							year = int(comment_body["created_utc"][0:4])
+							month = int(comment_body["created_utc"][5:7])
+							day = int(comment_body["created_utc"][8:10])
+							
+							#all_comment_dates.append(datetime(year, month, day).date())
+							
+							text = html.unescape(comment_body["body"])
+							sentences = re.split(r'(?<=[.!?])\s+', text)
+							
+							matches = [s for s in sentences if any(k in s.lower() for k in terms)]
+							#for s in matches:
+								#reddit_comment_details.append(s)
+								
+								#print("-", s)
+							print_vuln_texts(matches, time["title"], year, month, day)
+							#print(sentences)
+							break
+			#if "comments" in time:
+				#print(len(time["comments"]))
+	return reddit_post_dates
+"""
 #This function will parse the reddit data, checking if the post is about the recent update
 def isAboutLatestUpdate():
 	terms = ["latest", "recent", "update", "updating", "just updated"]
@@ -250,7 +343,8 @@ def isAboutCVE():
 				break
 	return count
 	
-
+"""
+"""
 #Calculate if a reddit post is made within *delta days after the linux update was released
 def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, formula, using_global):
 
@@ -269,6 +363,8 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	num_of_violations = 0
 	
 	times_matched = 0
+	
+	global_reddit_index = 0
 	
 	for software_day in software_update_dates:
 		pattern_matched = False
@@ -291,6 +387,7 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 				
 				#Line separator in output
 				print()
+				global_reddit_index = reddit_index
 				print("Reddit post title:", reddit_post_details[reddit_index]["title"])
 				
 				print("Post date:", reddit_day)
@@ -321,10 +418,10 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 	total_updates = len(software_update_dates)
 	total_reddit = len(reddit_post_dates)
 	
-	aboutLatest = isAboutLatestUpdate()
-	aboutCVE = isAboutCVE()
-	latestPercent = float(aboutLatest) / float(total_reddit) * 100.0
-	CVEPercent = float(aboutCVE) / float(total_reddit) * 100.0
+	#aboutLatest = isAboutLatestUpdate()
+	#aboutCVE = isAboutCVE()
+	#latestPercent = float(aboutLatest) / float(total_reddit) * 100.0
+	#CVEPercent = float(aboutCVE) / float(total_reddit) * 100.0
 	#updates_affected = len(updates_with_matches)
 	
 	#output = f"Number of times the pattern is matched: {num_of_violations}\nNumber of updates affected: {updates_with_matches}\nTotal number of updates: {total_updates}\nTotal number of reddit posts: {total_reddit}\n\nTotal number of reddit posts about the latest update: {aboutLatest}\nTotal number of reddit posts about CVE: {aboutCVE}\nIn other words\n{latestPercent}% of reddit posts are discussing the latest updates\n{CVEPercent}% of reddit posts are discussing the CVE updates"
@@ -338,12 +435,22 @@ def mltl_evaluate(software_update_dates, reddit_post_dates, name, delta, oper, f
 		#print(output)
 		print("The following comments in the post are discussing potential security problems:\n")
 		for comment in positive_comments:
+			#if comment in reddit_post_details[reddit_index]["title"]: 
 			print(comment)
-			print("\n")
+			for comment_body in reddit_post_details[global_reddit_index]["comments"]:
+				if comment_body["body"] == comment:
+					print(comment)
+				#print("first")
+				#print(comment_body["body"].lower())
+				#print("\n")
+				#print("should equal to second, maybe: ")
+				#print(comment)
+		#print(len(all_comment_dates))
+		#print(len(reddit_title_of_comments))
 	
 	
 	return first_match
-
+"""
 
 
 #Main
@@ -353,16 +460,17 @@ if __name__ == "__main__":
 	#grammar_choice = mltl_input()
 	#print("MLTL Formula Used: " + grammars[grammar_choice - 1] + "\n")
 	
-	parser = MLTLParser()
+	#parser = MLTLParser()
 	#user_input = "(update and eventually[0,delta] reddit_post) implies missed_communication"
-	user_input = input("Enter your formula: ")
-	print("MLTL Formula Used: " + user_input + "\n")
-	result = parser.parse_implication(user_input)
+	#user_input = input("Enter your formula: ")
+	#print("MLTL Formula Used: " + user_input + "\n")
+	#result = parser.parse_implication(user_input)
 	#print(result)
 	#print(result["conclusion"])
 	#print(result["original_operators"]["□"])
-	print()
-	
+	#print()
+	open("output.txt", "w").close()
+
 	#Ask the user to input the name of the software and delta value, which has to be
 	#more than or equal to 0
 	name = str(input("Enter the name of the target software: ").lower())
@@ -378,6 +486,10 @@ if __name__ == "__main__":
 	
 	reddits = reddit_posts(name)
 	
+	#print(reddit_comment_details)
+	for listing in positive_comments:
+		print(listing["body"])
+	
 	if len(software_update_dates(name)) == 0:
 		print("\nError, no dataset available")
 		
@@ -386,13 +498,14 @@ if __name__ == "__main__":
 		
 	else:
 		using_global = False
-		if "□" in result["original_operators"]:
-			using_global = True
+		print("EVERYTHING WORKS!")
+		#if "□" in result["original_operators"]:
+			#using_global = True
 		
-		if mltl_evaluate(software_update_dates(name), reddits, name, delta, pass_operator, result["conclusion"], using_global):
+		"""if mltl_evaluate(software_update_dates(name), reddits, name, delta, pass_operator, result["conclusion"], using_global):
 			print("\nNo Action Needed")
 		else:
-			print("\nPotential Action Needed!")
+			print("\nPotential Action Needed!")"""
 	
 	
 	

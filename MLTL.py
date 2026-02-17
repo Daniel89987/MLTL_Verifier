@@ -20,7 +20,7 @@ reddit_comment_details = []
 
 #reddit_title_of_comments = []
 
-positive_comments = []
+#positive_comments = []
 
 #positive_comment_dates = []
 
@@ -168,6 +168,8 @@ def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 		f.write("Post Title: ")
 		f.write(title)
 		f.write("\n")
+		
+		comment_found_positive = False
 
 		for text, emb in zip(strings, text_embs):
 			score = cosine(emb, topic_emb)
@@ -183,6 +185,7 @@ def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 				#print(" THIS IS THE COMMENT BODY WE ARE COMPARING TO: ")
 				#print(reddit_comment_details[index]["body"])
 				#print(index)
+				comment_found_positive = True
 				f.write("Comment: ")
 				f.write(text)
 				f.write("\n")
@@ -196,6 +199,8 @@ def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 				f.write("\n")
 				#positive_comment_dates.append(all_comment_dates[index])
 			index+=1
+		if not comment_found_positive:
+			f.write("None of the comments of this post are talking about CVEs\n\n")
 
 #Parse the software data, store the release dates into an array and return it
 def software_update_dates(name):
@@ -291,7 +296,7 @@ def reddit_posts(name):
 							reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
 							reddit_post_details.append(time)
 							first_match = True
-							print(comment_body["created_utc"])
+							#print(comment_body["created_utc"])
 							
 							#reddit_title_of_comments.append(time["title"])
 							reddit_comment_details.append(comment_body)
@@ -487,8 +492,8 @@ if __name__ == "__main__":
 	reddits = reddit_posts(name)
 	
 	#print(reddit_comment_details)
-	for listing in positive_comments:
-		print(listing["body"])
+	#for listing in positive_comments:
+		#print(listing["body"])
 	
 	if len(software_update_dates(name)) == 0:
 		print("\nError, no dataset available")
@@ -498,7 +503,7 @@ if __name__ == "__main__":
 		
 	else:
 		using_global = False
-		print("EVERYTHING WORKS!")
+		print("Results recorded, please check output.txt for details")
 		#if "□" in result["original_operators"]:
 			#using_global = True
 		

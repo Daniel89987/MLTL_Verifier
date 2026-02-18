@@ -4,8 +4,11 @@ import re
 import operator
 import html
 import re
+
+import gzip
+
 from typing import List, Dict
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
@@ -20,11 +23,13 @@ reddit_comment_details = []
 
 #reddit_title_of_comments = []
 
-#positive_comments = []
+positive_comments = []
 
-#positive_comment_dates = []
+positive_comment_dates = []
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
+
+CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
 
 topic = (
     "The text discusses a security vulnerability, exploit, or weakness in software, "
@@ -146,6 +151,87 @@ class MLTLParser:
 		}
 	
 """
+
+#Parse datetime of the created comments
+def parse_created(ts: str) -> datetime:
+	# "2025-09-26T19:28:09" -> naive datetime
+	dt = datetime.fromisoformat(ts)
+	# Assume UTC if no timezone is provided
+	if dt.tzinfo is None:
+		dt = dt.replace(tzinfo=timezone.utc)
+	return dt.astimezone(timezone.utc)
+
+#Parsing CVE data
+def parse_nvd_datetime(s: str) -> datetime:
+	# NVD usually uses e.g. "2025-01-10T15:23Z" or with milliseconds "2025-01-10T15:23:10.123Z"
+	s = s.strip()
+	if s.endswith("Z"):
+		s = s[:-1] + "+00:00"
+	return datetime.fromisoformat(s)
+
+def load_cve_published_map(nvd_json_gz_path: str) -> Dict[str, datetime]:
+	"""
+	Returns: { "CVE-YYYY-NNNN": published_datetime_utc }
+	"""
+	with gzip.open(nvd_json_gz_path, "rt", encoding="utf-8") as f:
+		data = json.load(f)
+
+	out: Dict[str, datetime] = {}
+	for item in data.get("CVE_Items", []):
+		cve_id = item["cve"]["CVE_data_meta"]["ID"]
+		published = parse_nvd_datetime(item["publishedDate"]).astimezone(timezone.utc)
+		out[cve_id] = published
+	return out
+
+def extract_cves(text: str) -> List[str]:
+	# normalize to uppercase
+	return [m.group(0).upper() for m in CVE_RX.finditer(text or "")]
+	
+
+##TODO:Nearly there, need to figure out how to compare the comments with the registered CVEs
+def print_strings_within_delta(
+    items: List[str],
+    item_dates: List[str],
+    cve_published: Dict[str, datetime],
+    delta_days: int,
+):
+	#for item in items:
+	#print(len(items))
+	#print("\n")
+	#print(len(item_dates))
+	for text, created_str in zip(items, item_dates):
+		#text = item.get("text", "")
+		#print("loop entered")
+		created_at = parse_created(created_str)
+		"""
+		if not isinstance(created_at, datetime):
+			continue
+		if created_at.tzinfo is None:
+			created_at = created_at.replace(tzinfo=timezone.utc)
+		"""		
+		created_at = created_at.astimezone(timezone.utc)
+		
+		cves_in_text = extract_cves(text)
+		
+		if not cves_in_text:
+			continue
+		for cve_id in cves_in_text:
+			#print("Analyzing CVE dates")
+			pub = cve_published.get(cve_id)
+			#pub = cve_published.get("CVE-2018-15899")
+			print(cves_in_text)
+			print(text)
+			if pub is None:
+			# CVE not in this feed file/year; you can load more feeds or skip
+				continue
+			diff_days = (created_at - pub).days
+			#print("we are at here")
+			if 0 <= diff_days <= delta_days:
+				# Print once per string (stop after first match)
+				print(text)
+				break
+
+
 def cosine(a, b):
 	a = a / np.linalg.norm(a)
 	b = b / np.linalg.norm(b)
@@ -161,7 +247,7 @@ def is_vuln_related(text: str, threshold: float = 0.35) -> bool:
 	return vuln_score(text) >= threshold
 """
 
-def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
+def print_vuln_texts(strings, title, year, month, day, detailed_dates, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
 	with open("output.txt", "a") as f:
@@ -176,7 +262,7 @@ def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 			if score >= threshold:
 				#print(text)
 				
-				#positive_comments.append(text)
+				positive_comments.append(text)
 				#for details in reddit_comment_details:
 				#if text == reddit_comment_details[index]["body"]:
 					#if text == details["body"]:
@@ -197,7 +283,8 @@ def print_vuln_texts(strings, title, year, month, day, threshold=0.35):
 				f.write(str(year))
 				f.write("\n")
 				f.write("\n")
-				#positive_comment_dates.append(all_comment_dates[index])
+				positive_comment_dates.append(detailed_dates)
+				
 			index+=1
 		if not comment_found_positive:
 			f.write("None of the comments of this post are talking about CVEs\n\n")
@@ -225,9 +312,6 @@ def software_update_dates(name):
 	return update_dates
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
-#TODO: Problems with comment date mismatching with post dates
-#TODO: Might have to return to drawing board, positive comments does not seem to match the title of positive posts
-#TODO: POSITIVE COMMENT IS NOT BEING APPENDED TO
 """
 def reddit_posts(name):
 	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
@@ -316,7 +400,7 @@ def reddit_posts(name):
 								#reddit_comment_details.append(s)
 								
 								#print("-", s)
-							print_vuln_texts(matches, time["title"], year, month, day)
+							print_vuln_texts(matches, time["title"], year, month, day, comment_body["created_utc"])
 							#print(sentences)
 							break
 			#if "comments" in time:
@@ -503,6 +587,8 @@ if __name__ == "__main__":
 		
 	else:
 		using_global = False
+		cve_published = load_cve_published_map("nvdcve-2.0-modified.json.gz")
+		print_strings_within_delta(positive_comments, positive_comment_dates, cve_published, delta)
 		print("Results recorded, please check output.txt for details")
 		#if "□" in result["original_operators"]:
 			#using_global = True

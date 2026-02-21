@@ -192,9 +192,9 @@ def extract_cves(text: str) -> List[str]:
 def print_strings_within_delta(
     items: List[str],
     item_dates: List[str],
-    cve_published: Dict[str, datetime],
-    delta_days: int,
-):
+    cve_published: Dict[str, datetime],):
+    #delta_days: int,
+#):
 	#for item in items:
 	#print(len(items))
 	#print("\n")
@@ -247,12 +247,15 @@ def is_vuln_related(text: str, threshold: float = 0.35) -> bool:
 	return vuln_score(text) >= threshold
 """
 
-def print_vuln_texts(strings, title, year, month, day, detailed_dates, threshold=0.35):
+def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
 	with open("output.txt", "a") as f:
 		f.write("Post Title: ")
 		f.write(title)
+		f.write("\n")
+		f.write("Post Created: ")
+		f.write(title_date)
 		f.write("\n")
 		
 		comment_found_positive = False
@@ -400,7 +403,7 @@ def reddit_posts(name):
 								#reddit_comment_details.append(s)
 								
 								#print("-", s)
-							print_vuln_texts(matches, time["title"], year, month, day, comment_body["created_utc"])
+							print_vuln_texts(matches, time["title"], time["created_utc"], year, month, day, comment_body["created_utc"])
 							#print(sentences)
 							break
 			#if "comments" in time:
@@ -564,10 +567,10 @@ if __name__ == "__main__":
 	#more than or equal to 0
 	name = str(input("Enter the name of the target software: ").lower())
 	
-	delta = int(input("Enter the value for delta: "))
+	#delta = int(input("Enter the value for delta: "))
 	
-	while delta < 0:
-		delta = int(input("Invalid input! Enter the value for delta: "))
+	#while delta < 0:
+		#delta = int(input("Invalid input! Enter the value for delta: "))
 		
 	#Attack vector is found if there is a reddit post made within the *delta days after a 
 	#linux update is released
@@ -588,7 +591,7 @@ if __name__ == "__main__":
 	else:
 		using_global = False
 		cve_published = load_cve_published_map("nvdcve-2.0-modified.json.gz")
-		print_strings_within_delta(positive_comments, positive_comment_dates, cve_published, delta)
+		print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
 		print("Results recorded, please check output.txt for details")
 		#if "□" in result["original_operators"]:
 			#using_global = True

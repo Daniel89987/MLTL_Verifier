@@ -1,11 +1,11 @@
 Post Title: Rust Coreutils Continues Working Toward 100% GNU Compatibility, Proving Trolls Wrong
 Post Created: 2026-02-02T14:35:23
-None of the comments of this post are talking about CVEs
+Comment: Fact is the CVEs against the stuff being rewritten in Rust generally have been critical findings that are related to memory handling, what is Rust good at?
+Comment Created (UTC, in mm/dd/yyyy): 2/2/2026
 
 Post Title: Linux Kernel Rust Code Sees Its First CVE Vulnerability
 Post Created: 2025-12-17T21:20:57
-Comment: Too many security bugs from C/C++ code means security teams want it phased out and the security teams have direct access to the CEOs in a way regular programmers don't.
-Comment Created (UTC, in mm/dd/yyyy): 12/18/2025
+None of the comments of this post are talking about CVEs
 
 Post Title: Well, new vulnerability in the rust code
 Post Created: 2025-12-17T18:42:20
@@ -19,11 +19,16 @@ Comment Created (UTC, in mm/dd/yyyy): 12/12/2025
 
 Post Title: libxml2 is now officially unmaintained
 Post Created: 2025-12-09T08:59:36
-None of the comments of this post are talking about CVEs
+Comment: As someone who has watched libxml2 from the outside many of the CVE's are often in the weird and more exotic parts of the standard to the point that me hearing about or being reminded of a feature of XML often *comes from* CVE's of libxml2 (e.g.
+Comment Created (UTC, in mm/dd/yyyy): 12/9/2025
+
+Comment: schematrons from CVE-2025-49796).
+Comment Created (UTC, in mm/dd/yyyy): 12/9/2025
 
 Post Title: Avahi DoS vulnerability (CVE-2025-59529): Logic flaw allows unprivileged users to exhaust daemon resources
 Post Created: 2025-11-18T17:11:47
-None of the comments of this post are talking about CVEs
+Comment: What an extraordinarily mild CVE.
+Comment Created (UTC, in mm/dd/yyyy): 11/18/2025
 
 Post Title: sudo-rs Affected By Multiple Security Vulnerabilities - Impacting Ubuntu 25.10
 Post Created: 2025-11-12T13:53:48
@@ -35,7 +40,9 @@ None of the comments of this post are talking about CVEs
 
 Post Title: TARmageddon Strikes: High Profile Security Vulnerability In Popular Rust Library
 Post Created: 2025-10-24T00:46:29
-None of the comments of this post are talking about CVEs
+Comment: >  
+Going public today is CVE-2025-62518, or better known by the name given by the security researchers involved: TARmageddon.
+Comment Created (UTC, in mm/dd/yyyy): 10/24/2025
 
 Post Title: New LockBit (ransomware as a service (RaaS)) 5.0 Targets Windows, Linux, ESXi
 Post Created: 2025-09-29T10:11:33
@@ -44,6 +51,9 @@ Comment Created (UTC, in mm/dd/yyyy): 9/29/2025
 
 Post Title: Ubuntu 25.10's Move To Rust Coreutils Is Causing Major Breakage For Some Executables
 Post Created: 2025-09-26T13:26:03
+Comment: Of course coreutils is very old and relatively compact, so there aren't all that many CVE's these days.
+Comment Created (UTC, in mm/dd/yyyy): 9/26/2025
+
 Comment: Still there have been 5 memory overflow or corruption errors in the last 5 years:  https://www.cvedetails.com/product/5075/GNU-Coreutils.html?vendor_id=72
 Comment Created (UTC, in mm/dd/yyyy): 9/26/2025
 

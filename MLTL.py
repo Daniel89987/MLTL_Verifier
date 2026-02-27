@@ -34,6 +34,7 @@ post_with_positive_comment_dates = []
 model = SentenceTransformer("all-MiniLM-L6-v2")
 
 CVE_RX = re.compile(r"\bCVE-\d{4}-\d{4,7}\b", re.IGNORECASE)
+API_KEY = "cfc797f1-9c8d-4877-9c20-279b93e79b0b" 
 
 topic = (
     "The text discusses a specific CVE in software, "
@@ -41,120 +42,7 @@ topic = (
     "attack methods, patches, CVEs, or security fixes."
 )
 
-#grammars = ["G((update ∧ ◇[0,delta] reddit_post) → attack_vector)", "G((update ∧ ¬◇[0,delta] reddit_post) → missed_post)"]
 
-"""
-class MLTLParser:
-	def __init__(self):
-		self.symbol_map = {
-			'and': '∧', 'AND': '∧', '&': '∧',
-			'or': '∨', 'OR': '∨', '|': '∨',
-			'not': '¬', 'NOT': '¬', '!': '¬',
-			'implies': '→', 'IMPLIES': '→', '->': '→',
-			'eventually': '◇', 'EVENTUALLY': '◇', 'F': '◇',
-			'always': '□', 'ALWAYS': '□', 'G': '□',
-			'next': 'X', 'NEXT': 'X',
-			'until': 'U', 'UNTIL': 'U'
-		}
-		# Reverse map for detecting original operators
-		self.reverse_map = {v: k for k, v in self.symbol_map.items()}
-	
-	def normalize_symbols(self, input_str):
-		normalized = input_str
-		original_operators = {}
-
-		for word, symbol in self.symbol_map.items():
-			if word in input_str and word != 'G':  # Don't replace 'G'
-				normalized = normalized.replace(word, symbol)
-				original_operators[symbol] = word
-			# Special case: if user used 'G', track it separately
-			if word == 'G' and 'G' in input_str:
-				original_operators['□'] = 'G'  # Map the symbol back to 'G'
-
-		return normalized, original_operators
-
-	def parse_implication(self, user_input):
-		# Step 1: Normalize and track original operators
-		normalized, original_ops = self.normalize_symbols(user_input)
-
-		# Step 2: Split on implication
-		if "→" not in normalized:
-			raise ValueError("Missing implication operator")
-
-		left_side, conclusion = normalized.split("→", 1)
-		conclusion = conclusion.strip()
-
-		# Step 3: Parse left side pattern
-		left_side = left_side.strip()
-		if left_side.startswith('(') and left_side.endswith(')'):
-			left_side = left_side[1:-1].strip()
-
-		pattern_info = self.parse_temporal_pattern(left_side, original_ops)
-
-		# Add logical operator information
-		logical_operator = self.detect_logical_operator(left_side, original_ops)
-
-		return {
-			'pattern': pattern_info,
-			'conclusion': conclusion,
-			'logical_operator': logical_operator,
-			'original_operators': original_ops,
-			'original_input': user_input,
-			'normalized_input': normalized
-		}
-    
-	def detect_logical_operator(self, pattern_str, original_ops):
-		#Detect which logical operator was used (and/or)
-		if '∧' in pattern_str and '∧' in original_ops:
-			return original_ops['∧']  # 'and'
-		elif '∨' in pattern_str and '∨' in original_ops:
-			return original_ops['∨']  # 'or'
-		else:
-			return 'implicit_and'  # Default for single propositions
-    
-	def parse_temporal_pattern(self, pattern_str, original_ops):
-		# Handle negation
-		has_negation = "¬" in pattern_str
-		negation_original = original_ops.get('¬', 'not') if has_negation else None
-
-		if has_negation:
-			pattern_str = pattern_str.replace("¬", "").strip()
-
-		# Parse temporal operator with bounds
-		temporal_match = re.search(r'([GF◇□XU])\[(\d+),(\w+)\]', pattern_str)
-		if not temporal_match:
-			raise ValueError("Missing temporal operator with bounds")
-
-		operator, lower_bound, upper_bound = temporal_match.groups()
-		operator_original = original_ops.get(operator, operator)  # Get original word or keep symbol
-
-		# Extract propositions
-		parts = pattern_str.split(operator + f"[{lower_bound},{upper_bound}]")
-		left_prop = parts[0].strip()
-		right_prop = parts[1].strip()
-
-		# Clean up logical operators but track what was removed
-		original_logical_op = None
-		if "∧" in left_prop:
-			original_logical_op = original_ops.get('∧', 'and')
-			left_prop = left_prop.replace("∧", "").strip()
-		elif "∨" in left_prop:
-			original_logical_op = original_ops.get('∨', 'or') 
-			left_prop = left_prop.replace("∨", "").strip()
-
-		return {
-			'left_proposition': left_prop,
-			'operator': operator,
-			'operator_original': operator_original,  # New: original temporal operator word
-			'negated': has_negation,
-			'negation_original': negation_original,  # New: original negation word
-			'logical_operator_original': original_logical_op,  # New: original logical operator
-			'lower_bound': lower_bound,
-			'upper_bound': upper_bound,
-			'right_proposition': right_prop
-		}
-	
-"""
 
 #Parse datetime of the created comments
 def parse_created(ts: str) -> datetime:
@@ -164,6 +52,38 @@ def parse_created(ts: str) -> datetime:
 	if dt.tzinfo is None:
 		dt = dt.replace(tzinfo=timezone.utc)
 	return dt.astimezone(timezone.utc)
+
+
+#Fetch CVE data
+def fetch_cve_published(cve_id: str, api_key: str | None = None) -> datetime | None:
+	url = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+	params = {"cveId": cve_id}
+	headers = {"apiKey": api_key} if api_key else {}
+
+	r = requests.get(url, params=params, headers=headers, timeout=60)
+	r.raise_for_status()
+	data = r.json()
+
+	vulns = data.get("vulnerabilities", [])
+	if not vulns:
+		return None
+
+	cve = vulns[0].get("cve", {})
+	published = cve.get("published")
+	return parse_nvd_dt(published) if published else None
+
+# Example cached map (avoid repeated API calls)
+cve_published_cache: dict[str, datetime] = {}
+
+def get_pub_date(cve_id: str, api_key: str | None = None) -> datetime | None:
+	cve_id = cve_id.upper()
+	if cve_id in cve_published_cache:
+		return cve_published_cache[cve_id]
+	pub = fetch_cve_published(cve_id, api_key=api_key)
+	if pub:
+		cve_published_cache[cve_id] = pub
+	return pub
+    
 
 #Parsing CVE data
 def parse_nvd_dt(s: str) -> datetime:
@@ -226,10 +146,8 @@ def parse_created(ts: str) -> datetime:
 	return dt.astimezone(timezone.utc)
 	
 
-##TODO:Nearly there, need to figure out how to compare the comments with the registered CVEs
+#This function prints out the details of the registered CVEs in reddit comments.
 def print_texts_within_delta(text, created_str):
-	#if len(texts) != len(created_list):
-		#raise ValueError(f"Length mismatch: texts={len(texts)} created_list={len(created_list)}")
 
 	#for text, created_str in zip(texts, created_list):
 	cves = extract_cves(text)
@@ -239,7 +157,8 @@ def print_texts_within_delta(text, created_str):
 	created_at = parse_created(created_str)
 
 	for cve_id in cves:
-		pub = cve_published.get(cve_id)
+		#pub = cve_published.get(cve_id)
+		pub = get_pub_date(cve_id, api_key=API_KEY)
 		print("Final Stretch maybe, is this printing")
 		print(cve_id)
 		print(pub)
@@ -262,11 +181,8 @@ topic_emb = model.encode(topic)
 def vuln_score(text: str) -> float:
 	emb = model.encode(text or "")
 	return cosine(emb, topic_emb)
-"""
-def is_vuln_related(text: str, threshold: float = 0.35) -> bool:
-	return vuln_score(text) >= threshold
-"""
 
+#This function writes to the output1.txt file if it identifies a comment that has a potential CVE
 def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
@@ -311,71 +227,19 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 				#print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
 				positive_comment_dates.append(detailed_dates)
 				
-				#TODO: Find a way to print the details
+				
 				print_texts_within_delta(text, title_date)
-				"""
-				created_at = parse_created(detailed_dates)
-				cves_in_text = extract_cves(text)
-				if cves_in_text:
-					for cve_id in cves_in_text:
-					#print("Analyzing CVE dates")
-						f.write("CVE IN THIS COMMENT: ")
-						f.write(cve_id)
-						pub = cve_published.get(cve_id)
-						
-						print("This is pub ")
-						print(pub)
-						
-						#pub = cve_published.get("CVE-2018-15899")
-						#print(cves_in_text)
-						#print(text)
-						if pub is not None:
-							f.write("CHECK THIS")
-							f.write(pub)
-							f.write(created_at)
-						# CVE not in this feed file/year; you can load more feeds or skip
-							#continue
-							diff_days = (created_at - pub).days
-							#print("we are at here")
-							#if 0 <= diff_days <= delta_days:
-							if 0 <= diff_days:
-								# Print once per string (stop after first match)
-								f.write("This comment is talking about a CVE!")
-								#break
-
-				"""
+				
 			index+=1
 		if not comment_found_positive:
 			f.write("None of the comments of this post are talking about CVEs\n\n")
 
-#Parse the software data, store the release dates into an array and return it
-def software_update_dates(name):
-	url = "https://releasetrain.io/api/v/?q=" + name
-	response = requests.get(url)
-	data = response.json()["versions"]
-	
-	update_dates = []
-	
-	for time in data:
-	
-		year = int(time["versionReleaseDate"][0:4])
-		month = int(time["versionReleaseDate"][4:6])
-		day = int(time["versionReleaseDate"][6:8])
-		#print(time["isCve"])
-		#print(time)
-		if "isCve" in time and time["isCve"] == False:
-			update_dates.append(datetime(year, month, day).date())
-			software_update_details.append(time)
-	
-	
-	return update_dates
+
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
-
 def reddit_posts(name):
-	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
-	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&commentsOnly=true%22")
-	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
+	response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+	
 	data = response.json()
 	
 	reddit_post_dates = []
@@ -419,28 +283,17 @@ def reddit_posts(name):
 							break
 			#if "comments" in time:
 				#print(len(time["comments"]))
+	print("returned reddit posts: ")
+	print(reddit_post_dates)
 	return reddit_post_dates
 
 
 #Main
 if __name__ == "__main__":
 	
-	#Display the MLTL grammar being used here
-	#grammar_choice = mltl_input()
-	#print("MLTL Formula Used: " + grammars[grammar_choice - 1] + "\n")
 	
-	#parser = MLTLParser()
-	#user_input = "(update and eventually[0,delta] reddit_post) implies missed_communication"
-	#user_input = input("Enter your formula: ")
-	#print("MLTL Formula Used: " + user_input + "\n")
-	#result = parser.parse_implication(user_input)
-	#print(result)
-	#print(result["conclusion"])
-	#print(result["original_operators"]["□"])
-	#print()
 	open("output1.txt", "w").close()
-	cve_published = build_published_map(iter_cves_from_json("cves.json"))
-
+	
 	#Ask the user to input the name of the software and delta value, which has to be
 	#more than or equal to 0
 	name = str(input("Enter the name of the target software: ").lower())
@@ -456,28 +309,16 @@ if __name__ == "__main__":
 	
 	reddits = reddit_posts(name)
 	
-	#print(reddit_comment_details)
-	#for listing in positive_comments:
-		#print(listing["body"])
 	
-	if len(software_update_dates(name)) == 0:
-		print("\nError, no dataset available")
-		
-	elif len(reddits) == 0:
+	if len(reddits) == 0:
 		print("\nError, no matching subreddit found")
 		
 	else:
 		using_global = False
-		#cve_published = build_published_map(iter_cves_from_json("cves.json"))
-		#print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
-		print("Results recorded, please check output text file for details")
-		#if "□" in result["original_operators"]:
-			#using_global = True
 		
-		"""if mltl_evaluate(software_update_dates(name), reddits, name, delta, pass_operator, result["conclusion"], using_global):
-			print("\nNo Action Needed")
-		else:
-			print("\nPotential Action Needed!")"""
+		print("Results recorded, please check output text file for details")
+		
+		
 	
 	
 	

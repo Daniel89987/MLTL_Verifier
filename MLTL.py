@@ -4,6 +4,7 @@ import re
 import operator
 import html
 import re
+import time
 
 import gzip
 
@@ -42,6 +43,8 @@ topic = (
     "attack methods, patches, CVEs, or security fixes."
 )
 
+cve_history_cache: Dict[str, List[Dict[str, Any]]] = {}
+
 
 
 #Parse datetime of the created comments
@@ -52,6 +55,107 @@ def parse_created(ts: str) -> datetime:
 	if dt.tzinfo is None:
 		dt = dt.replace(tzinfo=timezone.utc)
 	return dt.astimezone(timezone.utc)
+
+#Fetch CVE change history
+def fetch_cve_change_history(
+    cve_id,
+    retries: int = 5,
+    backoff_seconds: float = 1.5,
+) -> List[Dict[str, Any]]:
+	"""
+	Returns a list of change objects (each is the 'change' dict from NVD).
+	NVD endpoint: /cvehistory/2.0?cveId=...
+	"""
+	cve_id = cve_id.upper()
+
+	if cve_id in cve_history_cache:
+		return cve_history_cache[cve_id]
+
+	headers = {"apiKey": API_KEY}
+
+	last_err = None
+	for attempt in range(retries):
+		try:
+			r = requests.get(
+			"https://services.nvd.nist.gov/rest/json/cvehistory/2.0",
+			params={"cveId": cve_id},
+			headers=headers,
+			timeout=60,
+			)
+
+			# NVD sometimes rate-limits; retry nicely
+			if r.status_code == 429:
+				time.sleep(backoff_seconds * (attempt + 1))
+				continue
+
+			r.raise_for_status()
+			data = r.json()
+
+			# Per NVD docs, changes are in 'cveChanges' entries, each having a 'change' object. :contentReference[oaicite:2]{index=2}
+			changes_wrapped = data.get("cveChanges", [])
+			changes = []
+			for item in changes_wrapped:
+				change_obj = item.get("change")
+				if change_obj:
+					changes.append(change_obj)
+
+			cve_history_cache[cve_id] = changes
+			return changes
+
+		except Exception as e:
+			last_err = e
+			time.sleep(backoff_seconds * (attempt + 1))
+
+	# If it still fails, return empty
+	print(f"WARNING: failed to fetch history for {cve_id}: {last_err}")
+	cve_history_cache[cve_id] = []
+	return []
+
+
+#Format CVE change history
+def format_cve_history(changes: List[Dict[str, Any]], max_events: int = 25) -> str:
+	"""
+	Turn NVD change objects into readable text.
+	Each change has fields like: eventName, created, sourceIdentifier, details[]. :contentReference[oaicite:3]{index=3}
+	"""
+	if not changes:
+		return "No change history returned.\n"
+
+	# Sort newest first (created is ISO-ish)
+	changes_sorted = sorted(changes, key=lambda c: c.get("created", ""), reverse=True)
+
+	lines = []
+	for i, ch in enumerate(changes_sorted[:max_events], start=1):
+		cve_id = ch.get("cveId", "")
+		event = ch.get("eventName", "")
+		created = ch.get("created", "")
+		source = ch.get("sourceIdentifier", "")
+		change_id = ch.get("cveChangeId", "")
+
+		lines.append(f"{i}. {created} | {event} | source={source} | changeId={change_id}")
+
+		# details is typically a list of actions like Added/Changed/Removed with type + values. :contentReference[oaicite:4]{index=4}
+		details = ch.get("details", []) or []
+		for d in details[:10]:  # cap per event to keep output sane
+			action = d.get("action", "")
+			dtype = d.get("type", "")
+			oldv = d.get("oldValue")
+			newv = d.get("newValue")
+			if oldv is None and newv is None:
+				lines.append(f"   - {action} {dtype}")
+			elif oldv is None:
+				lines.append(f"   - {action} {dtype}: {newv}")
+			else:
+				lines.append(f"   - {action} {dtype}: {oldv} -> {newv}")
+
+		if len(details) > 10:
+			lines.append(f"   ... ({len(details) - 10} more detail items)")
+
+	if len(changes_sorted) > max_events:
+		lines.append(f"... ({len(changes_sorted) - max_events} more events not shown)")
+
+	return "\n".join(lines) + "\n"
+
 
 
 #Fetch CVE data
@@ -174,13 +278,23 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 			with open("output1.txt", "a") as f:
 				f.write("Comment with CVE: ")
 				f.write(text)
+				f.write("\nComment is created on ")
+				f.write(str(comment_created_at))
+				f.write("\n")
 				f.write("\nLink to comment: ")
 				f.write(comment_link)
-				f.write("\nThis comment is created ")
+				f.write("\n\nThis comment is created ")
 				f.write(str(comment_diff_days))
 				f.write(" days after the CVE is registered\n")
-				f.write("CVE registered date: ")
+				f.write("\nCVE registered date: ")
 				f.write(str(pub))
+				changes = fetch_cve_change_history(cve_id)#, api_key=API_KEY)
+				history_text = format_cve_history(changes)
+
+				#print("=== CVE CHANGE HISTORY ===")
+				#print(history_text)
+				f.write("\n\nCVE Change History:\n")
+				f.write(history_text)
 				f.write("\n\n")
 			break
 

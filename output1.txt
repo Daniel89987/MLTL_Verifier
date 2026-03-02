@@ -1,0 +1,10 @@
+Comment with CVE: https://www.cve.org/CVERecord?id=CVE-2025-5278 apparently not battle tested enough
+Link to comment: https://reddit.com/r/linux/comments/1qtwoo1/rust_coreutils_continues_working_toward_100_gnu/o374x8r/
+This comment is created 250 days after the CVE is registered
+CVE registered date: 2025-05-27 21:15:23.197000+00:00
+
+Comment with CVE: Right now, CVE-2025-68260 has yet to be assessed and given a CVSS score.
+Link to comment: https://reddit.com/r/linux/comments/1pp8h3d/linux_kernel_rust_code_sees_its_first_cve/nun01xv/
+This comment is created 1 days after the CVE is registered
+CVE registered date: 2025-12-16 15:15:55.430000+00:00
+

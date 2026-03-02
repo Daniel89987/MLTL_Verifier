@@ -147,27 +147,41 @@ def parse_created(ts: str) -> datetime:
 	
 
 #This function prints out the details of the registered CVEs in reddit comments.
-def print_texts_within_delta(text, created_str):
+def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 
 	#for text, created_str in zip(texts, created_list):
 	cves = extract_cves(text)
 	#if not cves:
 		#continue
 
-	created_at = parse_created(created_str)
+	title_created_at = parse_created(created_str)
+	comment_created_at = parse_created(comment_dates)
 
 	for cve_id in cves:
 		#pub = cve_published.get(cve_id)
 		pub = get_pub_date(cve_id, api_key=API_KEY)
-		print("Final Stretch maybe, is this printing")
-		print(cve_id)
-		print(pub)
+		#print("Final Stretch maybe, is this printing")
+		#print(cve_id)
+		#print(pub)
 		if pub is None:
 			continue
 
-		diff_days = (created_at - pub).days
-		if 0 <= diff_days:
-			print(text)
+		comment_diff_days = (comment_created_at - pub).days
+		post_diff_days = (title_created_at - pub).days
+		if 0 <= comment_diff_days:
+			#print("WE HAVE A MATCH")
+			#print(text)
+			with open("output1.txt", "a") as f:
+				f.write("Comment with CVE: ")
+				f.write(text)
+				f.write("\nLink to comment: ")
+				f.write(comment_link)
+				f.write("\nThis comment is created ")
+				f.write(str(comment_diff_days))
+				f.write(" days after the CVE is registered\n")
+				f.write("CVE registered date: ")
+				f.write(str(pub))
+				f.write("\n\n")
 			break
 
 
@@ -183,9 +197,10 @@ def vuln_score(text: str) -> float:
 	return cosine(emb, topic_emb)
 
 #This function writes to the output1.txt file if it identifies a comment that has a potential CVE
-def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, threshold=0.35):
+def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, link, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
+	"""
 	with open("output1.txt", "a") as f:
 		f.write("Post Title: ")
 		f.write(title)
@@ -193,98 +208,115 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 		f.write("Post Created: ")
 		f.write(title_date)
 		f.write("\n")
-		
-		comment_found_positive = False
+	"""
+	comment_found_positive = False
 
-		for text, emb in zip(strings, text_embs):
-			score = cosine(emb, topic_emb)
-			if score >= threshold:
-				#print(text)
-				
-				positive_comments.append(text)
-				#post_with_positive_comment_dates.append
-				#for details in reddit_comment_details:
-				#if text == reddit_comment_details[index]["body"]:
-					#if text == details["body"]:
-						#positive_comments.append(reddit_comment_details[index])
-				#print(text)
-				#print(" THIS IS THE COMMENT BODY WE ARE COMPARING TO: ")
-				#print(reddit_comment_details[index]["body"])
-				#print(index)
-				comment_found_positive = True
-				f.write("Comment: ")
-				f.write(text)
-				f.write("\n")
-				f.write("Comment Created (UTC, in mm/dd/yyyy): ")
-				f.write(str(month))
-				f.write("/")
-				f.write(str(day))
-				f.write("/")
-				f.write(str(year))
-				f.write("\n")
-				f.write("\n")
-				#cve_published = load_cve_published_map("nvdcve-2.0-modified.json.gz")
-				#print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
-				positive_comment_dates.append(detailed_dates)
-				
-				
-				print_texts_within_delta(text, title_date)
-				
-			index+=1
-		if not comment_found_positive:
-			f.write("None of the comments of this post are talking about CVEs\n\n")
-
+	for text, emb in zip(strings, text_embs):
+		score = cosine(emb, topic_emb)
+		if score >= threshold:
+			#print(text)
+			
+			positive_comments.append(text)
+			#post_with_positive_comment_dates.append
+			#for details in reddit_comment_details:
+			#if text == reddit_comment_details[index]["body"]:
+				#if text == details["body"]:
+					#positive_comments.append(reddit_comment_details[index])
+			#print(text)
+			#print(" THIS IS THE COMMENT BODY WE ARE COMPARING TO: ")
+			#print(reddit_comment_details[index]["body"])
+			#print(index)
+			"""
+			comment_found_positive = True
+			f.write("Comment: ")
+			f.write(text)
+			f.write("\n")
+			f.write("Comment Created (UTC, in mm/dd/yyyy): ")
+			f.write(str(month))
+			f.write("/")
+			f.write(str(day))
+			f.write("/")
+			f.write(str(year))
+			f.write("\n")
+			f.write("\n")
+			"""
+			#cve_published = load_cve_published_map("nvdcve-2.0-modified.json.gz")
+			#print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
+			positive_comment_dates.append(detailed_dates)
+			
+			
+			print_texts_within_delta(text, title_date, detailed_dates, link)
+			
+		index+=1
+	"""
+	if not comment_found_positive:
+		f.write("None of the comments of this post are talking about CVEs\n\n")
+	"""
 
 
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
 def reddit_posts(name):
-	response = requests.get("https://releasetrain.io/api/reddit/query/positive")
-	
+	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=25")
 	data = response.json()
 	
 	reddit_post_dates = []
 	
+	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
 	
+	#all_comments = time["comments"]
 	for time in data["data"]:
 		#print()
 		#print(time)
 		first_match = False
+		found_sub = False
+		
+		#all_comments = time["comments"]
+		
 		if time["subreddit"].lower() == name:
+			#print("Found subreddit")
+			found_sub = True
 			if "comments" in time:
-				for word in terms:
-					for comment_body in time["comments"]:
-						if word in comment_body["body"].lower() and first_match == False:
-							reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
-							reddit_post_details.append(time)
-							first_match = True
-							#print(comment_body["created_utc"])
+			#elif found_sub and "comments" in time:
+				#print("comments?")
+				#print(time["comments"])
+				found_sub = False
+				#print("Parsing comments")
+				#for word in terms:
+				#print(time)
+				for comment_body in time["comments"]:
+						#if word in comment_body["body"].lower() and first_match == False:
+						reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
+						reddit_post_details.append(time)
+						first_match = True
+						#print(comment_body["created_utc"])
+						
+						#reddit_title_of_comments.append(time["title"])
+						reddit_comment_details.append(comment_body)
+						#print(comment_body)
+						
+						year = int(comment_body["created_utc"][0:4])
+						month = int(comment_body["created_utc"][5:7])
+						day = int(comment_body["created_utc"][8:10])
+						
+						#all_comment_dates.append(datetime(year, month, day).date())
+						
+						text = html.unescape(comment_body["body"])
+						sentences = re.split(r'(?<=[.!?])\s+', text)
+						
+						matches = [s for s in sentences if any(k in s.lower() for k in terms)]
+						#for s in matches:
+							#reddit_comment_details.append(s)
 							
-							#reddit_title_of_comments.append(time["title"])
-							reddit_comment_details.append(comment_body)
-							#print(comment_body)
-							
-							year = int(comment_body["created_utc"][0:4])
-							month = int(comment_body["created_utc"][5:7])
-							day = int(comment_body["created_utc"][8:10])
-							
-							#all_comment_dates.append(datetime(year, month, day).date())
-							
-							text = html.unescape(comment_body["body"])
-							sentences = re.split(r'(?<=[.!?])\s+', text)
-							
-							matches = [s for s in sentences if any(k in s.lower() for k in terms)]
-							#for s in matches:
-								#reddit_comment_details.append(s)
-								
-								#print("-", s)
-							print_vuln_texts(matches, time["title"], time["created_utc"], year, month, day, comment_body["created_utc"])
-							
-							#print(sentences)
-							break
+							#print("-", s)
+						print_vuln_texts(matches, time["title"], time["created_utc"], year, month, day, comment_body["created_utc"], comment_body["permalink"])
+						
+						#print(sentences)
+						#break
 			#if "comments" in time:
 				#print(len(time["comments"]))
-	print("returned reddit posts: ")
-	print(reddit_post_dates)
+	#print("returned reddit posts: ")
+	#print(reddit_post_dates)
 	return reddit_post_dates
 
 

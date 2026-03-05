@@ -272,7 +272,7 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 
 		comment_diff_days = (comment_created_at - pub).days
 		post_diff_days = (title_created_at - pub).days
-		if 0 <= comment_diff_days:
+		if 0 <= comment_diff_days and comment_diff_days <= 10:
 			#print("WE HAVE A MATCH")
 			#print(text)
 			with open("output1.txt", "a") as f:
@@ -371,7 +371,7 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
 def reddit_posts(name):
 	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
-	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=25")
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=100")
 	data = response.json()
 	
 	reddit_post_dates = []

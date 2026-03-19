@@ -1,0 +1,473 @@
+Comment with CVE: https://www.cve.org/CVERecord?id=CVE-2025-5278 apparently not battle tested enough
+Comment is created on 2026-02-02 18:20:30+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1qtwoo1/rust_coreutils_continues_working_toward_100_gnu/o374x8r/
+
+This comment is created 250 days after the CVE is registered
+
+CVE registered date: 2025-05-27 21:15:23.197000+00:00
+
+CVE Change History:
+1. 2025-10-22T20:15:37.320 | CVE Modified | source=secalert@redhat.com | changeId=68D69344-1721-4EEF-B9A7-2586DAC6FFBF
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+2. 2025-05-29T18:15:24.290 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5F8173A7-E325-4CF5-B137-AD1D0779815C
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/2
+3. 2025-05-29T16:15:41.723 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C9F8AA9-0A93-4026-BEA9-92481497F9FD
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/tree/NEWS?id=8c9602e3a145e9596dc1a63c6ed67865814b6633#n14
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-5278
+4. 2025-05-29T13:15:26.473 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=6ABEEE52-12F0-48D7-812E-E0C0E2995F42
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/1
+5. 2025-05-28T01:15:19.730 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=7DA8D346-CA91-4067-B035-F2E681910D0B
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/27/2
+6. 2025-05-27T21:15:23.197 | New CVE Received | source=secalert@redhat.com | changeId=6CDD543F-A90C-4286-BCC3-FE83EC016F4A
+   - Added Description: A flaw was found in GNU Coreutils. The sort utility's begfield() function is vulnerable to a heap buffer under-read. The program may access memory outside the allocated buffer if a user runs a crafted command using the traditional key format. A malicious input could lead to a crash or leak sensitive data.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L
+   - Added CWE: CWE-121
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-5278
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2368764
+
+
+Comment with CVE: Right now, CVE-2025-68260 has yet to be assessed and given a CVSS score.
+Comment is created on 2025-12-18 04:58:54+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1pp8h3d/linux_kernel_rust_code_sees_its_first_cve/nun01xv/
+
+This comment is created 1 days after the CVE is registered
+
+CVE registered date: 2025-12-16 15:15:55.430000+00:00
+
+CVE Change History:
+1. 2025-12-16T15:15:55.430 | New CVE Received | source=416baaa9-dc9f-4396-8d5f-8c081fb06d67 | changeId=CE4A8299-63B2-489A-AB31-F4967A047FF3
+   - Added Description: In the Linux kernel, the following vulnerability has been resolved:
+
+rust_binder: fix race condition on death_list
+
+Rust Binder contains the following unsafe operation:
+
+	// SAFETY: A `NodeDeath` is never inserted into the death list
+	// of any node other than its owner, so it is either in this
+	// death list or in no death list.
+	unsafe { node_inner.death_list.remove(self) };
+
+This operation is unsafe because when touching the prev/next pointers of
+a list element, we have to ensure that no other thread is also touching
+them in parallel. If the node is present in the list that `remove` is
+called on, then that is fine because we have exclusive access to that
+list. If the node is not in any list, then it's also ok. But if it's
+present in a different list that may be accessed in parallel, then that
+may be a data race on the prev/next pointers.
+
+And unfortunately that is exactly what is happening here. In
+Node::release, we:
+
+ 1. Take the lock.
+ 2. Move all items to a local list on the stack.
+ 3. Drop the lock.
+ 4. Iterate the local list on the stack.
+
+Combined with threads using the unsafe remove method on the original
+list, this leads to memory corruption of the prev/next pointers. This
+leads to crashes like this one:
+
+	Unable to handle kernel paging request at virtual address 000bb9841bcac70e
+	Mem abort info:
+	  ESR = 0x0000000096000044
+	  EC = 0x25: DABT (current EL), IL = 32 bits
+	  SET = 0, FnV = 0
+	  EA = 0, S1PTW = 0
+	  FSC = 0x04: level 0 translation fault
+	Data abort info:
+	  ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+	  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+	  GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+	[000bb9841bcac70e] address between user and kernel address ranges
+	Internal error: Oops: 0000000096000044 [#1] PREEMPT SMP
+	google-cdd 538c004.gcdd: context saved(CPU:1)
+	item - log_kevents is disabled
+	Modules linked in: ... rust_binder
+	CPU: 1 UID: 0 PID: 2092 Comm: kworker/1:178 Tainted: G S      W  OE      6.12.52-android16-5-g98debd5df505-4k #1 f94a6367396c5488d635708e43ee0c888d230b0b
+	Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+	Hardware name: MUSTANG PVT 1.0 based on LGA (DT)
+	Workqueue: events _RNvXs6_NtCsdfZWD8DztAw_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtNtCs8QPsHWIn21X_16rust_binder_main7process7ProcessEINtB5_15WorkItemPointerKy0_E3runB13_ [rust_binder]
+	pstate: 23400005 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+	pc : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder]
+	lr : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x464/0x11f8 [rust_binder]
+	sp : ffffffc09b433ac0
+	x29: ffffffc09b433d30 x28: ffffff8821690000 x27: ffffffd40cbaa448
+	x26: ffffff8821690000 x25: 00000000ffffffff x24: ffffff88d0376578
+	x23: 0000000000000001 x22: ffffffc09b433c78 x21: ffffff88e8f9bf40
+	x20: ffffff88e8f9bf40 x19: ffffff882692b000 x18: ffffffd40f10bf00
+	x17: 00000000c006287d x16: 00000000c006287d x15: 00000000000003b0
+	x14: 0000000000000100 x13: 000000201cb79ae0 x12: fffffffffffffff0
+	x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
+	x8 : b80bb9841bcac706 x7 : 0000000000000001 x6 : fffffffebee63f30
+	x5 : 0000000000000000 x4 : 0000000000000001 x3 : 0000000000000000
+	x2 : 0000000000004c31 x1 : ffffff88216900c0 x0 : ffffff88e8f9bf00
+	Call trace:
+	 _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder bbc172b53665bbc815363b22e97e3f7e3fe971fc]
+	 process_scheduled_works+0x1c4/0x45c
+	 worker_thread+0x32c/0x3e8
+	 kthread+0x11c/0x1c8
+	 ret_from_fork+0x10/0x20
+	Code: 94218d85 b4000155 a94026a8 d10102a0 (f9000509)
+	---[ end trace 0000000000000000 ]---
+
+Thus, modify Node::release to pop items directly off the original list.
+   - Added Reference: https://git.kernel.org/stable/c/3428831264096d32f830a7fcfc7885dd263e511a
+   - Added Reference: https://git.kernel.org/stable/c/3e0ae02ba831da2b707905f4e602e43f8507b8cc
+
+
+Should send this to the API
+
+Comment with CVE: schematrons from CVE-2025-49796).
+Comment is created on 2025-12-09 14:16:51+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1pi2qcp/libxml2_is_now_officially_unmaintained/nt45lp0/
+
+This comment is created 175 days after the CVE is registered
+
+CVE registered date: 2025-06-16 16:15:19.370000+00:00
+
+CVE Change History:
+1. 2026-01-22T05:16:11.380 | CVE Modified | source=secalert@redhat.com | changeId=93AFFFDB-285A-4197-AF04-49E005F267AA
+   - Added Reference: https://access.redhat.com/errata/RHSA-2026:0934
+2. 2025-11-22T03:15:48.430 | CVE Modified | source=secalert@redhat.com | changeId=18817E8C-A7C4-4097-BF53-35AFDFC348F3
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:21913
+3. 2025-11-13T10:15:50.637 | CVE Modified | source=secalert@redhat.com | changeId=D42705AB-BBD4-4223-AE11-64D247CEE81C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19894
+4. 2025-11-03T20:19:09.653 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=0AF364E7-ED68-4782-B7F6-419F3EA2A2AC
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/07/msg00014.html
+5. 2025-10-30T06:15:44.480 | CVE Modified | source=secalert@redhat.com | changeId=9ABCDCA6-B5E2-4112-AB55-5784DC899A88
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19041
+6. 2025-10-29T13:15:35.727 | CVE Modified | source=secalert@redhat.com | changeId=BFA0B26A-B342-4446-AF50-C2A58E3DC2D2
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19046
+7. 2025-10-27T18:15:41.623 | CVE Modified | source=secalert@redhat.com | changeId=31664BC3-4107-47A0-B24B-EA15740E929C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19020
+8. 2025-10-24T00:15:40.243 | CVE Modified | source=secalert@redhat.com | changeId=907ECF5A-6105-4A55-A6B7-4E1EFC8A09A6
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18240
+9. 2025-10-22T07:15:34.360 | CVE Modified | source=secalert@redhat.com | changeId=3B50D2C1-A1EC-4206-90D1-3A27A12FD9DC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18217
+10. 2025-10-22T06:15:31.850 | CVE Modified | source=secalert@redhat.com | changeId=73F0B61E-AF61-4F09-A0E3-F8F730421C2F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18218
+11. 2025-10-21T21:15:37.490 | CVE Modified | source=secalert@redhat.com | changeId=337318E6-4EC4-467A-B2C5-DB75D9FEF906
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15397
+12. 2025-10-16T09:15:33.797 | CVE Modified | source=secalert@redhat.com | changeId=35EE33B2-27A0-4725-95FD-68AFC008BCB3
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18219
+13. 2025-09-15T18:15:38.570 | CVE Modified | source=secalert@redhat.com | changeId=19E56013-DB14-483B-A5F0-9A86E849FDCB
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15827
+14. 2025-09-15T16:15:38.920 | CVE Modified | source=secalert@redhat.com | changeId=FDF32951-291E-4381-9F6B-4E7298AF22BD
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15828
+15. 2025-08-07T09:15:27.990 | CVE Modified | source=secalert@redhat.com | changeId=AD144B5A-C6EF-4EB8-A7A5-93817598C2DC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:13335
+16. 2025-08-06T16:15:29.870 | CVE Modified | source=secalert@redhat.com | changeId=B25DAA0A-8493-467D-B631-DED9D6B7F5DF
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:13267
+17. 2025-07-30T10:15:31.560 | CVE Modified | source=secalert@redhat.com | changeId=B89347ED-B644-43E2-AEED-E185FA11735B
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12237
+18. 2025-07-30T08:15:34.097 | CVE Modified | source=secalert@redhat.com | changeId=F8AB5403-A4CA-4EB9-AA4F-FC7514DC562F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12239
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12240
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12241
+19. 2025-07-29T16:15:24.833 | CVE Modified | source=secalert@redhat.com | changeId=51D7044C-CBF5-4B98-B77A-0C980156F558
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12199
+20. 2025-07-29T15:15:35.417 | CVE Modified | source=secalert@redhat.com | changeId=D830394A-6877-4B27-B1B2-A139BB7D8A8C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12099
+21. 2025-07-29T14:15:36.637 | CVE Modified | source=secalert@redhat.com | changeId=2C12969C-AE9B-4BC7-AA15-8D9E144B8869
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12098
+22. 2025-07-23T08:15:26.427 | CVE Modified | source=secalert@redhat.com | changeId=2D790D08-3B89-4666-A304-7D6339EDC1E4
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:11580
+23. 2025-07-09T14:15:32.927 | CVE Modified | source=secalert@redhat.com | changeId=00C27E28-BA7D-409F-BE45-1892C99AF75F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10698
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10699
+24. 2025-07-09T03:15:30.307 | CVE Modified | source=secalert@redhat.com | changeId=D434D418-0BF2-4728-97B3-C09A741326FC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10630
+25. 2025-06-16T16:15:19.370 | New CVE Received | source=secalert@redhat.com | changeId=526316F1-E669-4E0D-BBDC-68559F0083D2
+   - Added Description: A vulnerability was found in libxml2. Processing certain sch:name elements from the input XML file can trigger a memory corruption issue. This flaw allows an attacker to craft a malicious XML input file that can lead libxml to crash, resulting in a denial of service or other possible undefined behavior due to sensitive data being corrupted in memory.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H
+   - Added CWE: CWE-125
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-49796
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2372385
+
+
+Comment with CVE: All of the detected vulnerabilities look much better than all of the stuff that the normal sudo seems to hit every few years:
+
+[https://www.oligo.security/blog/new-sudo-vulnerabilities-cve-2025-32462-and-cve-2025-32463](https://www.oligo.security/blog/new-sudo-vulnerabilities-cve-2025-32462-and-cve-2025-32463)  
+[https://www.exploit-db.com/exploits/51217](https://www.exploit-db.com/exploits/51217)  
+[https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit](https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit)  
+[https://my.f5.com/manage/s/article/K23151384](https://my.f5.com/manage/s/article/K23151384)  
+[https://www.cvedetails.com/cve/CVE-2013-2777/](https://www.cvedetails.com/cve/CVE-2013-2777/)
+Comment is created on 2025-11-12 14:58:56+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1ov5q57/sudors_affected_by_multiple_security/nogqj6g/
+
+This comment is created 134 days after the CVE is registered
+
+CVE registered date: 2025-06-30 21:15:30.080000+00:00
+
+CVE Change History:
+1. 2025-11-03T20:18:27.727 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=75C8B937-8D4C-44B6-BC05-016F1D6C2DD8
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/06/msg00033.html
+2. 2025-07-25T15:15:26.497 | CVE Modified | source=cve@mitre.org | changeId=DD0D2FC0-A02F-4A4E-8845-ABC42A526B22
+   - Added Reference: https://access.redhat.com/security/cve/cve-2025-32462
+   - Added Reference: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32462
+   - Added Reference: https://explore.alas.aws.amazon.com/CVE-2025-32462.html
+   - Added Reference: https://lists.debian.org/debian-security-announce/2025/msg00118.html
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-32462
+   - Added Reference: https://ubuntu.com/security/notices/USN-7604-1
+   - Added Reference: https://www.suse.com/security/cve/CVE-2025-32462.html
+3. 2025-07-19T03:15:21.643 | CVE Modified | source=cve@mitre.org | changeId=76435F8D-7894-4959-A3BF-E7733B3DFA76
+   - Added Reference: https://www.sudo.ws/security/advisories/host_any/
+4. 2025-07-17T15:56:46.450 | Initial Analysis | source=nvd@nist.gov | changeId=5ED2F79E-2E6C-403C-80E2-F282703677C7
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:* versions up to (excluding) 1.9.17
+          *cpe:2.3:a:sudo_project:sudo:1.9.17:-:*:*:*:*:*:*
+   - Added Reference Type: MITRE: https://www.openwall.com/lists/oss-security/2025/06/30/2 Types: Mailing List, Third Party Advisory
+   - Added Reference Type: MITRE: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/ Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.stratascale.com/vulnerability-alert-CVE-2025-32462-sudo-host Types: Exploit, Third Party Advisory
+   - Added Reference Type: MITRE: https://www.sudo.ws/releases/changelog/ Types: Release Notes
+   - Added Reference Type: MITRE: https://www.sudo.ws/security/advisories/ Types: Vendor Advisory
+5. 2025-07-09T18:15:22.930 | CVE Modified | source=cve@mitre.org | changeId=C22BB706-26AE-4C2E-B242-372094610633
+   - Added Reference: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/
+6. 2025-06-30T21:15:30.080 | New CVE Received | source=cve@mitre.org | changeId=3B1E1198-ACD4-40FF-99B6-4B20B6685E78
+   - Added Description: Sudo before 1.9.17p1, when used with a sudoers file that specifies a host that is neither the current host nor ALL, allows listed users to execute commands on unintended machines.
+   - Added CVSS V3.1: AV:L/AC:H/PR:L/UI:N/S:C/C:N/I:L/A:N
+   - Added CWE: CWE-863
+   - Added Reference: https://www.openwall.com/lists/oss-security/2025/06/30/2
+   - Added Reference: https://www.stratascale.com/vulnerability-alert-CVE-2025-32462-sudo-host
+   - Added Reference: https://www.sudo.ws/releases/changelog/
+   - Added Reference: https://www.sudo.ws/security/advisories/
+
+
+Comment with CVE: [https://nvd.nist.gov/vuln/detail/cve-2025-32463](https://nvd.nist.gov/vuln/detail/cve-2025-32463)
+
+Highly mature software without any vulnerabilities.
+Comment is created on 2025-11-12 16:46:16+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1ov5q57/sudors_affected_by_multiple_security/nohc8jj/
+
+This comment is created 134 days after the CVE is registered
+
+CVE registered date: 2025-06-30 21:15:30.257000+00:00
+
+CVE Change History:
+1. 2025-11-05T19:26:48.393 | Modified Analysis | source=nvd@nist.gov | changeId=535A8885-E46F-461B-95C6-8F1805741BD3
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463 Types: US Government Resource
+2. 2025-10-21T23:16:59.997 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=675D6AB4-9FFC-4700-A2ED-3A8B6DF38353
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463
+3. 2025-10-21T20:20:35.043 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=BB2FDAB4-6716-45AA-9E5F-9DE6213D4440
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463 -> None
+4. 2025-10-21T19:21:16.037 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=F39D59A8-02E8-43C5-9437-45AC6366172D
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463
+5. 2025-09-30T13:30:30.213 | Modified Analysis | source=nvd@nist.gov | changeId=64590F8A-5E0A-4003-92F8-157DC1C2397E
+   - Added Reference Type: CISA-ADP: https://iototsecnews.jp/2025/07/01/linux-sudo-chroot-vulnerability-enables-hackers-to-elevate-privileges-to-root/ Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.sudo.ws/security/advisories/chroot_bug/ Types: Vendor Advisory
+   - Added Reference Type: MITRE: https://www.vicarius.io/vsociety/posts/cve-2025-32463-detect-sudo-vulnerability Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.vicarius.io/vsociety/posts/cve-2025-32463-mitigate-sudo-vulnerability Types: Mitigation, Third Party Advisory
+6. 2025-09-30T01:00:06.977 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=A60934A2-5979-4831-A7DC-93CDC26F1AA9
+   - Added Date Added: 2025-09-29
+   - Added Due Date: 2025-10-20
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Sudo Inclusion of Functionality from Untrusted Control Sphere Vulnerability
+7. 2025-07-22T15:15:26.150 | CVE Modified | source=cve@mitre.org | changeId=1CDB792A-05F7-443D-8DBF-6B6E882F48EE
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-32463-detect-sudo-vulnerability
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-32463-mitigate-sudo-vulnerability
+8. 2025-07-19T03:15:22.590 | CVE Modified | source=cve@mitre.org | changeId=BFAA8BB6-61C7-4575-892C-6582476750D4
+   - Added Reference: https://www.sudo.ws/security/advisories/chroot_bug/
+9. 2025-07-18T17:15:28.847 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=D7AD3F21-D4CA-475F-86DD-644D7DD8477C
+   - Added Reference: https://iototsecnews.jp/2025/07/01/linux-sudo-chroot-vulnerability-enables-hackers-to-elevate-privileges-to-root/
+10. 2025-07-17T15:56:53.310 | Initial Analysis | source=nvd@nist.gov | changeId=CFE007C8-40C6-4D88-AD0A-772BCE274C75
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:sudo_project:sudo:1.9.17:-:*:*:*:*:*:*
+          *cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:* versions from (including) 1.9.14 up to (excluding) 1.9.17
+   - Added CPE Configuration: OR
+          *cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp2:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*
+          *cpe:2.3:o:debian:debian_linux:13.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*
+          *cpe:2.3:o:redhat:enterprise_linux:10.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:opensuse:leap:15.6:*:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_desktop:15:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_desktop:15:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_server_for_sap:12:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_server_for_sap:12:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:25.04:*:*:*:-:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:24.10:*:*:*:-:*:*:*
+   - Added Reference Type: MITRE: https://access.redhat.com/security/cve/cve-2025-32463 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32463 Types: Issue Tracking, Third Party Advisory
+   - Added Reference Type: MITRE: https://explore.alas.aws.amazon.com/CVE-2025-32463.html Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://security-tracker.debian.org/tracker/CVE-2025-32463 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://ubuntu.com/security/notices/USN-7604-1 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.openwall.com/lists/oss-security/2025/06/30/3 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/ Types: Exploit, Third Party Advisory
+   ... (5 more detail items)
+11. 2025-07-09T18:15:23.847 | CVE Modified | source=cve@mitre.org | changeId=83FE6776-0BED-42C5-B314-DCBAAF040D92
+   - Added Reference: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/
+12. 2025-07-01T20:15:24.673 | CVE Modified | source=cve@mitre.org | changeId=EC2A85A7-EF02-4E51-87A5-7FD0A31F777A
+   - Added Reference: https://access.redhat.com/security/cve/cve-2025-32463
+   - Added Reference: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32463
+   - Added Reference: https://explore.alas.aws.amazon.com/CVE-2025-32463.html
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-32463
+   - Added Reference: https://ubuntu.com/security/notices/USN-7604-1
+   - Added Reference: https://www.suse.com/security/cve/CVE-2025-32463.html
+   - Added Reference: https://www.suse.com/support/update/announcement/2025/suse-su-202502177-1/
+13. 2025-06-30T21:15:30.257 | New CVE Received | source=cve@mitre.org | changeId=4EB1408C-6901-4DFF-A139-287702DE2AEA
+   - Added Description: Sudo before 1.9.17p1 allows local users to obtain root access because /etc/nsswitch.conf from a user-controlled directory is used with the --chroot option.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+   - Added CWE: CWE-829
+   - Added Reference: https://www.openwall.com/lists/oss-security/2025/06/30/3
+   - Added Reference: https://www.stratascale.com/vulnerability-alert-CVE-2025-32463-sudo-chroot
+   - Added Reference: https://www.sudo.ws/releases/changelog/
+   - Added Reference: https://www.sudo.ws/security/advisories/
+
+
+Comment with CVE: >  
+Going public today is CVE-2025-62518, or better known by the name given by the security researchers involved: TARmageddon.
+Comment is created on 2025-10-24 01:08:54+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1oek5lt/tarmageddon_strikes_high_profile_security/nl245xq/
+
+This comment is created 2 days after the CVE is registered
+
+CVE registered date: 2025-10-21 17:15:40.563000+00:00
+
+CVE Change History:
+1. 2025-10-21T17:15:40.563 | New CVE Received | source=security-advisories@github.com | changeId=20D17D53-780B-43AA-8A15-0D08DDB1C4EA
+   - Added Description: astral-tokio-tar is a tar archive reading/writing library for async Rust. Versions of astral-tokio-tar prior to 0.5.6 contain a boundary parsing vulnerability that allows attackers to smuggle additional archive entries by exploiting inconsistent PAX/ustar header handling. When processing archives with PAX-extended headers containing size overrides, the parser incorrectly advances stream position based on ustar header size (often zero) instead of the PAX-specified size, causing it to interpret file content as legitimate tar headers. This issue has been patched in version 0.5.6. There are no workarounds.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+   - Added CWE: CWE-843
+   - Added Reference: https://edera.dev/stories/tarmageddon
+   - Added Reference: https://github.com/astral-sh/tokio-tar/commit/22b3f884adb7a2adf1d3a8d03469533f5cbc8318
+   - Added Reference: https://github.com/astral-sh/tokio-tar/security/advisories/GHSA-j5gw-2vrg-8fgx
+   - Added Reference: https://github.com/astral-sh/uv/security/advisories/GHSA-w476-p2h3-79g9
+   - Added Reference: https://github.com/edera-dev/cve-tarmageddon
+
+
+Should send this to the API
+
+Comment with CVE: Initial access vectors also include phishing emails with malicious attachments or links, brute-forcing weak RDP or VPN passwords, and exploiting vulnerabilities such as CVE-2018-13379 in Fortinet VPNs.
+Comment is created on 2025-09-29 10:12:21+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1nte5gv/new_lockbit_ransomware_as_a_service_raas_50/ngsxexa/
+
+This comment is created 2308 days after the CVE is registered
+
+CVE registered date: 2019-06-04 21:29:00.233000+00:00
+
+CVE Change History:
+1. 2025-10-24T12:53:03.100 | Modified Analysis | source=nvd@nist.gov | changeId=B8FD65F1-AE25-4414-9D3B-AEE89E2ACC20
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379 Types: US Government Resource
+2. 2025-10-22T00:16:17.500 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=A391F57E-F3DD-4B0B-A5C3-557000C27116
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379
+3. 2025-10-21T20:17:07.960 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=2CAEA237-9DD8-4F86-B9B0-5B5F4180C97D
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379 -> None
+4. 2025-10-21T19:17:24.480 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=3225DB7F-DBF4-472E-BF09-03A139A897CB
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379
+5. 2025-01-27T21:30:45.530 | Modified Analysis | source=nvd@nist.gov | changeId=2753D559-B32A-42C7-A60D-5E4B7D099F50
+6. 2024-11-21T03:46:59.250 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=A7D09D01-1190-4A8F-A5FF-FEA9953D4C48
+   - Added Reference: https://fortiguard.com/advisory/FG-IR-18-384
+   - Added Reference: https://www.fortiguard.com/psirt/FG-IR-20-233
+7. 2024-10-24T13:58:45.067 | Modified Analysis | source=nvd@nist.gov | changeId=6029D704-8BB8-4425-A55A-65302AE4D5F0
+   - Changed CPE Configuration: OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (including) 1.2.8
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5 -> OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (excluding) 1.2.9
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5
+8. 2024-10-23T14:35:02.830 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=76F5444E-AAAC-4B2E-88BF-647EC707890F
+   - Added CWE: CISA-ADP CWE-22
+9. 2024-07-25T14:09:54.973 | Modified Analysis | source=nvd@nist.gov | changeId=54DB5BDB-34CC-4A8E-99F9-8800C67D32D9
+   - Changed Reference Type: https://www.fortiguard.com/psirt/FG-IR-20-233 No Types Assigned -> https://www.fortiguard.com/psirt/FG-IR-20-233 Vendor Advisory
+   - Changed CPE Configuration: OR
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (including) 5.6.7
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (including) 6.0.4 -> OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (including) 1.2.8
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5
+10. 2024-05-14T05:00:11.573 | CVE Modified | source=psirt@fortinet.com | changeId=DB00AE09-47CD-4DDF-824B-53FB59CA6C1B
+11. 2021-06-03T11:15:08.363 | CVE Modified | source=psirt@fortinet.com | changeId=01B18A12-1253-40BB-A775-05F2BE94FEFA
+   - Changed Description: An Improper Limitation of a Pathname to a Restricted Directory ("Path Traversal") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests. -> An Improper Limitation of a Pathname to a Restricted Directory ("Path Traversal") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 and FortiProxy 2.0.0, 1.2.0 to 1.2.8, 1.1.0 to 1.1.6, 1.0.0 to 1.0.7 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests.
+   - Added CVSS V3.1: Fortinet, Inc. AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H
+   - Removed Reference: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: http://www.securityfocus.com/bid/108693 [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ [Exploit, Third Party Advisory] -> None
+   - Removed Reference: https://github.com/blacklotuslabs/Development/blob/master/Mitigations/CVE/CVE-2018-13379/CVE-2018-13379%20-%20Summary%20%26%20Emergency%20Mitigations.pdf [No Types Assigned] -> None
+   - Removed Reference: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf [Third Party Advisory] -> None
+   - Added Reference: https://www.fortiguard.com/psirt/FG-IR-20-233 [No Types Assigned]
+12. 2020-11-19T13:15:12.517 | CVE Modified | source=psirt@fortinet.com | changeId=B9227934-A425-434A-9153-67CD5BC14835
+   - Added Reference: https://github.com/blacklotuslabs/Development/blob/master/Mitigations/CVE/CVE-2018-13379/CVE-2018-13379%20-%20Summary%20%26%20Emergency%20Mitigations.pdf [No Types Assigned]
+13. 2019-09-19T15:59:17.310 | Modified Analysis | source=nvd@nist.gov | changeId=DE5C10A7-FC59-4412-B50C-D9BD80FD5E1E
+   - Removed CVSS V3: NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N -> None
+   - Added CVSS V3.1: NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+   - Changed Reference Type: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html No Types Assigned -> http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html Third Party Advisory, VDB Entry
+   - Changed Reference Type: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html No Types Assigned -> http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html Third Party Advisory, VDB Entry
+   - Changed Reference Type: http://www.securityfocus.com/bid/108693 No Types Assigned -> http://www.securityfocus.com/bid/108693 Third Party Advisory, VDB Entry
+   - Changed Reference Type: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ No Types Assigned -> https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ Exploit, Third Party Advisory
+   - Changed Reference Type: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf No Types Assigned -> https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf Third Party Advisory
+14. 2019-08-29T21:15:10.383 | CVE Modified | source=psirt@fortinet.com | changeId=EA1198CF-D2A3-4E78-A8F9-C56393FB3AEE
+   - Added Reference: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf [No Types Assigned]
+   - Added Reference: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ [No Types Assigned]
+15. 2019-08-19T19:15:10.977 | CVE Modified | source=psirt@fortinet.com | changeId=CDE1CB98-F2DE-40F5-8E10-6D8770E6B301
+   - Added Reference: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [No Types Assigned]
+   - Added Reference: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [No Types Assigned]
+16. 2019-06-10T13:29:00.250 | CVE Modified | source=psirt@fortinet.com | changeId=8E59428C-6D0D-4F90-809B-ED79ABCF9F9F
+   - Added Reference: http://www.securityfocus.com/bid/108693 [No Types Assigned]
+17. 2019-06-05T13:50:47.640 | Initial Analysis | source=nvd@nist.gov | changeId=C6565CE3-FE54-47B9-8392-133B382A05F2
+   - Added CVSS V2: (AV:N/AC:L/Au:N/C:P/I:N/A:N)
+   - Added CVSS V3: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+   - Changed Reference Type: https://fortiguard.com/advisory/FG-IR-18-384 No Types Assigned -> https://fortiguard.com/advisory/FG-IR-18-384 Mitigation, Vendor Advisory
+   - Added CWE: CWE-22
+   - Added CPE Configuration: OR
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (including) 5.6.7
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (including) 6.0.4
+
+
+Comment with CVE: >  Just another example of wasting a lot of time and effort to solve a problem that didn't really exist
+
+https://nvd.nist.gov/vuln/detail/CVE-2025-5278
+https://nvd.nist.gov/vuln/detail/cve-2024-0684
+https://nvd.nist.gov/vuln/detail/CVE-2015-4042
+
+Errors caused by C are actually real.
+Comment is created on 2025-09-26 13:58:40+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1nr1bas/ubuntu_2510s_move_to_rust_coreutils_is_causing/ngb31c1/
+
+This comment is created 121 days after the CVE is registered
+
+CVE registered date: 2025-05-27 21:15:23.197000+00:00
+
+CVE Change History:
+1. 2025-10-22T20:15:37.320 | CVE Modified | source=secalert@redhat.com | changeId=68D69344-1721-4EEF-B9A7-2586DAC6FFBF
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+2. 2025-05-29T18:15:24.290 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5F8173A7-E325-4CF5-B137-AD1D0779815C
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/2
+3. 2025-05-29T16:15:41.723 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C9F8AA9-0A93-4026-BEA9-92481497F9FD
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/tree/NEWS?id=8c9602e3a145e9596dc1a63c6ed67865814b6633#n14
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-5278
+4. 2025-05-29T13:15:26.473 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=6ABEEE52-12F0-48D7-812E-E0C0E2995F42
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/1
+5. 2025-05-28T01:15:19.730 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=7DA8D346-CA91-4067-B035-F2E681910D0B
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/27/2
+6. 2025-05-27T21:15:23.197 | New CVE Received | source=secalert@redhat.com | changeId=6CDD543F-A90C-4286-BCC3-FE83EC016F4A
+   - Added Description: A flaw was found in GNU Coreutils. The sort utility's begfield() function is vulnerable to a heap buffer under-read. The program may access memory outside the allocated buffer if a user runs a crafted command using the traditional key format. A malicious input could lead to a crash or leak sensitive data.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L
+   - Added CWE: CWE-121
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-5278
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2368764
+
+

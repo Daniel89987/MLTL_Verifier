@@ -156,7 +156,32 @@ def format_cve_history(changes: List[Dict[str, Any]], max_events: int = 25) -> s
 
 	return "\n".join(lines) + "\n"
 
+#Check if the CVE is newly registered
+def is_new_cve_event(changes, comment_date_str):
+	"""
+	Returns True if the comment is posted after the CVE's change event is 'New CVE Received'
+	"""
+	if not changes:
+		return False
+	
+	first_event = changes[0]
+	if first_event.get("eventName", "") != "New CVE Received":
+		return False
 
+	comment_date = datetime.fromisoformat(comment_date_str)
+	created_date = datetime.fromisoformat(first_event["created"])
+
+	if comment_date <= created_date:
+		return False
+
+	# If there's only one event, the comment is after creation with no later status
+	if len(changes) == 1:
+		return True
+
+	# Check that the comment came before the next status change
+	next_event_date = datetime.fromisoformat(changes[1]["created"])
+	return comment_date < next_event_date
+	
 
 #Fetch CVE data
 def fetch_cve_published(cve_id: str, api_key: str | None = None) -> datetime | None:
@@ -272,7 +297,7 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 
 		comment_diff_days = (comment_created_at - pub).days
 		post_diff_days = (title_created_at - pub).days
-		if 0 <= comment_diff_days and comment_diff_days <= 10:
+		if 0 <= comment_diff_days:# and comment_diff_days <= 10:
 			#print("WE HAVE A MATCH")
 			#print(text)
 			with open("output1.txt", "a") as f:
@@ -296,6 +321,47 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 				f.write("\n\nCVE Change History:\n")
 				f.write(history_text)
 				f.write("\n\n")
+				
+				reddit_id_string = ""
+				
+				#TODO: Post to API
+				post_link = "https://releasetrain.io/api/reddit"
+				api_link = "https://releasetrain.io/api/reddit/"
+				
+				if is_new_cve_event(changes, comment_dates):
+					#BEGIN
+					f.write("Should send this to the API\n\n")
+					match = re.search(r'/comments/([a-zA-Z0-9]+)/', comment_link)
+					if match:
+						#f.write(str(match.group(1)))
+						reddit_id_string = str(match.group(1))
+					
+					api_link = api_link + reddit_id_string
+					
+					print(api_link)
+					
+					r = requests.get(api_link)
+					#r.raise_for_status()
+					
+					new_cve = {
+						"cveId": cves,
+						"commentText": text,
+						"linkToComment": comment_link,
+						"commentDate": str(comment_created_at),
+						"cveChangeHistory": str(history_text)
+					}
+					
+					#print(new_cve)
+
+					payload = r.json()
+					#posts = payload.get("data", [])
+					
+					payload["detectedCVEs"] = []
+					payload["detectedCVEs"].append(new_cve)
+					#END
+					response = requests.put(post_link, json=payload, timeout=30)
+					response.raise_for_status()
+					
 			break
 
 
@@ -314,15 +380,6 @@ def vuln_score(text: str) -> float:
 def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, link, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
-	"""
-	with open("output1.txt", "a") as f:
-		f.write("Post Title: ")
-		f.write(title)
-		f.write("\n")
-		f.write("Post Created: ")
-		f.write(title_date)
-		f.write("\n")
-	"""
 	comment_found_positive = False
 
 	for text, emb in zip(strings, text_embs):
@@ -331,31 +388,7 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 			#print(text)
 			
 			positive_comments.append(text)
-			#post_with_positive_comment_dates.append
-			#for details in reddit_comment_details:
-			#if text == reddit_comment_details[index]["body"]:
-				#if text == details["body"]:
-					#positive_comments.append(reddit_comment_details[index])
-			#print(text)
-			#print(" THIS IS THE COMMENT BODY WE ARE COMPARING TO: ")
-			#print(reddit_comment_details[index]["body"])
-			#print(index)
-			"""
-			comment_found_positive = True
-			f.write("Comment: ")
-			f.write(text)
-			f.write("\n")
-			f.write("Comment Created (UTC, in mm/dd/yyyy): ")
-			f.write(str(month))
-			f.write("/")
-			f.write(str(day))
-			f.write("/")
-			f.write(str(year))
-			f.write("\n")
-			f.write("\n")
-			"""
-			#cve_published = load_cve_published_map("nvdcve-2.0-modified.json.gz")
-			#print_strings_within_delta(positive_comments, positive_comment_dates, cve_published)#, delta)
+			
 			positive_comment_dates.append(detailed_dates)
 			
 			
@@ -391,13 +424,7 @@ def reddit_posts(name):
 			#print("Found subreddit")
 			found_sub = True
 			if "comments" in time:
-			#elif found_sub and "comments" in time:
-				#print("comments?")
-				#print(time["comments"])
 				found_sub = False
-				#print("Parsing comments")
-				#for word in terms:
-				#print(time)
 				for comment_body in time["comments"]:
 						#if word in comment_body["body"].lower() and first_match == False:
 						reddit_post_dates.append(datetime.fromisoformat(time["created_utc"]).date())
@@ -443,14 +470,6 @@ if __name__ == "__main__":
 	#Ask the user to input the name of the software and delta value, which has to be
 	#more than or equal to 0
 	name = str(input("Enter the name of the target software: ").lower())
-	
-	#delta = int(input("Enter the value for delta: "))
-	
-	#while delta < 0:
-		#delta = int(input("Invalid input! Enter the value for delta: "))
-		
-	#Attack vector is found if there is a reddit post made within the *delta days after a 
-	#linux update is released
 	pass_operator = operator.lt
 	
 	reddits = reddit_posts(name)

@@ -330,7 +330,7 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 				
 				if is_new_cve_event(changes, comment_dates):
 					#BEGIN
-					f.write("Should send this to the API\n\n")
+					f.write("The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:\n")
 					match = re.search(r'/comments/([a-zA-Z0-9]+)/', comment_link)
 					if match:
 						#f.write(str(match.group(1)))
@@ -339,6 +339,8 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 					api_link = api_link + reddit_id_string
 					
 					print(api_link)
+					f.write(api_link)
+					f.write("\n\n")
 					
 					r = requests.get(api_link)
 					#r.raise_for_status()
@@ -405,6 +407,11 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 def reddit_posts(name):
 	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
 	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=100")
+	
+	if response.status_code != 200:
+		print(f"API returned status {response.status_code}: {response.text[:200]}")
+		return []
+	
 	data = response.json()
 	
 	reddit_post_dates = []
@@ -466,24 +473,40 @@ if __name__ == "__main__":
 	
 	
 	open("output1.txt", "w").close()
+	#name_api = "https://releasetrain.io/api/c/os"
+	name_api = "https://releasetrain.io/api/reddit/meta/subreddits"
 	
-	#Ask the user to input the name of the software and delta value, which has to be
-	#more than or equal to 0
-	name = str(input("Enter the name of the target software: ").lower())
-	pass_operator = operator.lt
+	info = requests.get(name_api)
+	with open("output1.txt", "a") as f:
 	
-	reddits = reddit_posts(name)
-	
-	
-	if len(reddits) == 0:
-		print("\nError, no matching subreddit found")
-		
-	else:
-		using_global = False
-		
-		print("Results recorded, please check output text file for details")
-		
-		
+		for name in info.json()["data"]:
+			#Delay each iteration by 2 seconds to avoid overloading the server
+			time.sleep(2)
+			#name = "rust"
+			print("Now finding matches for ")
+			print(name)
+			f.write("Now finding matches for ")
+			f.write(name)
+			f.write("\n\n")
+			
+			#Ask the user to input the name of the software and delta value, which has to be
+			#more than or equal to 0
+			#name = str(input("Enter the name of the target software: ").lower())
+			#pass_operator = operator.lt
+			
+			reddits = reddit_posts(name)
+			
+			
+			if len(reddits) == 0:
+				print("\nError, no matching subreddit found\n")
+				#f.write("\nError, no matching subreddit found")
+				
+			else:
+				using_global = False
+				
+				print("Results recorded, please check output text file for details")
+			
+			
 	
 	
 	

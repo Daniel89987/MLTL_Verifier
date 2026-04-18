@@ -276,7 +276,7 @@ def parse_created(ts: str) -> datetime:
 	
 
 #This function prints out the details of the registered CVEs in reddit comments.
-def print_texts_within_delta(text, created_str, comment_dates, comment_link):
+def print_texts_within_delta(text, created_str, comment_dates, comment_link, redditId, source="Comment"):
 
 	#for text, created_str in zip(texts, created_list):
 	cves = extract_cves(text)
@@ -301,14 +301,14 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 			#print("WE HAVE A MATCH")
 			#print(text)
 			with open("output1.txt", "a") as f:
-				f.write("Comment with CVE: ")
+				f.write(source + " with CVE: ")
 				f.write(text)
-				f.write("\nComment is created on ")
+				f.write("\n" + source + " is created on ")
 				f.write(str(comment_created_at))
 				f.write("\n")
-				f.write("\nLink to comment: ")
+				f.write("\nLink to " + source.lower() + ": ")
 				f.write(comment_link)
-				f.write("\n\nThis comment is created ")
+				f.write("\n\nThis " + source.lower() + " is created ")
 				f.write(str(comment_diff_days))
 				f.write(" days after the CVE is registered\n")
 				f.write("\nCVE registered date: ")
@@ -324,17 +324,18 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 				
 				reddit_id_string = ""
 				
-				#TODO: Post to API
 				post_link = "https://releasetrain.io/api/reddit"
 				api_link = "https://releasetrain.io/api/reddit/"
 				
 				if is_new_cve_event(changes, comment_dates):
 					#BEGIN
-					f.write("The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:\n")
+					f.write("The above " + source.lower() + " is posted after the CVE is registered but before it was analyzed! The following link is the link to the " + source.lower() + " details:\n")
 					match = re.search(r'/comments/([a-zA-Z0-9]+)/', comment_link)
 					if match:
 						#f.write(str(match.group(1)))
 						reddit_id_string = str(match.group(1))
+					else:
+						reddit_id_string = redditId
 					
 					api_link = api_link + reddit_id_string
 					
@@ -342,9 +343,11 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 					f.write(api_link)
 					f.write("\n\n")
 					
-					r = requests.get(api_link)
-					#r.raise_for_status()
-					
+					try:
+						r = requests.get(api_link)
+						r.raise_for_status()
+					except requests.exceptions.HTTPError as e:
+						print("Error getting api link")
 					new_cve = {
 						"cveId": cves,
 						"commentText": text,
@@ -361,8 +364,13 @@ def print_texts_within_delta(text, created_str, comment_dates, comment_link):
 					payload["detectedCVEs"] = []
 					payload["detectedCVEs"].append(new_cve)
 					#END
-					response = requests.put(post_link, json=payload, timeout=30)
-					response.raise_for_status()
+					try:
+						response = requests.put(post_link, json=payload, timeout=30)
+						response.raise_for_status()
+					except requests.exceptions.HTTPError as e:
+						print(f"WARNING: Failed to PUT to API: {e}")
+					#response = requests.put(post_link, json=payload, timeout=30)
+					#response.raise_for_status()
 					
 			break
 
@@ -379,7 +387,7 @@ def vuln_score(text: str) -> float:
 	return cosine(emb, topic_emb)
 
 #This function writes to the output1.txt file if it identifies a comment that has a potential CVE
-def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, link, threshold=0.35):
+def print_vuln_texts(strings, title, title_date, year, month, day, detailed_dates, link, redditId, threshold=0.35):
 	text_embs = model.encode(strings)
 	index = 0
 	comment_found_positive = False
@@ -394,7 +402,7 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 			positive_comment_dates.append(detailed_dates)
 			
 			
-			print_texts_within_delta(text, title_date, detailed_dates, link)
+			print_texts_within_delta(text, title_date, detailed_dates, link, redditId)
 			
 		index+=1
 	"""
@@ -403,9 +411,30 @@ def print_vuln_texts(strings, title, title_date, year, month, day, detailed_date
 	"""
 
 
+#This function checks the post title for CVE mentions and processes them
+def check_title_for_cves(title, title_date, post_link, redditId):
+	"""
+	Scans the post title for CVE identifiers. If found, treats the title
+	as both the text and uses the post creation date for temporal verification.
+	"""
+	title_text = html.unescape(title)
+	cves = extract_cves(title_text)
+	if not cves:
+		return
+	
+	#The title contains CVE mentions, run it through the vulnerability scoring
+	score = vuln_score(title_text)
+	if score >= 0.35:
+		positive_comments.append(title_text)
+		positive_comment_dates.append(title_date)
+		#For titles, the comment date and the post date are the same
+		print_texts_within_delta(title_text, title_date, title_date, post_link, redditId, source="Title")
+
+
 #Parse the reddit data, if the post is in subreddit store the release dates into an array and return it
-def reddit_posts(name):
-	#response = requests.get("https://releasetrain.io/api/reddit/query/positive")
+def reddit_posts(name, data):
+	"""
+	response = requests.get("https://releasetrain.io/api/reddit/query/positive")
 	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=100")
 	
 	if response.status_code != 200:
@@ -413,7 +442,7 @@ def reddit_posts(name):
 		return []
 	
 	data = response.json()
-	
+	"""
 	reddit_post_dates = []
 	
 	terms = ["unauthorized", "access", "account", "leak", "loss", "cve", "deletion", "privacy", "security", "permission", "breach", "declined"]
@@ -428,8 +457,13 @@ def reddit_posts(name):
 		#all_comments = time["comments"]
 		
 		if time["subreddit"].lower() == name:
-			#print("Found subreddit")
+			print(f"  Matched subreddit: {time['subreddit']} for name={name}")
 			found_sub = True
+			
+			#Check the post title for CVE mentions
+			post_permalink = time.get("permalink", "")
+			check_title_for_cves(time["title"], time["created_utc"], post_permalink, time["redditId"])
+			
 			if "comments" in time:
 				found_sub = False
 				for comment_body in time["comments"]:
@@ -457,7 +491,7 @@ def reddit_posts(name):
 							#reddit_comment_details.append(s)
 							
 							#print("-", s)
-						print_vuln_texts(matches, time["title"], time["created_utc"], year, month, day, comment_body["created_utc"], comment_body["permalink"])
+						print_vuln_texts(matches, time["title"], time["created_utc"], year, month, day, comment_body["created_utc"], comment_body["permalink"], time["redditId"])
 						
 						#print(sentences)
 						#break
@@ -475,8 +509,12 @@ if __name__ == "__main__":
 	open("output1.txt", "w").close()
 	#name_api = "https://releasetrain.io/api/c/os"
 	name_api = "https://releasetrain.io/api/reddit/meta/subreddits"
-	
 	info = requests.get(name_api)
+	
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=100")
+	all_data = response.json()
+	
+	
 	with open("output1.txt", "a") as f:
 	
 		for name in info.json()["data"]:
@@ -485,28 +523,23 @@ if __name__ == "__main__":
 			#name = "rust"
 			print("Now finding matches for ")
 			print(name)
-			f.write("Now finding matches for ")
-			f.write(name)
-			f.write("\n\n")
+			#f.write("Now finding matches for ")
+			#f.write(name)
+			#f.write("\n\n")
 			
 			#Ask the user to input the name of the software and delta value, which has to be
 			#more than or equal to 0
 			#name = str(input("Enter the name of the target software: ").lower())
 			#pass_operator = operator.lt
 			
-			reddits = reddit_posts(name)
+			reddits = reddit_posts(name, all_data)
 			
 			
 			if len(reddits) == 0:
-				print("\nError, no matching subreddit found\n")
-				#f.write("\nError, no matching subreddit found")
+				print("\nError, no matching CVE found in subreddit\n")
+				#f.write("\nError, no matching subreddit found\n\n")
 				
 			else:
 				using_global = False
 				
 				print("Results recorded, please check output text file for details")
-			
-			
-	
-	
-	

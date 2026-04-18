@@ -1,7 +1,505 @@
+Comment with CVE: There are exploits that work without any user interaction, such as [this](https://socprime.com/blog/cve-2025-48593-vulnerability-in-android/), but hard to say how prevalent they are.
+Comment is created on 2025-12-29 17:04:35+00:00
+
+Link to comment: https://reddit.com/r/Android/comments/1pyn777/nearly_a_billion_active_android_devices_are/nwknwwr/
+
+This comment is created 41 days after the CVE is registered
+
+CVE registered date: 2025-11-18 05:16:10.350000+00:00
+
+CVE Change History:
+1. 2025-11-19T18:50:36.580 | Initial Analysis | source=nvd@nist.gov | changeId=248AEF2C-7E1E-41F4-B1C8-0A082C174679
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:o:google:android:13.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:14.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:15.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:16.0:*:*:*:*:*:*:*
+   - Added Reference Type: Android (associated with Google Inc. or Open Handset Alliance): https://android.googlesource.com/platform/packages/modules/Bluetooth/+/5ed63461b44198c80d5aff7e1af1df812f782abb Types: Product
+   - Added Reference Type: Android (associated with Google Inc. or Open Handset Alliance): https://android.googlesource.com/platform/packages/modules/Bluetooth/+/c69c78d7c4f623201f35831d32e6c401156e76cc Types: Product
+   - Added Reference Type: Android (associated with Google Inc. or Open Handset Alliance): https://source.android.com/security/bulletin/2025-11-01 Types: Vendor Advisory
+2. 2025-11-18T11:15:47.810 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=FF43718A-518C-4AD8-9BAC-C0EA46342C46
+   - Added CVSS V3.1: AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+   - Added CWE: CWE-416
+3. 2025-11-18T05:16:10.350 | New CVE Received | source=security@android.com | changeId=08724B5F-61D4-4919-B957-1122CB219104
+   - Added Description: In bta_hf_client_cb_init of bta_hf_client_main.cc, there is a possible remote code execution due to a use after free. This could lead to remote code execution with no additional execution privileges needed. User interaction is not needed for exploitation.
+   - Added Reference: https://android.googlesource.com/platform/packages/modules/Bluetooth/+/5ed63461b44198c80d5aff7e1af1df812f782abb
+   - Added Reference: https://android.googlesource.com/platform/packages/modules/Bluetooth/+/c69c78d7c4f623201f35831d32e6c401156e76cc
+   - Added Reference: https://source.android.com/security/bulletin/2025-11-01
+
+
+Comment with CVE: **CVE-2025-21042** - `out-of-bounds write in libimagecodec.quram.so` (closed-source image parsing library developed by Quramsoft that implements support for various image formats) - was [patched by Samsung in April 2025](https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=04).
+Comment is created on 2025-11-08 07:42:34+00:00
+
+Link to comment: https://reddit.com/r/Android/comments/1orgbv4/new_landfall_spyware_exploited_samsung_zeroday/nnqf8l1/
+
+This comment is created 56 days after the CVE is registered
+
+CVE registered date: 2025-09-12 08:15:44.743000+00:00
+
+CVE Change History:
+1. 2025-11-12T14:32:28.317 | Modified Analysis | source=nvd@nist.gov | changeId=CCD05DD6-2A9B-4B7F-90A7-5A5BEDDB27DC
+   - Added Reference Type: CISA-ADP: https://unit42.paloaltonetworks.com/landfall-is-new-commercial-grade-android-spyware/ Types: Technical Description, Third Party Advisory
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21042 Types: US Government Resource
+2. 2025-11-11T02:00:02.327 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=4A366A59-40F7-4618-AF2E-38A31C2B54B7
+   - Added Date Added: 2025-11-10
+   - Added Due Date: 2025-12-01
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Samsung Mobile Devices Out-of-Bounds Write Vulnerability
+3. 2025-11-10T19:15:56.463 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=895695FB-F32D-4457-BF8A-839F36012DE8
+   - Added Reference: https://unit42.paloaltonetworks.com/landfall-is-new-commercial-grade-android-spyware/
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21042
+4. 2025-09-19T20:12:59.913 | Initial Analysis | source=nvd@nist.gov | changeId=8F30BDE5-2FE3-4801-A78A-DD8850477F88
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+   - Added CWE: CWE-787
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-mar-2025-r1:*:*:*:*:*:*
+   - Added Reference Type: Samsung Mobile: https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=04 Types: Vendor Advisory
+5. 2025-09-12T08:15:44.743 | New CVE Received | source=mobile.security@samsung.com | changeId=CF0F515D-8A03-4571-ABF8-58137A0FB843
+   - Added Description: Out-of-bounds write in libimagecodec.quram.so prior to SMR Apr-2025 Release 1 allows remote attackers to execute arbitrary code.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+   - Added Reference: https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=04
+
+
+Comment with CVE: **CVE-2025-21043**, using the same component as above, was [patched by Samsung in September 2025](https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09).
+Comment is created on 2025-11-08 07:42:34+00:00
+
+Link to comment: https://reddit.com/r/Android/comments/1orgbv4/new_landfall_spyware_exploited_samsung_zeroday/nnqf8l1/
+
+This comment is created 56 days after the CVE is registered
+
+CVE registered date: 2025-09-12 08:15:44.920000+00:00
+
+CVE Change History:
+1. 2025-10-30T15:36:12.360 | Modified Analysis | source=nvd@nist.gov | changeId=21F91B7D-E4A5-48AC-B5CC-080348039F6F
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21043 Types: US Government Resource
+2. 2025-10-21T23:16:48.313 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=D2196709-F755-4890-97AB-BEB1D1A495D3
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21043
+3. 2025-10-21T20:20:27.100 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=5F66544E-FD52-45BB-843A-0DEA51377A3F
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21043 -> None
+4. 2025-10-21T19:21:07.033 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=DF18A422-CAAC-4135-959C-BAB836924899
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-21043
+5. 2025-10-03T01:00:02.520 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=6F2F0019-9547-480C-AB29-99099752DDC3
+   - Added Date Added: 2025-10-02
+   - Added Due Date: 2025-10-23
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Samsung Mobile Devices Out-of-Bounds Write Vulnerability
+6. 2025-09-19T20:10:07.140 | Initial Analysis | source=nvd@nist.gov | changeId=5889F507-0263-4E03-8B2A-6D8F04407C2E
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+   - Added CWE: CWE-787
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2023-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-apr-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-dec-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-feb-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jan-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jun-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-mar-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-nov-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-oct-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-sep-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-apr-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-dec-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-feb-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jan-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-mar-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2021-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-nov-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-oct-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2022-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-sep-2024-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-apr-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-mar-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-aug-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-jul-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:13.0:smr-may-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-aug-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jul-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-jun-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:14.0:smr-may-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-aug-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-jul-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-jun-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:15.0:smr-may-2025-r1:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:16.0:-:*:*:*:*:*:*
+          *cpe:2.3:o:samsung:android:16.0:smr-aug-2025-r1:*:*:*:*:*:*
+   - Added Reference Type: Samsung Mobile: https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09 Types: Vendor Advisory
+7. 2025-09-12T08:15:44.920 | New CVE Received | source=mobile.security@samsung.com | changeId=E23A2C2D-032D-43B1-9888-4B41BBCF6AA6
+   - Added Description: Out-of-bounds write in libimagecodec.quram.so prior to SMR Sep-2025 Release 1 allows remote attackers to execute arbitrary code.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+   - Added Reference: https://security.samsungmobile.com/securityUpdate.smsb?year=2025&month=09
+
+
+Comment with CVE: Per Google from the article:
+
+>In an email, a Google representative wrote, “We issued a patch for CVE-2025-48561 in the September Android security bulletin, which partially mitigates this behavior.
+Comment is created on 2025-10-14 12:03:47+00:00
+
+Link to comment: https://reddit.com/r/Android/comments/1o5ynp8/hackers_can_steal_2fa_codes_and_private_messages/njfnbos/
+
+This comment is created 39 days after the CVE is registered
+
+CVE registered date: 2025-09-04 19:15:43.543000+00:00
+
+CVE Change History:
+1. 2025-09-26T14:00:49.093 | Modified Analysis | source=nvd@nist.gov | changeId=5795296F-2B4A-4D9B-A8D5-BE9F55EB3059
+2. 2025-09-08T19:15:35.937 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=1EEEAD81-DB1D-417F-B730-E3D6FC0FBB5C
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+   - Added CWE: CWE-203
+3. 2025-09-05T19:08:15.010 | Initial Analysis | source=nvd@nist.gov | changeId=93A2F5CA-CB20-43D8-848E-5219726B6E31
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+   - Added CWE: CWE-203
+   - Added CPE Configuration: OR
+          *cpe:2.3:o:google:android:13.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:14.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:15.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:google:android:16.0:*:*:*:*:*:*:*
+   - Added Reference Type: Android (associated with Google Inc. or Open Handset Alliance): https://android.googlesource.com/platform/frameworks/native/+/20465375a1d0cb71cdb891235a9f8a3fba31dbf6 Types: Patch
+   - Added Reference Type: Android (associated with Google Inc. or Open Handset Alliance): https://source.android.com/security/bulletin/2025-09-01 Types: Vendor Advisory
+4. 2025-09-04T19:15:43.543 | New CVE Received | source=security@android.com | changeId=07A37F17-88B3-4546-AA3F-56650FC745A1
+   - Added Description: In multiple locations, there is a possible way to access data displayed on the screen due to side channel information disclosure. This could lead to local information disclosure with no additional execution privileges needed. User interaction is not needed for exploitation.
+   - Added Reference: https://android.googlesource.com/platform/frameworks/native/+/20465375a1d0cb71cdb891235a9f8a3fba31dbf6
+   - Added Reference: https://source.android.com/security/bulletin/2025-09-01
+
+
+Title with CVE: Apache Tomcat CVE-2025-55752, CVE-2025-55754, and CVE-2025-61795 affecting 9.x and older (notably 8.5 was checked)
+Title is created on 2025-11-11 00:13:31+00:00
+
+Link to title: https://reddit.com/r/apache/comments/1otup4e/apache_tomcat_cve202555752_cve202555754_and/
+
+This title is created 14 days after the CVE is registered
+
+CVE registered date: 2025-10-27 18:15:42.283000+00:00
+
+CVE Change History:
+1. 2025-11-14T17:44:41.047 | Initial Analysis | source=nvd@nist.gov | changeId=F9E2822E-C293-4D73-907D-B1928C6ECD50
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone11:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone12:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone13:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone14:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone15:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone16:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone17:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone19:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone18:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone20:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone21:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone22:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone23:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone24:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone27:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone25:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone26:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:-:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 10.0.0 up to (excluding) 10.0.27
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 8.5.6 up to (including) 8.5.100
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 9.0.1 up to (excluding) 9.0.109
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 10.1.0 up to (excluding) 10.1.45
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 11.0.0 up to (excluding) 11.0.11
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/10/27/4 Types: Mailing List, Third Party Advisory
+   - Added Reference Type: Apache Software Foundation: https://lists.apache.org/thread/n05kjcwyj1s45ovs8ll1qrrojhfb1tog Types: Issue Tracking, Vendor Advisory
+   - Added Reference Type: CVE: https://www.vicarius.io/vsociety/posts/cve-2025-55752-detect-apache-tomcat-vulnerability Types: Exploit, Third Party Advisory
+   - Added Reference Type: CVE: https://www.vicarius.io/vsociety/posts/cve-2025-55752-mitigate-apache-tomcat-vulnerability Types: Mitigation, Third Party Advisory
+2. 2025-11-10T22:15:35.940 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=723AE1F7-B7A2-4130-9893-C77C72C97916
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-55752-detect-apache-tomcat-vulnerability
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-55752-mitigate-apache-tomcat-vulnerability
+3. 2025-11-04T22:16:31.213 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=C6A3C75D-B6ED-4D62-BA68-4104DA73D9D2
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/10/27/4
+4. 2025-10-27T18:15:42.283 | New CVE Received | source=security@apache.org | changeId=04F0073B-AE5B-44B3-AABC-E70338A9F834
+   - Added Description: Relative Path Traversal vulnerability in Apache Tomcat.
+
+The fix for bug 60013 introduced a regression where the       rewritten URL was normalized before it was decoded. This introduced the       possibility that, for rewrite rules that rewrite query parameters to the       URL, an attacker could manipulate the request URI to bypass security       constraints including the protection for /WEB-INF/ and /META-INF/. If PUT requests were also enabled then malicious files could be uploaded leading to remote code execution. PUT requests are normally limited to trusted users and it is considered unlikely that PUT requests would be enabled in conjunction with a rewrite that manipulated the URI.
+
+
+
+This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.10, from 10.1.0-M1 through 10.1.44, from 9.0.0.M11 through 9.0.108.
+
+The following versions were EOL at the time the CVE was created but are 
+known to be affected: 8.5.6 though 8.5.100. Other, older, EOL versions may also be affected.
+Users are recommended to upgrade to version 11.0.11 or later, 10.1.45 or later or 9.0.109 or later, which fix the issue.
+   - Added CWE: CWE-23
+   - Added Reference: https://lists.apache.org/thread/n05kjcwyj1s45ovs8ll1qrrojhfb1tog
+5. 2025-10-27T18:15:42.283 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=77AB9F97-15DB-4E1A-8367-672A9DFE4544
+   - Added CVSS V3.1: AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+Title with CVE: Chromebook not updating to the new update that fixes CVE-2025-6554
+Title is created on 2025-07-02 00:50:53+00:00
+
+Link to title: https://reddit.com/r/chrome/comments/1lpij7v/chromebook_not_updating_to_the_new_update_that/
+
+This title is created 1 days after the CVE is registered
+
+CVE registered date: 2025-06-30 22:15:29.873000+00:00
+
+CVE Change History:
+1. 2025-10-24T14:11:20.707 | Modified Analysis | source=nvd@nist.gov | changeId=2CE950EA-E1CF-490D-B99F-CE60D5F0848F
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-6554 Types: US Government Resource
+2. 2025-10-21T23:17:09.350 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=2A8EA7F4-AB61-40DC-A33B-C39322327689
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-6554
+3. 2025-10-21T20:20:56.653 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=721B171F-102B-4A33-94B3-28353BFF5561
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-6554 -> None
+4. 2025-10-21T19:21:25.690 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=81E9EAAF-113A-4D00-8B33-B264F55E54DE
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-6554
+5. 2025-07-16T14:13:52.330 | Reanalysis | source=nvd@nist.gov | changeId=CE360A8F-7F30-4355-B592-D2B9F11E61FD
+   - Removed CPE Configuration: AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.96
+     OR
+          cpe:2.3:o:linux:linux_kernel:-:*:*:*:*:*:*:* -> None
+   - Changed CPE Configuration: AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.92
+     OR
+          cpe:2.3:o:apple:macos:-:*:*:*:*:*:*:* -> AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.92
+     OR
+          cpe:2.3:o:linux:linux_kernel:-:*:*:*:*:*:*:*
+          cpe:2.3:o:apple:macos:-:*:*:*:*:*:*:*
+6. 2025-07-15T18:14:10.117 | Reanalysis | source=nvd@nist.gov | changeId=2502BB15-0667-4609-B632-12B6481704AA
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.96
+     OR
+          cpe:2.3:o:microsoft:windows:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.96
+     OR
+          cpe:2.3:o:linux:linux_kernel:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.92
+     OR
+          cpe:2.3:o:apple:macos:-:*:*:*:*:*:*:*
+   - Removed CPE Configuration: OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.96 -> None
+7. 2025-07-03T14:36:33.257 | Initial Analysis | source=nvd@nist.gov | changeId=C2893C47-DB14-4FA5-A6DD-94EC399B26BF
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 138.0.7204.96
+   - Added Reference Type: Chrome: https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop_30.html Types: Vendor Advisory
+   - Added Reference Type: Chrome: https://issues.chromium.org/issues/427663123 Types: Permissions Required
+8. 2025-07-03T01:00:02.553 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=F5B7CAA9-6E0F-457F-A16D-9101C0707593
+   - Added Date Added: 2025-07-02
+   - Added Due Date: 2025-07-23
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Google Chromium V8 Type Confusion Vulnerability
+9. 2025-07-01T14:15:41.410 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=5746939E-BADC-4D0A-8092-BD525E72C87E
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+10. 2025-06-30T22:15:29.873 | New CVE Received | source=chrome-cve-admin@google.com | changeId=2485F560-433F-4527-85E3-E5C08DBD61A5
+   - Added Description: Type confusion in V8 in Google Chrome prior to 138.0.7204.96 allowed a remote attacker to perform arbitrary read/write via a crafted HTML page. (Chromium security severity: High)
+   - Added CWE: CWE-843
+   - Added Reference: https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop_30.html
+   - Added Reference: https://issues.chromium.org/issues/427663123
+
+
+Title with CVE: 🔒 Update Chrome Today! – New 0-day Vulnerability (CVE-2025-5419) Is Being Exploited in the Wild
+Title is created on 2025-06-04 08:02:09+00:00
+
+Link to title: https://reddit.com/r/chrome/comments/1l2zxcb/update_chrome_today_new_0day_vulnerability/
+
+This title is created 1 days after the CVE is registered
+
+CVE registered date: 2025-06-03 00:15:21.043000+00:00
+
+CVE Change History:
+1. 2025-10-24T14:06:46.073 | Modified Analysis | source=nvd@nist.gov | changeId=6B98FF62-4C5D-48CC-A966-8B1366DB521F
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419 Types: US Government Resource
+2. 2025-10-21T23:17:07.990 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=1A2D180B-E233-4955-B40F-8EAEBD4BD26E
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419
+3. 2025-10-21T20:20:50.330 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=9D57F4AB-D7C6-4984-8CAF-B663BD9E3309
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419 -> None
+4. 2025-10-21T19:21:23.770 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=61A9598B-2943-46D9-850C-1A4840F08FCD
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-5419
+5. 2025-06-23T18:29:13.093 | Modified Analysis | source=nvd@nist.gov | changeId=40C2B2D4-BB64-43D1-8383-C3BDC31C0421
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:microsoft:edge_chromium:*:*:*:*:*:*:*:* versions up to (excluding) 137.0.3296.62
+   - Added Reference Type: CVE: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-5419 Types: Third Party Advisory
+6. 2025-06-23T12:15:23.323 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=7AC1C8C6-31C7-4FC4-A188-BF66E2B85276
+   - Added Reference: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-5419
+7. 2025-06-06T01:00:03.923 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=9B2272F1-65C3-4405-9298-1599490EB0A4
+   - Added Date Added: 2025-06-05
+   - Added Due Date: 2025-06-26
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Google Chromium V8 Out-of-Bounds Read and Write Vulnerability
+8. 2025-06-05T14:10:50.677 | Initial Analysis | source=nvd@nist.gov | changeId=9B2651ED-91A8-4D7B-A23F-150D1F4A6B01
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:* versions up to (excluding) 137.0.7151.68
+   - Added Reference Type: Chrome: https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop.html Types: Release Notes
+   - Added Reference Type: Chrome: https://issues.chromium.org/issues/420636529 Types: Permissions Required
+9. 2025-06-03T14:15:50.600 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=C8A612E6-AE6B-4761-A714-129876D17AEC
+   - Added CWE: CWE-125
+10. 2025-06-03T03:15:28.460 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=390C166C-1F7A-4C5E-902D-ABA5532F7A33
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+   - Added CWE: CWE-787
+11. 2025-06-03T00:15:21.043 | New CVE Received | source=chrome-cve-admin@google.com | changeId=64901A34-DB72-4E36-B5FE-7979E2B50B84
+   - Added Description: Out of bounds read and write in V8 in Google Chrome prior to 137.0.7151.68 allowed a remote attacker to potentially exploit heap corruption via a crafted HTML page. (Chromium security severity: High)
+   - Added Reference: https://chromereleases.googleblog.com/2025/06/stable-channel-update-for-desktop.html
+   - Added Reference: https://issues.chromium.org/issues/420636529
+
+
 Title with CVE: Spring AI vector store has two HIGH injection vulns (CVE-2026-22729, CVE-2026-22730), upgrade to 1.0.4 or 1.1.3
 Title is created on 2026-03-22 18:01:02+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/java/comments/1s0si5o/spring_ai_vector_store_has_two_high_injection/
 
 This title is created 4 days after the CVE is registered
 
@@ -28,7 +526,7 @@ The vulnerability occurs when user-supplied values in filter expressions are not
 Title with CVE: Spring AI CVEs (CVE-2026-22729 and CVE-2026-22730) are concerning given the timeline to get off Spring Boot 3.5 before June
 Title is created on 2026-03-18 22:16:27+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/java/comments/1rxi6gx/spring_ai_cves_cve202622729_and_cve202622730_are/
 
 This title is created 0 days after the CVE is registered
 
@@ -51,6 +549,151 @@ The vulnerability occurs when user-supplied values in filter expressions are not
    - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N
    - Added Reference: https://spring.io/security/cve-2026-22729
 
+
+Title with CVE: Apache Tomcat CVE-2025-55752, CVE-2025-55754, and CVE-2025-61795 affecting 9.x and older (notably 8.5 was checked)
+Title is created on 2025-11-13 17:56:36+00:00
+
+Link to title: https://reddit.com/r/java/comments/1ow7yjn/apache_tomcat_cve202555752_cve202555754_and/
+
+This title is created 16 days after the CVE is registered
+
+CVE registered date: 2025-10-27 18:15:42.283000+00:00
+
+CVE Change History:
+1. 2025-11-14T17:44:41.047 | Initial Analysis | source=nvd@nist.gov | changeId=F9E2822E-C293-4D73-907D-B1928C6ECD50
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone11:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone12:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone13:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone14:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone15:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone16:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone17:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone19:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone18:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone20:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone21:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone22:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone23:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone24:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone27:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone25:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:milestone26:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:9.0.0:-:*:*:*:*:*:*
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 10.0.0 up to (excluding) 10.0.27
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 8.5.6 up to (including) 8.5.100
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 9.0.1 up to (excluding) 9.0.109
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 10.1.0 up to (excluding) 10.1.45
+          *cpe:2.3:a:apache:tomcat:*:*:*:*:*:*:*:* versions from (including) 11.0.0 up to (excluding) 11.0.11
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/10/27/4 Types: Mailing List, Third Party Advisory
+   - Added Reference Type: Apache Software Foundation: https://lists.apache.org/thread/n05kjcwyj1s45ovs8ll1qrrojhfb1tog Types: Issue Tracking, Vendor Advisory
+   - Added Reference Type: CVE: https://www.vicarius.io/vsociety/posts/cve-2025-55752-detect-apache-tomcat-vulnerability Types: Exploit, Third Party Advisory
+   - Added Reference Type: CVE: https://www.vicarius.io/vsociety/posts/cve-2025-55752-mitigate-apache-tomcat-vulnerability Types: Mitigation, Third Party Advisory
+2. 2025-11-10T22:15:35.940 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=723AE1F7-B7A2-4130-9893-C77C72C97916
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-55752-detect-apache-tomcat-vulnerability
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-55752-mitigate-apache-tomcat-vulnerability
+3. 2025-11-04T22:16:31.213 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=C6A3C75D-B6ED-4D62-BA68-4104DA73D9D2
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/10/27/4
+4. 2025-10-27T18:15:42.283 | New CVE Received | source=security@apache.org | changeId=04F0073B-AE5B-44B3-AABC-E70338A9F834
+   - Added Description: Relative Path Traversal vulnerability in Apache Tomcat.
+
+The fix for bug 60013 introduced a regression where the       rewritten URL was normalized before it was decoded. This introduced the       possibility that, for rewrite rules that rewrite query parameters to the       URL, an attacker could manipulate the request URI to bypass security       constraints including the protection for /WEB-INF/ and /META-INF/. If PUT requests were also enabled then malicious files could be uploaded leading to remote code execution. PUT requests are normally limited to trusted users and it is considered unlikely that PUT requests would be enabled in conjunction with a rewrite that manipulated the URI.
+
+
+
+This issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.10, from 10.1.0-M1 through 10.1.44, from 9.0.0.M11 through 9.0.108.
+
+The following versions were EOL at the time the CVE was created but are 
+known to be affected: 8.5.6 though 8.5.100. Other, older, EOL versions may also be affected.
+Users are recommended to upgrade to version 11.0.11 or later, 10.1.45 or later or 9.0.109 or later, which fix the issue.
+   - Added CWE: CWE-23
+   - Added Reference: https://lists.apache.org/thread/n05kjcwyj1s45ovs8ll1qrrojhfb1tog
+5. 2025-10-27T18:15:42.283 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=77AB9F97-15DB-4E1A-8367-672A9DFE4544
+   - Added CVSS V3.1: AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+
+
+Title with CVE: CVE-2026-22039: How an admission controller vulnerability turned Kubernetes namespaces into a security illusion
+Title is created on 2026-02-13 23:42:45+00:00
+
+Link to title: https://reddit.com/r/kubernetes/comments/1r44yxo/cve202622039_how_an_admission_controller/
+
+This title is created 17 days after the CVE is registered
+
+CVE registered date: 2026-01-27 17:16:12.097000+00:00
+
+CVE Change History:
+1. 2026-02-02T15:13:57.440 | Initial Analysis | source=nvd@nist.gov | changeId=669484A6-8C1A-44F3-BCF1-132E4AD2147C
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:kyverno:kyverno:*:*:*:*:*:*:*:* versions up to (excluding) 1.15.3
+          *cpe:2.3:a:kyverno:kyverno:*:*:*:*:*:*:*:* versions from (including) 1.16.0 up to (excluding) 1.16.3
+   - Added Reference Type: GitHub, Inc.: https://github.com/kyverno/kyverno/commit/e0ba4de4f1e0ca325066d5095db51aec45b1407b Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/kyverno/kyverno/commit/eba60fa856c781bcb9c3be066061a3df03ae4e3e Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/kyverno/kyverno/security/advisories/GHSA-8p9x-46gm-qfx2 Types: Exploit, Mitigation, Vendor Advisory
+2. 2026-01-27T17:16:12.097 | New CVE Received | source=security-advisories@github.com | changeId=7A689BD3-C5D1-453A-871B-4944612E3837
+   - Added Description: Kyverno is a policy engine designed for cloud native platform engineering teams. Versions prior to 1.16.3 and 1.15.3 have a critical authorization boundary bypass in namespaced Kyverno Policy apiCall. The resolved `urlPath` is executed using the Kyverno admission controller ServiceAccount, with no enforcement that the request is limited to the policy’s namespace. As a result, any authenticated user with permission to create a namespaced Policy can cause Kyverno to perform Kubernetes API requests using Kyverno’s admission controller identity, targeting any API path allowed by that ServiceAccount’s RBAC. This breaks namespace isolation by enabling cross-namespace reads (for example, ConfigMaps and, where permitted, Secrets) and allows cluster-scoped or cross-namespace writes (for example, creating ClusterPolicies) by controlling the urlPath through context variable substitution. Versions 1.16.3 and 1.15.3 contain a patch for the vulnerability.
+   - Added CVSS V3.1: AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+   - Added CWE: CWE-918
+   - Added CWE: CWE-269
+   - Added Reference: https://github.com/kyverno/kyverno/commit/e0ba4de4f1e0ca325066d5095db51aec45b1407b
+   - Added Reference: https://github.com/kyverno/kyverno/commit/eba60fa856c781bcb9c3be066061a3df03ae4e3e
+   - Added Reference: https://github.com/kyverno/kyverno/security/advisories/GHSA-8p9x-46gm-qfx2
+
+
+Title with CVE: Helm local code execution via a malicious chart – CVE-2025-53547
+Title is created on 2025-07-09 05:57:57+00:00
+
+Link to title: https://reddit.com/r/kubernetes/comments/1lvb83n/helm_local_code_execution_via_a_malicious_chart/
+
+This title is created 0 days after the CVE is registered
+
+CVE registered date: 2025-07-08 22:15:27.897000+00:00
+
+CVE Change History:
+1. 2025-09-03T16:26:24.770 | Initial Analysis | source=nvd@nist.gov | changeId=2B141971-786E-4C8D-8E97-66C348AECF6D
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:helm:helm:*:*:*:*:*:*:*:* versions up to (excluding) 3.17.4
+          *cpe:2.3:a:helm:helm:*:*:*:*:*:*:*:* versions from (including) 3.18.0 up to (excluding) 3.18.4
+   - Added Reference Type: GitHub, Inc.: https://github.com/helm/helm/commit/4b8e61093d8f579f1165cdc6bd4b43fa5455f571 Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/helm/helm/security/advisories/GHSA-557j-xg8c-q2mm Types: Third Party Advisory
+   - Added Reference Type: CVE: https://news.ycombinator.com/item?id=44506696 Types: Issue Tracking
+2. 2025-07-09T17:15:31.153 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=E50D0951-68DA-4174-B32A-5387F3E89095
+   - Added Reference: https://news.ycombinator.com/item?id=44506696
+3. 2025-07-08T22:15:27.897 | New CVE Received | source=security-advisories@github.com | changeId=CD9AB3F7-B639-41AF-BC4B-695AE571CC5E
+   - Added Description: Helm is a package manager for Charts for Kubernetes. Prior to 3.18.4, a specially crafted Chart.yaml file along with a specially linked Chart.lock file can lead to local code execution when dependencies are updated. Fields in a Chart.yaml file, that are carried over to a Chart.lock file when dependencies are updated and this file is written, can be crafted in a way that can cause execution if that same content were in a file that is executed (e.g., a bash.rc file or shell script). If the Chart.lock file is symlinked to one of these files updating dependencies will write the lock file content to the symlinked file. This can lead to unwanted execution. Helm warns of the symlinked file but did not stop execution due to symlinking. This issue has been resolved in Helm v3.18.4.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:C/C:L/I:H/A:H
+   - Added CWE: CWE-94
+   - Added Reference: https://github.com/helm/helm/commit/4b8e61093d8f579f1165cdc6bd4b43fa5455f571
+   - Added Reference: https://github.com/helm/helm/security/advisories/GHSA-557j-xg8c-q2mm
+
+
+The above title is posted after the CVE is registered but before it was analyzed! The following link is the link to the title details:
+https://releasetrain.io/api/reddit/1lvb83n
+
+Title with CVE: CVE-2025-46599 - K3s 1.32 before 1.32.4-rc1+k3s1
+Title is created on 2025-05-08 17:03:08+00:00
+
+Link to title: https://reddit.com/r/kubernetes/comments/1khv9qx/cve202546599_k3s_132_before_1324rc1k3s1/
+
+This title is created 13 days after the CVE is registered
+
+CVE registered date: 2025-04-25 05:15:33.330000+00:00
+
+CVE Change History:
+1. 2025-04-25T05:15:33.330 | New CVE Received | source=cve@mitre.org | changeId=5C9DDC07-54A6-4208-9C9F-E97CF87512E6
+   - Added Description: CNCF K3s 1.32 before 1.32.4-rc1+k3s1 has a Kubernetes kubelet configuration change with the unintended consequence that, in some situations, ReadOnlyPort is set to 10255. For example, the default behavior of a K3s online installation might allow unauthenticated access to this port, exposing credentials.
+   - Added CVSS V3.1: AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N
+   - Added CWE: CWE-1188
+   - Added Reference: https://cloud.google.com/kubernetes-engine/docs/how-to/disable-kubelet-readonly-port
+   - Added Reference: https://github.com/f1veT/BUG/issues/2
+   - Added Reference: https://github.com/k3s-io/k3s/commit/097b63e588e3c844cdf9b967bcd0a69f4fc0aa0a
+   - Added Reference: https://github.com/k3s-io/k3s/compare/v1.32.3+k3s1...v1.32.4-rc1+k3s1
+   - Added Reference: https://github.com/k3s-io/k3s/issues/12164
+
+
+The above title is posted after the CVE is registered but before it was analyzed! The following link is the link to the title details:
+https://releasetrain.io/api/reddit/1khv9qx
 
 Comment with CVE: https://nvd.nist.gov/vuln/detail/CVE-2025-40237
 
@@ -161,10 +804,602 @@ CVE Change History:
 The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:
 https://releasetrain.io/api/reddit/1s1ghpw
 
+Comment with CVE: https://www.cve.org/CVERecord?id=CVE-2025-5278 apparently not battle tested enough
+Comment is created on 2026-02-02 18:20:30+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1qtwoo1/rust_coreutils_continues_working_toward_100_gnu/o374x8r/
+
+This comment is created 250 days after the CVE is registered
+
+CVE registered date: 2025-05-27 21:15:23.197000+00:00
+
+CVE Change History:
+1. 2025-10-22T20:15:37.320 | CVE Modified | source=secalert@redhat.com | changeId=68D69344-1721-4EEF-B9A7-2586DAC6FFBF
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+2. 2025-05-29T18:15:24.290 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5F8173A7-E325-4CF5-B137-AD1D0779815C
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/2
+3. 2025-05-29T16:15:41.723 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C9F8AA9-0A93-4026-BEA9-92481497F9FD
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/tree/NEWS?id=8c9602e3a145e9596dc1a63c6ed67865814b6633#n14
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-5278
+4. 2025-05-29T13:15:26.473 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=6ABEEE52-12F0-48D7-812E-E0C0E2995F42
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/1
+5. 2025-05-28T01:15:19.730 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=7DA8D346-CA91-4067-B035-F2E681910D0B
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/27/2
+6. 2025-05-27T21:15:23.197 | New CVE Received | source=secalert@redhat.com | changeId=6CDD543F-A90C-4286-BCC3-FE83EC016F4A
+   - Added Description: A flaw was found in GNU Coreutils. The sort utility's begfield() function is vulnerable to a heap buffer under-read. The program may access memory outside the allocated buffer if a user runs a crafted command using the traditional key format. A malicious input could lead to a crash or leak sensitive data.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L
+   - Added CWE: CWE-121
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-5278
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2368764
+
+
+Title with CVE: CVE-2026-0915: GNU C Library Fixes A Security Issue Present Since 1996
+Title is created on 2026-01-18 19:06:30+00:00
+
+Link to title: https://reddit.com/r/linux/comments/1qgh9po/cve20260915_gnu_c_library_fixes_a_security_issue/
+
+This title is created 2 days after the CVE is registered
+
+CVE registered date: 2026-01-15 22:16:12.457000+00:00
+
+CVE Change History:
+1. 2026-01-23T19:36:50.730 | Initial Analysis | source=nvd@nist.gov | changeId=E5E1D85C-EAC9-4546-91D8-1D614F386CEC
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:* versions from (including) 2.0 up to (including) 2.42
+   - Added Reference Type: GNU C Library: https://sourceware.org/bugzilla/show_bug.cgi?id=33802 Types: Broken Link
+   - Added Reference Type: CISA-ADP: https://sourceware.org/bugzilla/show_bug.cgi?id=33802 Types: Broken Link
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2026/01/16/6 Types: Mailing List
+2. 2026-01-20T16:16:07.410 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=1BB3F33A-BB12-4146-8D9F-F7C6F2B09B81
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+   - Added Reference: https://sourceware.org/bugzilla/show_bug.cgi?id=33802
+3. 2026-01-16T18:16:09.487 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=95237AC1-D8CA-4FE8-A112-4BAB674A7437
+   - Added Reference: http://www.openwall.com/lists/oss-security/2026/01/16/6
+4. 2026-01-15T22:16:12.457 | New CVE Received | source=3ff69d7a-14f2-4f67-a097-88dee7810d18 | changeId=7B08B8A4-19B3-4735-92AB-4F1CA227CCD2
+   - Added Description: Calling getnetbyaddr or getnetbyaddr_r with a configured nsswitch.conf that specifies the library's DNS backend for networks and queries for a zero-valued network in the GNU C Library version 2.0 to version 2.42 can leak stack contents to the configured DNS resolver.
+   - Added CWE: CWE-908
+   - Added Reference: https://sourceware.org/bugzilla/show_bug.cgi?id=33802
+
+
+Comment with CVE: Right now, CVE-2025-68260 has yet to be assessed and given a CVSS score.
+Comment is created on 2025-12-18 04:58:54+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1pp8h3d/linux_kernel_rust_code_sees_its_first_cve/nun01xv/
+
+This comment is created 1 days after the CVE is registered
+
+CVE registered date: 2025-12-16 15:15:55.430000+00:00
+
+CVE Change History:
+1. 2025-12-16T15:15:55.430 | New CVE Received | source=416baaa9-dc9f-4396-8d5f-8c081fb06d67 | changeId=CE4A8299-63B2-489A-AB31-F4967A047FF3
+   - Added Description: In the Linux kernel, the following vulnerability has been resolved:
+
+rust_binder: fix race condition on death_list
+
+Rust Binder contains the following unsafe operation:
+
+	// SAFETY: A `NodeDeath` is never inserted into the death list
+	// of any node other than its owner, so it is either in this
+	// death list or in no death list.
+	unsafe { node_inner.death_list.remove(self) };
+
+This operation is unsafe because when touching the prev/next pointers of
+a list element, we have to ensure that no other thread is also touching
+them in parallel. If the node is present in the list that `remove` is
+called on, then that is fine because we have exclusive access to that
+list. If the node is not in any list, then it's also ok. But if it's
+present in a different list that may be accessed in parallel, then that
+may be a data race on the prev/next pointers.
+
+And unfortunately that is exactly what is happening here. In
+Node::release, we:
+
+ 1. Take the lock.
+ 2. Move all items to a local list on the stack.
+ 3. Drop the lock.
+ 4. Iterate the local list on the stack.
+
+Combined with threads using the unsafe remove method on the original
+list, this leads to memory corruption of the prev/next pointers. This
+leads to crashes like this one:
+
+	Unable to handle kernel paging request at virtual address 000bb9841bcac70e
+	Mem abort info:
+	  ESR = 0x0000000096000044
+	  EC = 0x25: DABT (current EL), IL = 32 bits
+	  SET = 0, FnV = 0
+	  EA = 0, S1PTW = 0
+	  FSC = 0x04: level 0 translation fault
+	Data abort info:
+	  ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+	  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+	  GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+	[000bb9841bcac70e] address between user and kernel address ranges
+	Internal error: Oops: 0000000096000044 [#1] PREEMPT SMP
+	google-cdd 538c004.gcdd: context saved(CPU:1)
+	item - log_kevents is disabled
+	Modules linked in: ... rust_binder
+	CPU: 1 UID: 0 PID: 2092 Comm: kworker/1:178 Tainted: G S      W  OE      6.12.52-android16-5-g98debd5df505-4k #1 f94a6367396c5488d635708e43ee0c888d230b0b
+	Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+	Hardware name: MUSTANG PVT 1.0 based on LGA (DT)
+	Workqueue: events _RNvXs6_NtCsdfZWD8DztAw_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtNtCs8QPsHWIn21X_16rust_binder_main7process7ProcessEINtB5_15WorkItemPointerKy0_E3runB13_ [rust_binder]
+	pstate: 23400005 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+	pc : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder]
+	lr : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x464/0x11f8 [rust_binder]
+	sp : ffffffc09b433ac0
+	x29: ffffffc09b433d30 x28: ffffff8821690000 x27: ffffffd40cbaa448
+	x26: ffffff8821690000 x25: 00000000ffffffff x24: ffffff88d0376578
+	x23: 0000000000000001 x22: ffffffc09b433c78 x21: ffffff88e8f9bf40
+	x20: ffffff88e8f9bf40 x19: ffffff882692b000 x18: ffffffd40f10bf00
+	x17: 00000000c006287d x16: 00000000c006287d x15: 00000000000003b0
+	x14: 0000000000000100 x13: 000000201cb79ae0 x12: fffffffffffffff0
+	x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
+	x8 : b80bb9841bcac706 x7 : 0000000000000001 x6 : fffffffebee63f30
+	x5 : 0000000000000000 x4 : 0000000000000001 x3 : 0000000000000000
+	x2 : 0000000000004c31 x1 : ffffff88216900c0 x0 : ffffff88e8f9bf00
+	Call trace:
+	 _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder bbc172b53665bbc815363b22e97e3f7e3fe971fc]
+	 process_scheduled_works+0x1c4/0x45c
+	 worker_thread+0x32c/0x3e8
+	 kthread+0x11c/0x1c8
+	 ret_from_fork+0x10/0x20
+	Code: 94218d85 b4000155 a94026a8 d10102a0 (f9000509)
+	---[ end trace 0000000000000000 ]---
+
+Thus, modify Node::release to pop items directly off the original list.
+   - Added Reference: https://git.kernel.org/stable/c/3428831264096d32f830a7fcfc7885dd263e511a
+   - Added Reference: https://git.kernel.org/stable/c/3e0ae02ba831da2b707905f4e602e43f8507b8cc
+
+
+The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:
+https://releasetrain.io/api/reddit/1pp8h3d
+
+Title with CVE: Gogs (self-hosted Git service written in Go) Zero-Day RCE (CVE-2025-8110) Actively Exploited
+Title is created on 2025-12-12 08:44:31+00:00
+
+Link to title: https://reddit.com/r/linux/comments/1pkn2ms/gogs_selfhosted_git_service_written_in_go_zeroday/
+
+This title is created 1 days after the CVE is registered
+
+CVE registered date: 2025-12-10 14:16:19.847000+00:00
+
+CVE Change History:
+1. 2026-01-20T13:47:34.450 | Modified Analysis | source=nvd@nist.gov | changeId=F6DC2FAE-A37C-4AEE-9534-CA57CB15C6BA
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2026/01/17/4 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2026/01/18/1 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2026/01/18/2 Types: Mailing List
+2. 2026-01-18T04:15:59.403 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=F79B78B9-A14F-4321-A1E9-FFFE5A7946AE
+   - Added Reference: http://www.openwall.com/lists/oss-security/2026/01/18/1
+   - Added Reference: http://www.openwall.com/lists/oss-security/2026/01/18/2
+3. 2026-01-17T23:15:53.107 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=B53A409C-B9D1-4C4A-ACB4-A2BBA2E9A4F2
+   - Added Reference: http://www.openwall.com/lists/oss-security/2026/01/17/4
+4. 2026-01-13T15:50:02.180 | Initial Analysis | source=nvd@nist.gov | changeId=0716AC2E-48C9-489D-8223-74EF6CAC5A48
+   - Added CVSS V3.1: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:gogs:gogs:*:*:*:*:*:*:*:* versions up to (including) 0.13.3
+   - Added Reference Type: CISA-ADP: https://github.com/gogs/gogs/commit/553707f3fd5f68f47f531cfcff56aa3ec294c6f6 Types: Patch
+   - Added Reference Type: CISA-ADP: https://github.com/gogs/gogs/pull/8078 Types: Exploit, Issue Tracking, Patch, Vendor Advisory
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-8110 Types: Third Party Advisory, US Government Resource
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/12/11/3 Types: Mailing List
+   - Added Reference Type: Wiz: http://wiz.io/blog/wiz-research-gogs-cve-2025-8110-rce-exploit Types: Exploit, Third Party Advisory
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/12/11/4 Types: Mailing List
+5. 2026-01-13T02:00:02.307 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=5F572EAC-6CE0-40C0-8A7C-AF9AEEC7C8CD
+   - Added Date Added: 2026-01-12
+   - Added Due Date: 2026-02-02
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Gogs Path Traversal Vulnerability
+6. 2026-01-12T19:16:01.960 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=81B42204-DDA5-44A9-871E-BEB2520DA9E4
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-8110
+7. 2026-01-12T16:16:05.160 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=072F5149-2DE1-490E-B8B7-D97E3F50CB21
+   - Added Reference: https://github.com/gogs/gogs/commit/553707f3fd5f68f47f531cfcff56aa3ec294c6f6
+8. 2026-01-12T15:16:04.010 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=DC569583-ABE0-446C-9772-9E24BAF8CF7D
+   - Added Reference: https://github.com/gogs/gogs/pull/8078
+9. 2025-12-11T19:16:02.813 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=0271435C-C694-43DA-B5AB-228530A19FD0
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/12/11/4
+10. 2025-12-11T17:15:59.183 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3A29A5E0-203B-42F2-83CC-8EF9030573DC
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/12/11/3
+11. 2025-12-10T14:16:19.847 | New CVE Received | source=9947ef80-c5d5-474a-bbab-97341a59000e | changeId=03A7CE26-B4BF-4B5E-9544-C120D7D9ABD7
+   - Added Description: Improper Symbolic link handling in the PutContents API in Gogs allows Local Execution of Code.
+   - Added CVSS V4.0: AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:Y/R:U/V:C/RE:X/U:X
+   - Added CWE: CWE-22
+   - Added Reference: http://wiz.io/blog/wiz-research-gogs-cve-2025-8110-rce-exploit
+
+
+Comment with CVE: schematrons from CVE-2025-49796).
+Comment is created on 2025-12-09 14:16:51+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1pi2qcp/libxml2_is_now_officially_unmaintained/nt45lp0/
+
+This comment is created 175 days after the CVE is registered
+
+CVE registered date: 2025-06-16 16:15:19.370000+00:00
+
+CVE Change History:
+1. 2026-03-20T20:16:46.507 | CVE Modified | source=secalert@redhat.com | changeId=D77D6394-D7B1-4365-9C07-0EDF9F75366D
+   - Added Reference: https://gitlab.gnome.org/GNOME/libxml2/-/issues/933
+2. 2026-01-22T05:16:11.380 | CVE Modified | source=secalert@redhat.com | changeId=93AFFFDB-285A-4197-AF04-49E005F267AA
+   - Added Reference: https://access.redhat.com/errata/RHSA-2026:0934
+3. 2025-11-22T03:15:48.430 | CVE Modified | source=secalert@redhat.com | changeId=18817E8C-A7C4-4097-BF53-35AFDFC348F3
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:21913
+4. 2025-11-13T10:15:50.637 | CVE Modified | source=secalert@redhat.com | changeId=D42705AB-BBD4-4223-AE11-64D247CEE81C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19894
+5. 2025-11-03T20:19:09.653 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=0AF364E7-ED68-4782-B7F6-419F3EA2A2AC
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/07/msg00014.html
+6. 2025-10-30T06:15:44.480 | CVE Modified | source=secalert@redhat.com | changeId=9ABCDCA6-B5E2-4112-AB55-5784DC899A88
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19041
+7. 2025-10-29T13:15:35.727 | CVE Modified | source=secalert@redhat.com | changeId=BFA0B26A-B342-4446-AF50-C2A58E3DC2D2
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19046
+8. 2025-10-27T18:15:41.623 | CVE Modified | source=secalert@redhat.com | changeId=31664BC3-4107-47A0-B24B-EA15740E929C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:19020
+9. 2025-10-24T00:15:40.243 | CVE Modified | source=secalert@redhat.com | changeId=907ECF5A-6105-4A55-A6B7-4E1EFC8A09A6
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18240
+10. 2025-10-22T07:15:34.360 | CVE Modified | source=secalert@redhat.com | changeId=3B50D2C1-A1EC-4206-90D1-3A27A12FD9DC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18217
+11. 2025-10-22T06:15:31.850 | CVE Modified | source=secalert@redhat.com | changeId=73F0B61E-AF61-4F09-A0E3-F8F730421C2F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18218
+12. 2025-10-21T21:15:37.490 | CVE Modified | source=secalert@redhat.com | changeId=337318E6-4EC4-467A-B2C5-DB75D9FEF906
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15397
+13. 2025-10-16T09:15:33.797 | CVE Modified | source=secalert@redhat.com | changeId=35EE33B2-27A0-4725-95FD-68AFC008BCB3
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:18219
+14. 2025-09-15T18:15:38.570 | CVE Modified | source=secalert@redhat.com | changeId=19E56013-DB14-483B-A5F0-9A86E849FDCB
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15827
+15. 2025-09-15T16:15:38.920 | CVE Modified | source=secalert@redhat.com | changeId=FDF32951-291E-4381-9F6B-4E7298AF22BD
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:15828
+16. 2025-08-07T09:15:27.990 | CVE Modified | source=secalert@redhat.com | changeId=AD144B5A-C6EF-4EB8-A7A5-93817598C2DC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:13335
+17. 2025-08-06T16:15:29.870 | CVE Modified | source=secalert@redhat.com | changeId=B25DAA0A-8493-467D-B631-DED9D6B7F5DF
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:13267
+18. 2025-07-30T10:15:31.560 | CVE Modified | source=secalert@redhat.com | changeId=B89347ED-B644-43E2-AEED-E185FA11735B
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12237
+19. 2025-07-30T08:15:34.097 | CVE Modified | source=secalert@redhat.com | changeId=F8AB5403-A4CA-4EB9-AA4F-FC7514DC562F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12239
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12240
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12241
+20. 2025-07-29T16:15:24.833 | CVE Modified | source=secalert@redhat.com | changeId=51D7044C-CBF5-4B98-B77A-0C980156F558
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12199
+21. 2025-07-29T15:15:35.417 | CVE Modified | source=secalert@redhat.com | changeId=D830394A-6877-4B27-B1B2-A139BB7D8A8C
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12099
+22. 2025-07-29T14:15:36.637 | CVE Modified | source=secalert@redhat.com | changeId=2C12969C-AE9B-4BC7-AA15-8D9E144B8869
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:12098
+23. 2025-07-23T08:15:26.427 | CVE Modified | source=secalert@redhat.com | changeId=2D790D08-3B89-4666-A304-7D6339EDC1E4
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:11580
+24. 2025-07-09T14:15:32.927 | CVE Modified | source=secalert@redhat.com | changeId=00C27E28-BA7D-409F-BE45-1892C99AF75F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10698
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10699
+25. 2025-07-09T03:15:30.307 | CVE Modified | source=secalert@redhat.com | changeId=D434D418-0BF2-4728-97B3-C09A741326FC
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10630
+... (1 more events not shown)
+
+
+Comment with CVE: All of the detected vulnerabilities look much better than all of the stuff that the normal sudo seems to hit every few years:
+
+[https://www.oligo.security/blog/new-sudo-vulnerabilities-cve-2025-32462-and-cve-2025-32463](https://www.oligo.security/blog/new-sudo-vulnerabilities-cve-2025-32462-and-cve-2025-32463)  
+[https://www.exploit-db.com/exploits/51217](https://www.exploit-db.com/exploits/51217)  
+[https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit](https://blog.qualys.com/vulnerabilities-threat-research/2021/01/26/cve-2021-3156-heap-based-buffer-overflow-in-sudo-baron-samedit)  
+[https://my.f5.com/manage/s/article/K23151384](https://my.f5.com/manage/s/article/K23151384)  
+[https://www.cvedetails.com/cve/CVE-2013-2777/](https://www.cvedetails.com/cve/CVE-2013-2777/)
+Comment is created on 2025-11-12 14:58:56+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1ov5q57/sudors_affected_by_multiple_security/nogqj6g/
+
+This comment is created 134 days after the CVE is registered
+
+CVE registered date: 2025-06-30 21:15:30.080000+00:00
+
+CVE Change History:
+1. 2025-11-03T20:18:27.727 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=75C8B937-8D4C-44B6-BC05-016F1D6C2DD8
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/06/msg00033.html
+2. 2025-07-25T15:15:26.497 | CVE Modified | source=cve@mitre.org | changeId=DD0D2FC0-A02F-4A4E-8845-ABC42A526B22
+   - Added Reference: https://access.redhat.com/security/cve/cve-2025-32462
+   - Added Reference: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32462
+   - Added Reference: https://explore.alas.aws.amazon.com/CVE-2025-32462.html
+   - Added Reference: https://lists.debian.org/debian-security-announce/2025/msg00118.html
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-32462
+   - Added Reference: https://ubuntu.com/security/notices/USN-7604-1
+   - Added Reference: https://www.suse.com/security/cve/CVE-2025-32462.html
+3. 2025-07-19T03:15:21.643 | CVE Modified | source=cve@mitre.org | changeId=76435F8D-7894-4959-A3BF-E7733B3DFA76
+   - Added Reference: https://www.sudo.ws/security/advisories/host_any/
+4. 2025-07-17T15:56:46.450 | Initial Analysis | source=nvd@nist.gov | changeId=5ED2F79E-2E6C-403C-80E2-F282703677C7
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:* versions up to (excluding) 1.9.17
+          *cpe:2.3:a:sudo_project:sudo:1.9.17:-:*:*:*:*:*:*
+   - Added Reference Type: MITRE: https://www.openwall.com/lists/oss-security/2025/06/30/2 Types: Mailing List, Third Party Advisory
+   - Added Reference Type: MITRE: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/ Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.stratascale.com/vulnerability-alert-CVE-2025-32462-sudo-host Types: Exploit, Third Party Advisory
+   - Added Reference Type: MITRE: https://www.sudo.ws/releases/changelog/ Types: Release Notes
+   - Added Reference Type: MITRE: https://www.sudo.ws/security/advisories/ Types: Vendor Advisory
+5. 2025-07-09T18:15:22.930 | CVE Modified | source=cve@mitre.org | changeId=C22BB706-26AE-4C2E-B242-372094610633
+   - Added Reference: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/
+6. 2025-06-30T21:15:30.080 | New CVE Received | source=cve@mitre.org | changeId=3B1E1198-ACD4-40FF-99B6-4B20B6685E78
+   - Added Description: Sudo before 1.9.17p1, when used with a sudoers file that specifies a host that is neither the current host nor ALL, allows listed users to execute commands on unintended machines.
+   - Added CVSS V3.1: AV:L/AC:H/PR:L/UI:N/S:C/C:N/I:L/A:N
+   - Added CWE: CWE-863
+   - Added Reference: https://www.openwall.com/lists/oss-security/2025/06/30/2
+   - Added Reference: https://www.stratascale.com/vulnerability-alert-CVE-2025-32462-sudo-host
+   - Added Reference: https://www.sudo.ws/releases/changelog/
+   - Added Reference: https://www.sudo.ws/security/advisories/
+
+
+Comment with CVE: [https://nvd.nist.gov/vuln/detail/cve-2025-32463](https://nvd.nist.gov/vuln/detail/cve-2025-32463)
+
+Highly mature software without any vulnerabilities.
+Comment is created on 2025-11-12 16:46:16+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1ov5q57/sudors_affected_by_multiple_security/nohc8jj/
+
+This comment is created 134 days after the CVE is registered
+
+CVE registered date: 2025-06-30 21:15:30.257000+00:00
+
+CVE Change History:
+1. 2025-11-05T19:26:48.393 | Modified Analysis | source=nvd@nist.gov | changeId=535A8885-E46F-461B-95C6-8F1805741BD3
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463 Types: US Government Resource
+2. 2025-10-21T23:16:59.997 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=675D6AB4-9FFC-4700-A2ED-3A8B6DF38353
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463
+3. 2025-10-21T20:20:35.043 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=BB2FDAB4-6716-45AA-9E5F-9DE6213D4440
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463 -> None
+4. 2025-10-21T19:21:16.037 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=F39D59A8-02E8-43C5-9437-45AC6366172D
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32463
+5. 2025-09-30T13:30:30.213 | Modified Analysis | source=nvd@nist.gov | changeId=64590F8A-5E0A-4003-92F8-157DC1C2397E
+   - Added Reference Type: CISA-ADP: https://iototsecnews.jp/2025/07/01/linux-sudo-chroot-vulnerability-enables-hackers-to-elevate-privileges-to-root/ Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.sudo.ws/security/advisories/chroot_bug/ Types: Vendor Advisory
+   - Added Reference Type: MITRE: https://www.vicarius.io/vsociety/posts/cve-2025-32463-detect-sudo-vulnerability Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.vicarius.io/vsociety/posts/cve-2025-32463-mitigate-sudo-vulnerability Types: Mitigation, Third Party Advisory
+6. 2025-09-30T01:00:06.977 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=A60934A2-5979-4831-A7DC-93CDC26F1AA9
+   - Added Date Added: 2025-09-29
+   - Added Due Date: 2025-10-20
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Sudo Inclusion of Functionality from Untrusted Control Sphere Vulnerability
+7. 2025-07-22T15:15:26.150 | CVE Modified | source=cve@mitre.org | changeId=1CDB792A-05F7-443D-8DBF-6B6E882F48EE
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-32463-detect-sudo-vulnerability
+   - Added Reference: https://www.vicarius.io/vsociety/posts/cve-2025-32463-mitigate-sudo-vulnerability
+8. 2025-07-19T03:15:22.590 | CVE Modified | source=cve@mitre.org | changeId=BFAA8BB6-61C7-4575-892C-6582476750D4
+   - Added Reference: https://www.sudo.ws/security/advisories/chroot_bug/
+9. 2025-07-18T17:15:28.847 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=D7AD3F21-D4CA-475F-86DD-644D7DD8477C
+   - Added Reference: https://iototsecnews.jp/2025/07/01/linux-sudo-chroot-vulnerability-enables-hackers-to-elevate-privileges-to-root/
+10. 2025-07-17T15:56:53.310 | Initial Analysis | source=nvd@nist.gov | changeId=CFE007C8-40C6-4D88-AD0A-772BCE274C75
+   - Added CVSS V3.1: AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:sudo_project:sudo:1.9.17:-:*:*:*:*:*:*
+          *cpe:2.3:a:sudo_project:sudo:*:*:*:*:*:*:*:* versions from (including) 1.9.14 up to (excluding) 1.9.17
+   - Added CPE Configuration: OR
+          *cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:debian:debian_linux:12.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp2:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:22.04:*:*:*:lts:*:*:*
+          *cpe:2.3:o:debian:debian_linux:13.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:24.04:*:*:*:lts:*:*:*
+          *cpe:2.3:o:redhat:enterprise_linux:10.0:*:*:*:*:*:*:*
+          *cpe:2.3:o:opensuse:leap:15.6:*:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_desktop:15:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_desktop:15:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_real_time:15.0:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_server_for_sap:12:sp6:*:*:*:*:*:*
+          *cpe:2.3:o:suse:linux_enterprise_server_for_sap:12:sp7:*:*:*:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:25.04:*:*:*:-:*:*:*
+          *cpe:2.3:o:canonical:ubuntu_linux:24.10:*:*:*:-:*:*:*
+   - Added Reference Type: MITRE: https://access.redhat.com/security/cve/cve-2025-32463 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32463 Types: Issue Tracking, Third Party Advisory
+   - Added Reference Type: MITRE: https://explore.alas.aws.amazon.com/CVE-2025-32463.html Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://security-tracker.debian.org/tracker/CVE-2025-32463 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://ubuntu.com/security/notices/USN-7604-1 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.openwall.com/lists/oss-security/2025/06/30/3 Types: Third Party Advisory
+   - Added Reference Type: MITRE: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/ Types: Exploit, Third Party Advisory
+   ... (5 more detail items)
+11. 2025-07-09T18:15:23.847 | CVE Modified | source=cve@mitre.org | changeId=83FE6776-0BED-42C5-B314-DCBAAF040D92
+   - Added Reference: https://www.secpod.com/blog/sudo-lpe-vulnerabilities-resolved-what-you-need-to-know-about-cve-2025-32462-and-cve-2025-32463/
+12. 2025-07-01T20:15:24.673 | CVE Modified | source=cve@mitre.org | changeId=EC2A85A7-EF02-4E51-87A5-7FD0A31F777A
+   - Added Reference: https://access.redhat.com/security/cve/cve-2025-32463
+   - Added Reference: https://bugs.gentoo.org/show_bug.cgi?id=CVE-2025-32463
+   - Added Reference: https://explore.alas.aws.amazon.com/CVE-2025-32463.html
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-32463
+   - Added Reference: https://ubuntu.com/security/notices/USN-7604-1
+   - Added Reference: https://www.suse.com/security/cve/CVE-2025-32463.html
+   - Added Reference: https://www.suse.com/support/update/announcement/2025/suse-su-202502177-1/
+13. 2025-06-30T21:15:30.257 | New CVE Received | source=cve@mitre.org | changeId=4EB1408C-6901-4DFF-A139-287702DE2AEA
+   - Added Description: Sudo before 1.9.17p1 allows local users to obtain root access because /etc/nsswitch.conf from a user-controlled directory is used with the --chroot option.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+   - Added CWE: CWE-829
+   - Added Reference: https://www.openwall.com/lists/oss-security/2025/06/30/3
+   - Added Reference: https://www.stratascale.com/vulnerability-alert-CVE-2025-32463-sudo-chroot
+   - Added Reference: https://www.sudo.ws/releases/changelog/
+   - Added Reference: https://www.sudo.ws/security/advisories/
+
+
+Comment with CVE: >  
+Going public today is CVE-2025-62518, or better known by the name given by the security researchers involved: TARmageddon.
+Comment is created on 2025-10-24 01:08:54+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1oek5lt/tarmageddon_strikes_high_profile_security/nl245xq/
+
+This comment is created 2 days after the CVE is registered
+
+CVE registered date: 2025-10-21 17:15:40.563000+00:00
+
+CVE Change History:
+1. 2025-10-21T17:15:40.563 | New CVE Received | source=security-advisories@github.com | changeId=20D17D53-780B-43AA-8A15-0D08DDB1C4EA
+   - Added Description: astral-tokio-tar is a tar archive reading/writing library for async Rust. Versions of astral-tokio-tar prior to 0.5.6 contain a boundary parsing vulnerability that allows attackers to smuggle additional archive entries by exploiting inconsistent PAX/ustar header handling. When processing archives with PAX-extended headers containing size overrides, the parser incorrectly advances stream position based on ustar header size (often zero) instead of the PAX-specified size, causing it to interpret file content as legitimate tar headers. This issue has been patched in version 0.5.6. There are no workarounds.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+   - Added CWE: CWE-843
+   - Added Reference: https://edera.dev/stories/tarmageddon
+   - Added Reference: https://github.com/astral-sh/tokio-tar/commit/22b3f884adb7a2adf1d3a8d03469533f5cbc8318
+   - Added Reference: https://github.com/astral-sh/tokio-tar/security/advisories/GHSA-j5gw-2vrg-8fgx
+   - Added Reference: https://github.com/astral-sh/uv/security/advisories/GHSA-w476-p2h3-79g9
+   - Added Reference: https://github.com/edera-dev/cve-tarmageddon
+
+
+The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:
+https://releasetrain.io/api/reddit/1oek5lt
+
+Comment with CVE: Initial access vectors also include phishing emails with malicious attachments or links, brute-forcing weak RDP or VPN passwords, and exploiting vulnerabilities such as CVE-2018-13379 in Fortinet VPNs.
+Comment is created on 2025-09-29 10:12:21+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1nte5gv/new_lockbit_ransomware_as_a_service_raas_50/ngsxexa/
+
+This comment is created 2308 days after the CVE is registered
+
+CVE registered date: 2019-06-04 21:29:00.233000+00:00
+
+CVE Change History:
+1. 2025-10-24T12:53:03.100 | Modified Analysis | source=nvd@nist.gov | changeId=B8FD65F1-AE25-4414-9D3B-AEE89E2ACC20
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379 Types: US Government Resource
+2. 2025-10-22T00:16:17.500 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=A391F57E-F3DD-4B0B-A5C3-557000C27116
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379
+3. 2025-10-21T20:17:07.960 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=2CAEA237-9DD8-4F86-B9B0-5B5F4180C97D
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379 -> None
+4. 2025-10-21T19:17:24.480 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=3225DB7F-DBF4-472E-BF09-03A139A897CB
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2018-13379
+5. 2025-01-27T21:30:45.530 | Modified Analysis | source=nvd@nist.gov | changeId=2753D559-B32A-42C7-A60D-5E4B7D099F50
+6. 2024-11-21T03:46:59.250 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=A7D09D01-1190-4A8F-A5FF-FEA9953D4C48
+   - Added Reference: https://fortiguard.com/advisory/FG-IR-18-384
+   - Added Reference: https://www.fortiguard.com/psirt/FG-IR-20-233
+7. 2024-10-24T13:58:45.067 | Modified Analysis | source=nvd@nist.gov | changeId=6029D704-8BB8-4425-A55A-65302AE4D5F0
+   - Changed CPE Configuration: OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (including) 1.2.8
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5 -> OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (excluding) 1.2.9
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5
+8. 2024-10-23T14:35:02.830 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=76F5444E-AAAC-4B2E-88BF-647EC707890F
+   - Added CWE: CISA-ADP CWE-22
+9. 2024-07-25T14:09:54.973 | Modified Analysis | source=nvd@nist.gov | changeId=54DB5BDB-34CC-4A8E-99F9-8800C67D32D9
+   - Changed Reference Type: https://www.fortiguard.com/psirt/FG-IR-20-233 No Types Assigned -> https://www.fortiguard.com/psirt/FG-IR-20-233 Vendor Advisory
+   - Changed CPE Configuration: OR
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (including) 5.6.7
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (including) 6.0.4 -> OR
+     *cpe:2.3:a:fortinet:fortiproxy:*:*:*:*:*:*:*:* versions up to (including) 1.2.8
+     *cpe:2.3:a:fortinet:fortiproxy:2.0.0:*:*:*:*:*:*:*
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.4.6 up to (excluding) 5.4.13
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (excluding) 5.6.8
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (excluding) 6.0.5
+10. 2024-05-14T05:00:11.573 | CVE Modified | source=psirt@fortinet.com | changeId=DB00AE09-47CD-4DDF-824B-53FB59CA6C1B
+11. 2021-06-03T11:15:08.363 | CVE Modified | source=psirt@fortinet.com | changeId=01B18A12-1253-40BB-A775-05F2BE94FEFA
+   - Changed Description: An Improper Limitation of a Pathname to a Restricted Directory ("Path Traversal") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests. -> An Improper Limitation of a Pathname to a Restricted Directory ("Path Traversal") in Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 and FortiProxy 2.0.0, 1.2.0 to 1.2.8, 1.1.0 to 1.1.6, 1.0.0 to 1.0.7 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests.
+   - Added CVSS V3.1: Fortinet, Inc. AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H
+   - Removed Reference: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: http://www.securityfocus.com/bid/108693 [Third Party Advisory, VDB Entry] -> None
+   - Removed Reference: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ [Exploit, Third Party Advisory] -> None
+   - Removed Reference: https://github.com/blacklotuslabs/Development/blob/master/Mitigations/CVE/CVE-2018-13379/CVE-2018-13379%20-%20Summary%20%26%20Emergency%20Mitigations.pdf [No Types Assigned] -> None
+   - Removed Reference: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf [Third Party Advisory] -> None
+   - Added Reference: https://www.fortiguard.com/psirt/FG-IR-20-233 [No Types Assigned]
+12. 2020-11-19T13:15:12.517 | CVE Modified | source=psirt@fortinet.com | changeId=B9227934-A425-434A-9153-67CD5BC14835
+   - Added Reference: https://github.com/blacklotuslabs/Development/blob/master/Mitigations/CVE/CVE-2018-13379/CVE-2018-13379%20-%20Summary%20%26%20Emergency%20Mitigations.pdf [No Types Assigned]
+13. 2019-09-19T15:59:17.310 | Modified Analysis | source=nvd@nist.gov | changeId=DE5C10A7-FC59-4412-B50C-D9BD80FD5E1E
+   - Removed CVSS V3: NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N -> None
+   - Added CVSS V3.1: NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+   - Changed Reference Type: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html No Types Assigned -> http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html Third Party Advisory, VDB Entry
+   - Changed Reference Type: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html No Types Assigned -> http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html Third Party Advisory, VDB Entry
+   - Changed Reference Type: http://www.securityfocus.com/bid/108693 No Types Assigned -> http://www.securityfocus.com/bid/108693 Third Party Advisory, VDB Entry
+   - Changed Reference Type: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ No Types Assigned -> https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ Exploit, Third Party Advisory
+   - Changed Reference Type: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf No Types Assigned -> https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf Third Party Advisory
+14. 2019-08-29T21:15:10.383 | CVE Modified | source=psirt@fortinet.com | changeId=EA1198CF-D2A3-4E78-A8F9-C56393FB3AEE
+   - Added Reference: https://i.blackhat.com/USA-19/Wednesday/us-19-Tsai-Infiltrating-Corporate-Intranet-Like-NSA.pdf [No Types Assigned]
+   - Added Reference: https://devco.re/blog/2019/08/09/attacking-ssl-vpn-part-2-breaking-the-Fortigate-ssl-vpn/ [No Types Assigned]
+15. 2019-08-19T19:15:10.977 | CVE Modified | source=psirt@fortinet.com | changeId=CDE1CB98-F2DE-40F5-8E10-6D8770E6B301
+   - Added Reference: http://packetstormsecurity.com/files/154147/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [No Types Assigned]
+   - Added Reference: http://packetstormsecurity.com/files/154146/FortiOS-5.6.7-6.0.4-Credential-Disclosure.html [No Types Assigned]
+16. 2019-06-10T13:29:00.250 | CVE Modified | source=psirt@fortinet.com | changeId=8E59428C-6D0D-4F90-809B-ED79ABCF9F9F
+   - Added Reference: http://www.securityfocus.com/bid/108693 [No Types Assigned]
+17. 2019-06-05T13:50:47.640 | Initial Analysis | source=nvd@nist.gov | changeId=C6565CE3-FE54-47B9-8392-133B382A05F2
+   - Added CVSS V2: (AV:N/AC:L/Au:N/C:P/I:N/A:N)
+   - Added CVSS V3: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+   - Changed Reference Type: https://fortiguard.com/advisory/FG-IR-18-384 No Types Assigned -> https://fortiguard.com/advisory/FG-IR-18-384 Mitigation, Vendor Advisory
+   - Added CWE: CWE-22
+   - Added CPE Configuration: OR
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 5.6.3 up to (including) 5.6.7
+     *cpe:2.3:o:fortinet:fortios:*:*:*:*:*:*:*:* versions from (including) 6.0.0 up to (including) 6.0.4
+
+
+Comment with CVE: >  Just another example of wasting a lot of time and effort to solve a problem that didn't really exist
+
+https://nvd.nist.gov/vuln/detail/CVE-2025-5278
+https://nvd.nist.gov/vuln/detail/cve-2024-0684
+https://nvd.nist.gov/vuln/detail/CVE-2015-4042
+
+Errors caused by C are actually real.
+Comment is created on 2025-09-26 13:58:40+00:00
+
+Link to comment: https://reddit.com/r/linux/comments/1nr1bas/ubuntu_2510s_move_to_rust_coreutils_is_causing/ngb31c1/
+
+This comment is created 121 days after the CVE is registered
+
+CVE registered date: 2025-05-27 21:15:23.197000+00:00
+
+CVE Change History:
+1. 2025-10-22T20:15:37.320 | CVE Modified | source=secalert@redhat.com | changeId=68D69344-1721-4EEF-B9A7-2586DAC6FFBF
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+2. 2025-05-29T18:15:24.290 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5F8173A7-E325-4CF5-B137-AD1D0779815C
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/2
+3. 2025-05-29T16:15:41.723 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C9F8AA9-0A93-4026-BEA9-92481497F9FD
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/commit/?id=8c9602e3a145e9596dc1a63c6ed67865814b6633
+   - Added Reference: https://cgit.git.savannah.gnu.org/cgit/coreutils.git/tree/NEWS?id=8c9602e3a145e9596dc1a63c6ed67865814b6633#n14
+   - Added Reference: https://security-tracker.debian.org/tracker/CVE-2025-5278
+4. 2025-05-29T13:15:26.473 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=6ABEEE52-12F0-48D7-812E-E0C0E2995F42
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/29/1
+5. 2025-05-28T01:15:19.730 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=7DA8D346-CA91-4067-B035-F2E681910D0B
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/05/27/2
+6. 2025-05-27T21:15:23.197 | New CVE Received | source=secalert@redhat.com | changeId=6CDD543F-A90C-4286-BCC3-FE83EC016F4A
+   - Added Description: A flaw was found in GNU Coreutils. The sort utility's begfield() function is vulnerable to a heap buffer under-read. The program may access memory outside the allocated buffer if a user runs a crafted command using the traditional key format. A malicious input could lead to a crash or leak sensitive data.
+   - Added CVSS V3.1: AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L
+   - Added CWE: CWE-121
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-5278
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2368764
+
+
+Title with CVE: Vulnerability Alert! Easy Root on Most Linux Distros (SUSE, Alma, RHEL…) via CVE-2025-6018 + CVE-2025-6019
+Title is created on 2025-06-27 19:54:11+00:00
+
+Link to title: https://reddit.com/r/linux/comments/1lm3e9r/vulnerability_alert_easy_root_on_most_linux/
+
+This title is created 8 days after the CVE is registered
+
+CVE registered date: 2025-06-19 12:15:19.727000+00:00
+
+CVE Change History:
+1. 2025-07-10T14:15:26.630 | CVE Modified | source=secalert@redhat.com | changeId=F0F1DCA4-CA50-47B9-B95C-47DA25FFD8A2
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:10796
+2. 2025-06-30T03:15:25.990 | CVE Modified | source=secalert@redhat.com | changeId=5E5CCC53-2BCB-4F41-A9CF-0CF887BD7232
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9878
+3. 2025-06-23T14:15:27.323 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=6794FACE-6564-466B-8E7B-50FC08D9FC87
+   - Added Reference: https://news.ycombinator.com/item?id=44325861
+   - Added Reference: https://www.bleepingcomputer.com/news/linux/new-linux-udisks-flaw-lets-attackers-get-root-on-major-linux-distros/
+4. 2025-06-23T07:15:20.783 | CVE Modified | source=secalert@redhat.com | changeId=0ED8DA7D-4700-4DE4-9187-6B2A71119B3F
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9320
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9321
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9322
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9323
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9324
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9325
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9326
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9327
+   - Added Reference: https://access.redhat.com/errata/RHSA-2025:9328
+5. 2025-06-21T23:15:24.433 | CVE Modified | source=secalert@redhat.com | changeId=187F9669-C9A2-4A5A-AB56-81B9B0B95B41
+   - Added Reference: https://cdn2.qualys.com/2025/06/17/suse15-pam-udisks-lpe.txt
+6. 2025-06-19T12:15:19.727 | New CVE Received | source=secalert@redhat.com | changeId=507E8F10-DFE5-4D1E-9DD4-C722053EABA0
+   - Added Description: A Local Privilege Escalation (LPE) vulnerability was found in libblockdev. Generally, the "allow_active" setting in Polkit permits a physically present user to take certain actions based on the session type. Due to the way libblockdev interacts with the udisks daemon, an "allow_active" user on a system may be able escalate to full root privileges on the target host. Normally, udisks mounts user-provided filesystem images with security flags like nosuid and nodev to prevent privilege escalation.  However, a local attacker can create a specially crafted XFS image containing a SUID-root shell, then trick udisks into resizing it. This mounts their malicious filesystem with root privileges, allowing them to execute their SUID-root shell and gain complete control of the system.
+   - Added CVSS V3.1: AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H
+   - Added CWE: CWE-250
+   - Added Reference: https://access.redhat.com/security/cve/CVE-2025-6019
+   - Added Reference: https://bugzilla.redhat.com/show_bug.cgi?id=2370051
+7. 2025-06-19T12:15:19.727 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5A34AC03-AB3D-423F-89C2-270FDB7D97E2
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/06/17/5
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/06/17/6
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/06/18/1
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/06/msg00018.html
+
+
 Title with CVE: CVE-2026-22666: Dolibarr 23.0.0 dol_eval() whitelist bypass -> RCE (full write-up + PoC)
 Title is created on 2026-04-13 13:34:19+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1skazzv/cve202622666_dolibarr_2300_dol_eval_whitelist/
 
 This title is created 6 days after the CVE is registered
 
@@ -189,7 +1424,7 @@ https://releasetrain.io/api/reddit/1skazzv
 Title with CVE: CVE-2025-8061: From User-land to Ring 0
 Title is created on 2026-04-13 08:13:44+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1sk4j5o/cve20258061_from_userland_to_ring_0/
 
 This title is created 213 days after the CVE is registered
 
@@ -231,7 +1466,7 @@ https://releasetrain.io/api/reddit/1sk4j5o
 Title with CVE: MAD Bugs: Claude Wrote a Full FreeBSD Remote Kernel RCE with Root Shell (CVE-2026-4747)
 Title is created on 2026-03-31 19:57:17+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1s8y8pp/mad_bugs_claude_wrote_a_full_freebsd_remote/
 
 This title is created 5 days after the CVE is registered
 
@@ -257,7 +1492,7 @@ In userspace, applications which have librpcgss_sec loaded and run an RPC server
 Title with CVE: OpenClaw CVE-2026-25253 is worse than it looks (quick security checklist)
 Title is created on 2026-03-23 14:12:39+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1s1i06c/openclaw_cve202625253_is_worse_than_it_looks/
 
 This title is created 49 days after the CVE is registered
 
@@ -290,7 +1525,7 @@ CVE Change History:
 Title with CVE: A 32-Year-Old Bug Walks Into A Telnet Server (GNU inetutils Telnetd CVE-2026-32746) - watchTowr Labs
 Title is created on 2026-03-19 20:23:35+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1ryban8/a_32yearold_bug_walks_into_a_telnet_server_gnu/
 
 This title is created 6 days after the CVE is registered
 
@@ -363,7 +1598,7 @@ https://releasetrain.io/api/reddit/1rxznrs
 Title with CVE: CVE-2025-59284: How reading a gnu manpage led to a Windows NetNTLM phishing exploit
 Title is created on 2026-03-17 19:34:51+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1rwguw8/cve202559284_how_reading_a_gnu_manpage_led_to_a/
 
 This title is created 154 days after the CVE is registered
 
@@ -391,7 +1626,7 @@ OR
 Title with CVE: CVE-2024-45163: Remote DoS in Mirai C2 – research writeup + what it led me to build
 Title is created on 2026-03-15 06:35:33+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1ru6xxl/cve202445163_remote_dos_in_mirai_c2_research/
 
 This title is created 570 days after the CVE is registered
 
@@ -413,7 +1648,7 @@ CVE Change History:
 Title with CVE: CVE-2026-28292: RCE in simple-git via case-sensitivity bypass (CVSS 9.8)
 Title is created on 2026-03-11 07:02:46+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1rqmrer/cve202628292_rce_in_simplegit_via_casesensitivity/
 
 This title is created 0 days after the CVE is registered
 
@@ -444,7 +1679,7 @@ https://releasetrain.io/api/reddit/1rqmrer
 Title with CVE: A Race Within A Race: Exploiting CVE-2025-38617 in Linux Packet Sockets
 Title is created on 2026-03-06 22:42:41+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1rmsmhg/a_race_within_a_race_exploiting_cve202538617_in/
 
 This title is created 196 days after the CVE is registered
 
@@ -516,7 +1751,7 @@ introduction of git history.
 Title with CVE: Sometimes, You Can Just Feel The Security In The Design (Junos OS Evolved CVE-2026-21902 RCE) - watchTowr Labs
 Title is created on 2026-03-03 14:15:59+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1rjqfwy/sometimes_you_can_just_feel_the_security_in_the/
 
 This title is created 5 days after the CVE is registered
 
@@ -570,7 +1805,7 @@ https://releasetrain.io/api/reddit/1rjqfwy
 Title with CVE: Discovery & Analysis of CVE-2025-29969
 Title is created on 2026-02-20 11:59:22+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/netsec/comments/1r9th6w/discovery_analysis_of_cve202529969/
 
 This title is created 282 days after the CVE is registered
 
@@ -646,10 +1881,454 @@ This issue affects Directory Services: from 10.5 through 26.1.
 The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:
 https://releasetrain.io/api/reddit/1r6r7no
 
+Comment with CVE: This lead to CVE-2021-3129 -> unsafe use of file\_get\_contents / file\_put\_contents.
+Comment is created on 2026-04-17 06:48:39+00:00
+
+Link to comment: https://reddit.com/r/PHP/comments/1sngr5c/laravel_raised_money_and_now_injects_ads_directly/ogo1lhr/
+
+This comment is created 1920 days after the CVE is registered
+
+CVE registered date: 2021-01-12 15:15:16.453000+00:00
+
+CVE Change History:
+1. 2025-11-10T14:39:03.723 | Modified Analysis | source=nvd@nist.gov | changeId=DD383C18-BC78-44C4-B905-B5312D0BAEC3
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-3129 Types: US Government Resource
+2. 2025-10-22T00:17:43.630 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=98E93260-9705-4163-BD5A-D612F2C50682
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-3129
+3. 2025-10-21T20:18:45.603 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=46ACEBCD-E68B-4DD3-A728-BA6F5B13B6BD
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-3129 -> None
+4. 2025-10-21T19:19:20.490 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=E648BDCB-FB88-469E-95D6-7351DC7C0060
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2021-3129
+5. 2025-03-07T15:51:39.117 | Modified Analysis | source=nvd@nist.gov | changeId=A6632C35-9BEA-4769-975D-1D2719F06106
+   - Changed CPE Configuration: AND
+     OR
+          *cpe:2.3:a:facade:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2
+     OR
+          cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:* versions from (excluding) 8.4.2 -> AND
+     OR
+          *cpe:2.3:a:facade:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2
+     OR
+          cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:* versions from (excluding) 8.4.2
+   - Changed CPE Configuration: AND
+     OR
+          *cpe:2.3:a:facade:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2
+     OR
+          cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:* versions from (excluding) 8.4.2 -> AND
+     OR
+          *cpe:2.3:a:facade:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2
+     OR
+          cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:* versions from (excluding) 8.4.2
+6. 2025-02-04T21:15:21.940 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=FA649E9E-A4AF-41DC-B5A8-308D5E613A59
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+7. 2024-11-21T06:20:57.187 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=0DEBB4F7-D6C0-4843-BE03-6CB2236FFEA6
+   - Added Reference: http://packetstormsecurity.com/files/162094/Ignition-2.5.1-Remote-Code-Execution.html
+   - Added Reference: http://packetstormsecurity.com/files/165999/Ignition-Remote-Code-Execution.html
+   - Added Reference: https://github.com/facade/ignition/pull/334
+   - Added Reference: https://www.ambionics.io/blog/laravel-debug-rce
+8. 2024-05-14T09:24:01.697 | CVE Modified | source=cve@mitre.org | changeId=53BCDF21-AAD3-4482-8C02-3306DCE457B1
+9. 2022-02-22T10:15:18.337 | Modified Analysis | source=nvd@nist.gov | changeId=FD2EEA1C-B266-4938-9D87-E8023B72AE89
+   - Changed Reference Type: http://packetstormsecurity.com/files/162094/Ignition-2.5.1-Remote-Code-Execution.html No Types Assigned -> http://packetstormsecurity.com/files/162094/Ignition-2.5.1-Remote-Code-Execution.html Exploit, Third Party Advisory, VDB Entry
+   - Changed Reference Type: http://packetstormsecurity.com/files/165999/Ignition-Remote-Code-Execution.html No Types Assigned -> http://packetstormsecurity.com/files/165999/Ignition-Remote-Code-Execution.html Exploit, Third Party Advisory, VDB Entry
+10. 2022-02-16T19:15:08.417 | CVE Modified | source=cve@mitre.org | changeId=58A59B85-B58C-4ACE-A98E-6E7A7AA913E3
+   - Added Reference: http://packetstormsecurity.com/files/165999/Ignition-Remote-Code-Execution.html [No Types Assigned]
+11. 2021-04-06T16:15:16.817 | CVE Modified | source=cve@mitre.org | changeId=31207036-6EC2-42EC-924A-09E95B70F708
+   - Added Reference: http://packetstormsecurity.com/files/162094/Ignition-2.5.1-Remote-Code-Execution.html [No Types Assigned]
+12. 2021-02-12T15:50:02.293 | CPE Deprecation Remap | source=nvd@nist.gov | changeId=B7C165C1-7821-42BA-9749-546CC737F002
+   - Changed CPE Configuration: OR
+     *cpe:2.3:a:beyondco:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2 -> OR
+     *cpe:2.3:a:facade:ignition:*:*:*:*:*:laravel:*:* versions from (excluding) 2.5.2
+13. 2021-01-20T15:28:00.053 | Initial Analysis | source=nvd@nist.gov | changeId=1AC9183A-311A-42E7-B7AE-9B339E912B7E
+   - Added CVSS V2: NIST (AV:N/AC:L/Au:N/C:P/I:P/A:P)
+   - Added CVSS V3.1: NIST AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+   - Changed Reference Type: https://github.com/facade/ignition/pull/334 No Types Assigned -> https://github.com/facade/ignition/pull/334 Patch, Third Party Advisory
+   - Changed Reference Type: https://www.ambionics.io/blog/laravel-debug-rce No Types Assigned -> https://www.ambionics.io/blog/laravel-debug-rce Exploit, Third Party Advisory
+   - Added CWE: NIST NVD-CWE-noinfo
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:a:beyondco:ignition:*:*:*:*:*:laravel:*:* versions up to (excluding) 2.5.2
+     OR
+          cpe:2.3:a:laravel:laravel:*:*:*:*:*:*:*:* versions up to (excluding) 8.4.2
+
+
+Title with CVE: Any toughts on Exploit React2Shell ?(CVE-2025-55182)
+Title is created on 2025-12-16 09:53:03+00:00
+
+Link to title: https://reddit.com/r/react/comments/1pny3ge/any_toughts_on_exploit_react2shell_cve202555182/
+
+This title is created 12 days after the CVE is registered
+
+CVE registered date: 2025-12-03 16:15:56.463000+00:00
+
+CVE Change History:
+1. 2025-12-10T02:00:02.987 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=8F5FED34-31B1-4828-A02A-CABAA014570F
+   - Changed Due Date: 2025-12-26 -> 2025-12-12
+2. 2025-12-06T02:00:02.770 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=4C054935-4A23-4727-AC6D-174D845C7D1B
+   - Added Date Added: 2025-12-05
+   - Added Due Date: 2025-12-26
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Meta React Server Components Remote Code Execution Vulnerability
+3. 2025-12-05T17:44:58.770 | Initial Analysis | source=nvd@nist.gov | changeId=5044BD4D-9632-4A7A-A197-D69FDAB269CB
+   - Added CWE: CWE-502
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:facebook:react:19.0.0:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.1.0:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.1.1:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.2.0:*:*:*:*:*:*:*
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.0.0 up to (excluding) 15.0.5
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.1.0 up to (excluding) 15.1.9
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.2.0 up to (excluding) 15.2.6
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.3.0 up to (excluding) 15.3.6
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.4.0 up to (excluding) 15.4.8
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.5.0 up to (excluding) 15.5.7
+          *cpe:2.3:a:vercel:next.js:15.6.0:-:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary0:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary1:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary10:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary11:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary12:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary13:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary14:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary15:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary16:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary17:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 16.0.0 up to (excluding) 16.0.7
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary18:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary19:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary2:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary20:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary21:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary22:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary23:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary24:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary25:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary26:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary27:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary28:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary29:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary3:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary30:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary31:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary32:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary33:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary34:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary35:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary36:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary37:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary38:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary39:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary4:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary40:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary41:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary42:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary43:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary44:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary45:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary46:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary47:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary48:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary49:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary5:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary50:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary51:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary52:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary53:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary54:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary55:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary56:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary57:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary6:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary7:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary8:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary9:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:16.0.0:-:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary77:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary78:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary79:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary80:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary81:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary82:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary83:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary84:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary85:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary86:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary87:*:*:*:node.js:*:*
+   - Added Reference Type: Facebook, Inc.: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components Types: Patch, Vendor Advisory
+   - Added Reference Type: Facebook, Inc.: https://www.facebook.com/security/advisories/cve-2025-55182 Types: Vendor Advisory
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-55182 Types: US Government Resource
+   - Added Reference Type: CISA-ADP: https://aws.amazon.com/blogs/security/china-nexus-cyber-threat-groups-rapidly-exploit-react2shell-vulnerability-cve-2025-55182/ Types: Third Party Advisory
+   - Added Reference Type: CVE: https://news.ycombinator.com/item?id=46136026 Types: Issue Tracking
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/12/03/4 Types: Mailing List, Patch, Third Party Advisory
+4. 2025-12-05T15:15:51.470 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=36CC4E8B-9CBC-401D-9CE0-E94453882E77
+   - Added Reference: https://aws.amazon.com/blogs/security/china-nexus-cyber-threat-groups-rapidly-exploit-react2shell-vulnerability-cve-2025-55182/
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-55182
+5. 2025-12-04T18:15:50.790 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=C1CED63A-1D07-44C6-A74D-D7CF537CD5A1
+   - Removed Reference: https://github.com/ejpir/CVE-2025-55182-poc -> None
+6. 2025-12-04T01:16:04.950 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=34ADF455-3686-4E39-801E-3E2BDF5E87C9
+   - Added Reference: https://github.com/ejpir/CVE-2025-55182-poc
+   - Added Reference: https://news.ycombinator.com/item?id=46136026
+7. 2025-12-03T21:15:52.693 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=80D6E882-BA15-401A-918C-B04219381AE9
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/12/03/4
+8. 2025-12-03T16:15:56.463 | New CVE Received | source=cve-assign@fb.com | changeId=9576982A-6B84-47B2-B5EF-E2D139247447
+   - Added Description: A pre-authentication remote code execution vulnerability exists in React Server Components versions 19.0.0, 19.1.0, 19.1.1, and 19.2.0 including the following packages: react-server-dom-parcel, react-server-dom-turbopack, and react-server-dom-webpack. The vulnerable code unsafely deserializes payloads from HTTP requests to Server Function endpoints.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+   - Added Reference: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+   - Added Reference: https://www.facebook.com/security/advisories/cve-2025-55182
+
+
+Title with CVE: What is React Server Components vulnerability CVE-2025-55182 and how does it affect Next.js?
+Title is created on 2025-12-04 02:54:02+00:00
+
+Link to title: https://stackoverflow.com/questions/79837478/what-is-react-server-components-vulnerability-cve-2025-55182-and-how-does-it-aff
+
+This title is created 0 days after the CVE is registered
+
+CVE registered date: 2025-12-03 16:15:56.463000+00:00
+
+CVE Change History:
+1. 2025-12-10T02:00:02.987 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=8F5FED34-31B1-4828-A02A-CABAA014570F
+   - Changed Due Date: 2025-12-26 -> 2025-12-12
+2. 2025-12-06T02:00:02.770 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=4C054935-4A23-4727-AC6D-174D845C7D1B
+   - Added Date Added: 2025-12-05
+   - Added Due Date: 2025-12-26
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Meta React Server Components Remote Code Execution Vulnerability
+3. 2025-12-05T17:44:58.770 | Initial Analysis | source=nvd@nist.gov | changeId=5044BD4D-9632-4A7A-A197-D69FDAB269CB
+   - Added CWE: CWE-502
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:facebook:react:19.0.0:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.1.0:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.1.1:*:*:*:*:*:*:*
+          *cpe:2.3:a:facebook:react:19.2.0:*:*:*:*:*:*:*
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.0.0 up to (excluding) 15.0.5
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.1.0 up to (excluding) 15.1.9
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.2.0 up to (excluding) 15.2.6
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.3.0 up to (excluding) 15.3.6
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.4.0 up to (excluding) 15.4.8
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 15.5.0 up to (excluding) 15.5.7
+          *cpe:2.3:a:vercel:next.js:15.6.0:-:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary0:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary1:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary10:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary11:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary12:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary13:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary14:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary15:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary16:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary17:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:*:*:*:*:*:node.js:*:* versions from (including) 16.0.0 up to (excluding) 16.0.7
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary18:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary19:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary2:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary20:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary21:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary22:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary23:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary24:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary25:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary26:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary27:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary28:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary29:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary3:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary30:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary31:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary32:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary33:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary34:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary35:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary36:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary37:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary38:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary39:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary4:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary40:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary41:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary42:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary43:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary44:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary45:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary46:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary47:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary48:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary49:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary5:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary50:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary51:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary52:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary53:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary54:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary55:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary56:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary57:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary6:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary7:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary8:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:15.6.0:canary9:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:16.0.0:-:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary77:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary78:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary79:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary80:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary81:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary82:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary83:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary84:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary85:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary86:*:*:*:node.js:*:*
+          *cpe:2.3:a:vercel:next.js:14.3.0:canary87:*:*:*:node.js:*:*
+   - Added Reference Type: Facebook, Inc.: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components Types: Patch, Vendor Advisory
+   - Added Reference Type: Facebook, Inc.: https://www.facebook.com/security/advisories/cve-2025-55182 Types: Vendor Advisory
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-55182 Types: US Government Resource
+   - Added Reference Type: CISA-ADP: https://aws.amazon.com/blogs/security/china-nexus-cyber-threat-groups-rapidly-exploit-react2shell-vulnerability-cve-2025-55182/ Types: Third Party Advisory
+   - Added Reference Type: CVE: https://news.ycombinator.com/item?id=46136026 Types: Issue Tracking
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/12/03/4 Types: Mailing List, Patch, Third Party Advisory
+4. 2025-12-05T15:15:51.470 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=36CC4E8B-9CBC-401D-9CE0-E94453882E77
+   - Added Reference: https://aws.amazon.com/blogs/security/china-nexus-cyber-threat-groups-rapidly-exploit-react2shell-vulnerability-cve-2025-55182/
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-55182
+5. 2025-12-04T18:15:50.790 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=C1CED63A-1D07-44C6-A74D-D7CF537CD5A1
+   - Removed Reference: https://github.com/ejpir/CVE-2025-55182-poc -> None
+6. 2025-12-04T01:16:04.950 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=34ADF455-3686-4E39-801E-3E2BDF5E87C9
+   - Added Reference: https://github.com/ejpir/CVE-2025-55182-poc
+   - Added Reference: https://news.ycombinator.com/item?id=46136026
+7. 2025-12-03T21:15:52.693 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=80D6E882-BA15-401A-918C-B04219381AE9
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/12/03/4
+8. 2025-12-03T16:15:56.463 | New CVE Received | source=cve-assign@fb.com | changeId=9576982A-6B84-47B2-B5EF-E2D139247447
+   - Added Description: A pre-authentication remote code execution vulnerability exists in React Server Components versions 19.0.0, 19.1.0, 19.1.1, and 19.2.0 including the following packages: react-server-dom-parcel, react-server-dom-turbopack, and react-server-dom-webpack. The vulnerable code unsafely deserializes payloads from HTTP requests to Server Function endpoints.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+   - Added Reference: https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components
+   - Added Reference: https://www.facebook.com/security/advisories/cve-2025-55182
+
+
+Comment with CVE: CVE-2025-68260
+
+Or did you mean the meaning of the term 'CVE'?
+Comment is created on 2025-12-17 19:21:49+00:00
+
+Link to comment: https://reddit.com/r/rust/comments/1pp3y9e/linux_kernel_rust_code_sees_its_first_cve/nuk82rz/
+
+This comment is created 1 days after the CVE is registered
+
+CVE registered date: 2025-12-16 15:15:55.430000+00:00
+
+CVE Change History:
+1. 2025-12-16T15:15:55.430 | New CVE Received | source=416baaa9-dc9f-4396-8d5f-8c081fb06d67 | changeId=CE4A8299-63B2-489A-AB31-F4967A047FF3
+   - Added Description: In the Linux kernel, the following vulnerability has been resolved:
+
+rust_binder: fix race condition on death_list
+
+Rust Binder contains the following unsafe operation:
+
+	// SAFETY: A `NodeDeath` is never inserted into the death list
+	// of any node other than its owner, so it is either in this
+	// death list or in no death list.
+	unsafe { node_inner.death_list.remove(self) };
+
+This operation is unsafe because when touching the prev/next pointers of
+a list element, we have to ensure that no other thread is also touching
+them in parallel. If the node is present in the list that `remove` is
+called on, then that is fine because we have exclusive access to that
+list. If the node is not in any list, then it's also ok. But if it's
+present in a different list that may be accessed in parallel, then that
+may be a data race on the prev/next pointers.
+
+And unfortunately that is exactly what is happening here. In
+Node::release, we:
+
+ 1. Take the lock.
+ 2. Move all items to a local list on the stack.
+ 3. Drop the lock.
+ 4. Iterate the local list on the stack.
+
+Combined with threads using the unsafe remove method on the original
+list, this leads to memory corruption of the prev/next pointers. This
+leads to crashes like this one:
+
+	Unable to handle kernel paging request at virtual address 000bb9841bcac70e
+	Mem abort info:
+	  ESR = 0x0000000096000044
+	  EC = 0x25: DABT (current EL), IL = 32 bits
+	  SET = 0, FnV = 0
+	  EA = 0, S1PTW = 0
+	  FSC = 0x04: level 0 translation fault
+	Data abort info:
+	  ISV = 0, ISS = 0x00000044, ISS2 = 0x00000000
+	  CM = 0, WnR = 1, TnD = 0, TagAccess = 0
+	  GCS = 0, Overlay = 0, DirtyBit = 0, Xs = 0
+	[000bb9841bcac70e] address between user and kernel address ranges
+	Internal error: Oops: 0000000096000044 [#1] PREEMPT SMP
+	google-cdd 538c004.gcdd: context saved(CPU:1)
+	item - log_kevents is disabled
+	Modules linked in: ... rust_binder
+	CPU: 1 UID: 0 PID: 2092 Comm: kworker/1:178 Tainted: G S      W  OE      6.12.52-android16-5-g98debd5df505-4k #1 f94a6367396c5488d635708e43ee0c888d230b0b
+	Tainted: [S]=CPU_OUT_OF_SPEC, [W]=WARN, [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+	Hardware name: MUSTANG PVT 1.0 based on LGA (DT)
+	Workqueue: events _RNvXs6_NtCsdfZWD8DztAw_6kernel9workqueueINtNtNtB7_4sync3arc3ArcNtNtCs8QPsHWIn21X_16rust_binder_main7process7ProcessEINtB5_15WorkItemPointerKy0_E3runB13_ [rust_binder]
+	pstate: 23400005 (nzCv daif +PAN -UAO +TCO +DIT -SSBS BTYPE=--)
+	pc : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder]
+	lr : _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x464/0x11f8 [rust_binder]
+	sp : ffffffc09b433ac0
+	x29: ffffffc09b433d30 x28: ffffff8821690000 x27: ffffffd40cbaa448
+	x26: ffffff8821690000 x25: 00000000ffffffff x24: ffffff88d0376578
+	x23: 0000000000000001 x22: ffffffc09b433c78 x21: ffffff88e8f9bf40
+	x20: ffffff88e8f9bf40 x19: ffffff882692b000 x18: ffffffd40f10bf00
+	x17: 00000000c006287d x16: 00000000c006287d x15: 00000000000003b0
+	x14: 0000000000000100 x13: 000000201cb79ae0 x12: fffffffffffffff0
+	x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
+	x8 : b80bb9841bcac706 x7 : 0000000000000001 x6 : fffffffebee63f30
+	x5 : 0000000000000000 x4 : 0000000000000001 x3 : 0000000000000000
+	x2 : 0000000000004c31 x1 : ffffff88216900c0 x0 : ffffff88e8f9bf00
+	Call trace:
+	 _RNvXs3_NtCs8QPsHWIn21X_16rust_binder_main7processNtB5_7ProcessNtNtCsdfZWD8DztAw_6kernel9workqueue8WorkItem3run+0x450/0x11f8 [rust_binder bbc172b53665bbc815363b22e97e3f7e3fe971fc]
+	 process_scheduled_works+0x1c4/0x45c
+	 worker_thread+0x32c/0x3e8
+	 kthread+0x11c/0x1c8
+	 ret_from_fork+0x10/0x20
+	Code: 94218d85 b4000155 a94026a8 d10102a0 (f9000509)
+	---[ end trace 0000000000000000 ]---
+
+Thus, modify Node::release to pop items directly off the original list.
+   - Added Reference: https://git.kernel.org/stable/c/3428831264096d32f830a7fcfc7885dd263e511a
+   - Added Reference: https://git.kernel.org/stable/c/3e0ae02ba831da2b707905f4e602e43f8507b8cc
+
+
+The above comment is posted after the CVE is registered but before it was analyzed! The following link is the link to the comment details:
+https://releasetrain.io/api/reddit/1pp3y9e
+
+Title with CVE: TARmageddon (CVE-2025-62518): RCE Vulnerability Highlights the Challenges of Open Source Abandonware | Edera Blog
+Title is created on 2025-10-26 08:51:20+00:00
+
+Link to title: https://reddit.com/r/rust/comments/1ogfpk5/tarmageddon_cve202562518_rce_vulnerability/
+
+This title is created 4 days after the CVE is registered
+
+CVE registered date: 2025-10-21 17:15:40.563000+00:00
+
+CVE Change History:
+1. 2025-10-21T17:15:40.563 | New CVE Received | source=security-advisories@github.com | changeId=20D17D53-780B-43AA-8A15-0D08DDB1C4EA
+   - Added Description: astral-tokio-tar is a tar archive reading/writing library for async Rust. Versions of astral-tokio-tar prior to 0.5.6 contain a boundary parsing vulnerability that allows attackers to smuggle additional archive entries by exploiting inconsistent PAX/ustar header handling. When processing archives with PAX-extended headers containing size overrides, the parser incorrectly advances stream position based on ustar header size (often zero) instead of the PAX-specified size, causing it to interpret file content as legitimate tar headers. This issue has been patched in version 0.5.6. There are no workarounds.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+   - Added CWE: CWE-843
+   - Added Reference: https://edera.dev/stories/tarmageddon
+   - Added Reference: https://github.com/astral-sh/tokio-tar/commit/22b3f884adb7a2adf1d3a8d03469533f5cbc8318
+   - Added Reference: https://github.com/astral-sh/tokio-tar/security/advisories/GHSA-j5gw-2vrg-8fgx
+   - Added Reference: https://github.com/astral-sh/uv/security/advisories/GHSA-w476-p2h3-79g9
+   - Added Reference: https://github.com/edera-dev/cve-tarmageddon
+
+
+The above title is posted after the CVE is registered but before it was analyzed! The following link is the link to the title details:
+https://releasetrain.io/api/reddit/1ogfpk5
+
 Title with CVE: CVE-2026-20131: CISA basically said "patch this Cisco flaw or good luck." Deadline already passed.
 Title is created on 2026-03-23 14:49:01+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/sysadmin/comments/1s1iycd/cve202620131_cisa_basically_said_patch_this_cisco/
 
 This title is created 18 days after the CVE is registered
 
@@ -772,7 +2451,7 @@ Note: If the FMC management interface does not have public internet access, the 
 Title with CVE: Oracle Identity Manager and Oracle Web Services Manager CVE 9.8 - CVE-2026-21992
 Title is created on 2026-03-20 07:36:41+00:00
 
-Link to title: 
+Link to title: https://reddit.com/r/sysadmin/comments/1rypwei/oracle_identity_manager_and_oracle_web_services/
 
 This title is created 0 days after the CVE is registered
 
@@ -798,4 +2477,482 @@ CVE Change History:
 
 The above title is posted after the CVE is registered but before it was analyzed! The following link is the link to the title details:
 https://releasetrain.io/api/reddit/1rypwei
+
+Title with CVE: CVE-2023-28303
+Title is created on 2026-02-10 08:58:24+00:00
+
+Link to title: https://reddit.com/r/sysadmin/comments/1r0vsoc/cve202328303/
+
+This title is created 972 days after the CVE is registered
+
+CVE registered date: 2023-06-13 17:15:14.380000+00:00
+
+CVE Change History:
+1. 2024-11-21T07:54:47.747 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=03260E33-BB12-4F13-B2AF-9D4BCA7EEB3A
+   - Added Reference: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-28303
+2. 2024-05-29T04:15:40.160 | CVE Modified | source=secure@microsoft.com | changeId=69FA0033-D7C0-449D-BFC7-9D70BBBE2778
+   - Added CWE: Microsoft Corporation CWE-359
+3. 2024-05-14T12:48:18.287 | CVE Modified | source=secure@microsoft.com | changeId=24F1F21A-E530-4CC1-8533-D354EC178610
+4. 2023-06-23T14:51:07.217 | Initial Analysis | source=nvd@nist.gov | changeId=6ECF665A-A958-4060-871C-AEC2BF472515
+   - Changed Reference Type: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-28303 No Types Assigned -> https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-28303 Vendor Advisory
+   - Added CWE: NIST NVD-CWE-noinfo
+   - Added CPE Configuration: OR
+     *cpe:2.3:a:microsoft:snip_\&_sketch:*:*:*:*:*:*:*:* versions from (including) 9.0 up to (excluding) 10.2008.3001.0
+     *cpe:2.3:a:microsoft:snipping_tool:*:*:*:*:*:*:*:* versions from (including) 11.0.0 up to (excluding) 11.2302.20.0
+
+
+Title with CVE: CVE-2025-32433
+Title is created on 2025-06-16 19:16:54+00:00
+
+Link to title: https://reddit.com/r/tenable/comments/1ld1x0t/cve202532433/
+
+This title is created 60 days after the CVE is registered
+
+CVE registered date: 2025-04-16 22:15:14.373000+00:00
+
+CVE Change History:
+1. 2025-11-04T14:49:05.177 | Modified Analysis | source=nvd@nist.gov | changeId=2F40C98A-D7B6-46F1-B735-FAD9EE8364A5
+   - Added CPE Configuration: 
+OR
+          *cpe:2.3:o:debian:debian_linux:11.0:*:*:*:*:*:*:*
+   - Added Reference Type: CVE: https://lists.debian.org/debian-lts-announce/2025/04/msg00028.html Types: Third Party Advisory
+2. 2025-11-03T20:18:27.333 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=5F69A5DB-730D-4F4A-A376-35FF7E6E4448
+   - Added Reference: https://lists.debian.org/debian-lts-announce/2025/04/msg00028.html
+3. 2025-10-24T14:48:43.480 | Modified Analysis | source=nvd@nist.gov | changeId=AD2949EB-EC61-4E79-A19E-AFAE25000B34
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32433 Types: US Government Resource
+4. 2025-10-21T23:16:59.640 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=E8DF0976-86AF-47B7-A1B7-810AF5BBDF88
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32433
+5. 2025-10-21T20:20:34.920 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=279E684B-B415-4111-9C58-56A5122C47E7
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32433 -> None
+6. 2025-10-21T19:21:15.883 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=598E354A-D8C3-4846-9940-0C22A06F161F
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-32433
+7. 2025-07-30T19:24:19.250 | Modified Analysis | source=nvd@nist.gov | changeId=023C209E-0E4A-4D87-A6CA-684EA16B711B
+   - Changed CPE Configuration: OR
+          *cpe:2.3:o:cisco:staros:*:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:smart_phy:*:*:*:*:*:*:*:* versions up to (excluding) 25.2
+          *cpe:2.3:a:cisco:ultra_services_platform:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:inode_manager:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:ultra_packet_core:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:cloud_native_broadband_network_gateway:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03.1 -> OR
+          *cpe:2.3:a:cisco:smart_phy:*:*:*:*:*:*:*:* versions up to (excluding) 25.2
+          *cpe:2.3:a:cisco:ultra_services_platform:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:inode_manager:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:cisco:staros:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03
+          *cpe:2.3:a:cisco:cloud_native_broadband_network_gateway:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03.1
+          *cpe:2.3:a:cisco:ultra_packet_core:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03
+   - Added Reference Type: CISA-ADP: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-erlang-otp-ssh-xyZZy Types: Third Party Advisory
+8. 2025-07-30T02:17:35.510 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=56D661E6-6B09-4072-9ABF-6BC5C0509588
+   - Added Reference: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-erlang-otp-ssh-xyZZy
+9. 2025-06-12T16:05:19.650 | Reanalysis | source=nvd@nist.gov | changeId=8EF44D4F-480A-4505-AF4C-8B2277717599
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:cisco:confd_basic:*:*:*:*:*:*:*:* versions up to (excluding) 7.7.19.1
+          *cpe:2.3:a:cisco:confd_basic:*:*:*:*:*:*:*:* versions from (including) 8.0.18 up to (excluding) 8.1.16.2
+          *cpe:2.3:a:cisco:confd_basic:*:*:*:*:*:*:*:* versions from (including) 8.2 up to (excluding) 8.2.11.1
+          *cpe:2.3:a:cisco:confd_basic:*:*:*:*:*:*:*:* versions from (including) 8.3 up to (excluding) 8.3.8.1
+          *cpe:2.3:a:cisco:confd_basic:*:*:*:*:*:*:*:* versions from (including) 8.4 up to (excluding) 8.4.4.1
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions up to (excluding) 5.7.19.1
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions from (including) 5.8 up to (excluding) 6.1.16.2
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions from (including) 6.2 up to (excluding) 6.2.11.1
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions from (including) 6.3 up to (excluding) 6.3.8.1
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions from (including) 6.4 up to (excluding) 6.4.1.1
+          *cpe:2.3:a:cisco:network_services_orchestrator:*:*:*:*:*:*:*:* versions from (including) 6.4.2 up to (excluding) 6.4.4.1
+   - Added CPE Configuration: OR
+          *cpe:2.3:o:cisco:staros:*:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:smart_phy:*:*:*:*:*:*:*:* versions up to (excluding) 25.2
+          *cpe:2.3:a:cisco:ultra_services_platform:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:inode_manager:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:ultra_packet_core:-:*:*:*:*:*:*:*
+          *cpe:2.3:a:cisco:cloud_native_broadband_network_gateway:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03.1
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:a:cisco:optical_site_manager:*:*:*:*:*:*:*:* versions up to (excluding) 25.2.1
+     OR
+          cpe:2.3:h:cisco:ncs_1002:-:*:*:*:*:*:*:*
+          cpe:2.3:h:cisco:ncs_1004:-:*:*:*:*:*:*:*
+          cpe:2.3:h:cisco:ncs_1001:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:o:cisco:ncs_2000_shelf_virtualization_orchestrator_firmware:*:*:*:*:*:*:*:* versions up to (excluding) 25.1.1
+     OR
+          cpe:2.3:h:cisco:ncs_2000_shelf_virtualization_orchestrator_module:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:cisco:enterprise_nfv_infrastructure_software:*:*:*:*:*:*:*:* versions up to (excluding) 4.18
+          *cpe:2.3:a:cisco:ultra_cloud_core:*:*:*:*:*:*:*:* versions up to (excluding) 2025.03.1
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:o:cisco:rv160w_firmware:-:*:*:*:*:*:*:*
+     OR
+          cpe:2.3:h:cisco:rv160w:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:o:cisco:rv260_firmware:-:*:*:*:*:*:*:*
+     OR
+          cpe:2.3:h:cisco:rv260:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:o:cisco:rv160_firmware:-:*:*:*:*:*:*:*
+     OR
+          cpe:2.3:h:cisco:rv160:-:*:*:*:*:*:*:*
+   - Added CPE Configuration: AND
+     OR
+          *cpe:2.3:o:cisco:rv260p_firmware:-:*:*:*:*:*:*:*
+     OR
+          cpe:2.3:h:cisco:rv260p:-:*:*:*:*:*:*:*
+   ... (5 more detail items)
+10. 2025-06-11T21:15:21.013 | Initial Analysis | source=nvd@nist.gov | changeId=A8FA28DE-4DF9-44F7-9843-D538F1A59111
+   - Added CPE Configuration: OR
+          *cpe:2.3:a:erlang:erlang/otp:*:*:*:*:*:*:*:* versions up to (excluding) 25.3.2.20
+          *cpe:2.3:a:erlang:erlang/otp:*:*:*:*:*:*:*:* versions from (including) 26.0 up to (excluding) 26.2.5.11
+          *cpe:2.3:a:erlang:erlang/otp:*:*:*:*:*:*:*:* versions from (including) 27.0 up to (excluding) 27.3.3
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/04/16/2 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/04/18/1 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/04/18/2 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/04/18/6 Types: Mailing List
+   - Added Reference Type: CVE: http://www.openwall.com/lists/oss-security/2025/04/19/1 Types: Mailing List
+   - Added Reference Type: GitHub, Inc.: https://github.com/erlang/otp/commit/0fcd9c56524b28615e8ece65fc0c3f66ef6e4c12 Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/erlang/otp/commit/6eef04130afc8b0ccb63c9a0d8650209cf54892f Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/erlang/otp/commit/b1924d37fd83c070055beb115d5d6a6a9490b891 Types: Patch
+   - Added Reference Type: GitHub, Inc.: https://github.com/erlang/otp/security/advisories/GHSA-37cp-fgq5-7wc2 Types: Vendor Advisory
+   ... (2 more detail items)
+11. 2025-06-10T01:00:02.273 | CVE CISA KEV Update | source=9119a7d8-5eab-497f-8521-727c672e3725 | changeId=2CAACF50-5C91-4F23-9C3D-1781C33B7EAC
+   - Added Date Added: 2025-06-09
+   - Added Due Date: 2025-06-30
+   - Added Required Action: Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+   - Added Vulnerability Name: Erlang Erlang/OTP SSH Server Missing Authentication for Critical Function Vulnerability
+12. 2025-04-25T23:15:16.993 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=646EC291-00C1-491C-A7E0-DB2B92522C37
+   - Added Reference: https://security.netapp.com/advisory/ntap-20250425-0001/
+13. 2025-04-21T17:15:24.330 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=8FEE10B1-FE7E-47F3-A76D-F97853D11533
+   - Added Reference: https://github.com/ProDefense/CVE-2025-32433/blob/main/CVE-2025-32433.py
+14. 2025-04-19T16:15:14.003 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=56CC8142-6612-4CBE-A84F-EAC4D92CBF6E
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/04/19/1
+15. 2025-04-19T02:15:13.027 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=FB0FA0B1-09E1-41D5-B447-9A500F30CB12
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/04/18/6
+16. 2025-04-18T18:15:53.510 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=B0452DCE-199A-4E94-ADB4-F7AC2F1542D1
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/04/18/2
+17. 2025-04-18T05:15:33.407 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3EA9CC69-4E83-4263-9ECF-FB5C8AFFF29F
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/04/18/1
+18. 2025-04-16T22:15:14.373 | New CVE Received | source=security-advisories@github.com | changeId=0F73548C-2B98-42EB-AADB-CD6FD3B6B14B
+   - Added Description: Erlang/OTP is a set of libraries for the Erlang programming language. Prior to versions OTP-27.3.3, OTP-26.2.5.11, and OTP-25.3.2.20, a SSH server may allow an attacker to perform unauthenticated remote code execution (RCE). By exploiting a flaw in SSH protocol message handling, a malicious actor could gain unauthorized access to affected systems and execute arbitrary commands without valid credentials. This issue is patched in versions OTP-27.3.3, OTP-26.2.5.11, and OTP-25.3.2.20. A temporary workaround involves disabling the SSH server or to prevent access via firewall rules.
+   - Added CVSS V3.1: AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H
+   - Added CWE: CWE-306
+   - Added Reference: https://github.com/erlang/otp/commit/0fcd9c56524b28615e8ece65fc0c3f66ef6e4c12
+   - Added Reference: https://github.com/erlang/otp/commit/6eef04130afc8b0ccb63c9a0d8650209cf54892f
+   - Added Reference: https://github.com/erlang/otp/commit/b1924d37fd83c070055beb115d5d6a6a9490b891
+   - Added Reference: https://github.com/erlang/otp/security/advisories/GHSA-37cp-fgq5-7wc2
+19. 2025-04-16T22:15:14.373 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=1B696D2A-C4CB-46BB-830E-4CF28CFA22FB
+   - Added Reference: http://www.openwall.com/lists/oss-security/2025/04/16/2
+
+
+Comment with CVE: These are being deprecated due to a known remote code execution vulnerability (CVE-2022-30190) that posed a significant security risk.
+Comment is created on 2025-09-23 00:58:16+00:00
+
+Link to comment: https://reddit.com/r/windows/comments/1nneg9y/why_is_windows_removing_troubleshooters_they_seem/nfp02o3/
+
+This comment is created 1209 days after the CVE is registered
+
+CVE registered date: 2022-06-01 20:15:07.983000+00:00
+
+CVE Change History:
+1. 2025-10-30T19:19:41.540 | Modified Analysis | source=nvd@nist.gov | changeId=655C891C-2AE0-4C40-8DED-DD8BA9EB1FCA
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190 Types: US Government Resource
+2. 2025-10-22T00:18:05.110 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=2FEB859F-7239-47D2-A3E9-2541B726B56F
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190
+3. 2025-10-21T20:19:08.360 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=5B8AA361-7E16-45BF-BAB3-4105D7D22218
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190 -> None
+4. 2025-10-21T19:19:42.720 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=7657550F-5E54-40D8-BD5C-A3FAE988A864
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190
+5. 2025-04-04T19:53:19.093 | Modified Analysis | source=nvd@nist.gov | changeId=26ED0C56-75E7-47A4-A052-7A6F251281A8
+   - Added CWE: NVD-CWE-noinfo
+   - Removed CWE: CWE-610 -> None
+   - Changed CPE Configuration: OR
+          *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+          *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+          *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+          *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+          *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770 -> OR
+          *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+          *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+          *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+          *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+          *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770
+   - Added Reference Type: Microsoft Corporation: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30190 Types: Vendor Advisory
+6. 2025-01-02T19:16:22.317 | CVE Modified | source=secure@microsoft.com | changeId=E7E3B69C-289C-453A-A3CE-96E4AC4F4964
+   - Changed Description: A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+ -> A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+   - Added Reference: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30190
+   - Removed Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html -> None
+   - Removed Reference: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 -> None
+   - Removed Reference Type: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html Types: Exploit, Third Party Advisory, VDB Entry -> None
+   - Removed Reference Type: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 Types: Patch, Vendor Advisory -> None
+7. 2024-11-21T07:02:20.193 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C727B1C-748A-463E-B708-B760300CC527
+   - Added Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html
+   - Added Reference: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190
+8. 2024-06-28T14:14:37.337 | Modified Analysis | source=nvd@nist.gov | changeId=24E1E2A3-B910-4A65-855A-FF0EAB01C696
+   - Changed Reference Type: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html No Types Assigned -> http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html Exploit, Third Party Advisory, VDB Entry
+   - Changed CPE Configuration: OR
+     *cpe:2.3:o:microsoft:windows_10:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:20h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h1:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1607:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1809:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:arm64:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:x64:*
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:* -> OR
+     *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+     *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+     *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+     *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+     *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+     *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+     *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+     *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+     *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770
+     *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+9. 2024-05-28T21:15:32.903 | CVE Modified | source=secure@microsoft.com | changeId=92390C65-BD7C-456A-876B-A4A1468E689B
+   - Changed Description: <p>A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.</p>
+<p>Please see the <a href="https://aka.ms/CVE-2022-30190-Guidance">MSRC Blog Entry</a> for important information about steps you can take to protect your system from this vulnerability.</p>
+ -> A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+
+10. 2024-05-14T10:33:38.883 | CVE Modified | source=secure@microsoft.com | changeId=D82940A8-E382-418E-92FA-7063C5181920
+11. 2023-12-20T22:15:27.167 | CVE Modified | source=secure@microsoft.com | changeId=7B5D5EEF-66E7-419F-A364-8A2D84BCA152
+   - Changed Description: Microsoft Windows Support Diagnostic Tool (MSDT) Remote Code Execution Vulnerability. -> <p>A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.</p>
+<p>Please see the <a href="https://aka.ms/CVE-2022-30190-Guidance">MSRC Blog Entry</a> for important information about steps you can take to protect your system from this vulnerability.</p>
+
+12. 2023-08-08T14:22:24.967 | CWE Remap | source=nvd@nist.gov | changeId=8009CB8A-0635-4722-925E-2D8981592457
+   - Changed CWE: NVD-CWE-noinfo
+ -> CWE-610
+
+13. 2022-06-07T18:15:11.853 | CVE Modified | source=secure@microsoft.com | changeId=97DF4CFA-345E-4EDF-B324-60433470F40B
+   - Added Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html [No Types Assigned]
+14. 2022-06-02T14:00:58.747 | Initial Analysis | source=nvd@nist.gov | changeId=A8173673-64ED-4AD6-B4D3-5F157828B50C
+   - Added CVSS V2 Metadata: Victim must voluntarily interact with attack mechanism
+   - Added CVSS V2: NIST (AV:N/AC:M/Au:N/C:C/I:C/A:C)
+   - Added CVSS V3.1: NIST AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+   - Changed Reference Type: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 No Types Assigned -> https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 Patch, Vendor Advisory
+   - Added CWE: NIST NVD-CWE-noinfo
+   - Added CPE Configuration: OR
+     *cpe:2.3:o:microsoft:windows_10:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:20h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h1:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1607:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1809:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:arm64:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:x64:*
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*
+
+
+Comment with CVE: Microsoft is migrating affected troubleshooters to a newer, cloud-based platform called 'Get Help'."
+
+[ Guidance for CVE-2022-30190 Microsoft Support Diagnostic Tool Vulnerability](https://www.microsoft.com/en-us/msrc/blog/2022/05/guidance-for-cve-2022-30190-microsoft-support-diagnostic-tool-vulnerability/)
+
+>A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word.
+Comment is created on 2025-09-23 00:58:16+00:00
+
+Link to comment: https://reddit.com/r/windows/comments/1nneg9y/why_is_windows_removing_troubleshooters_they_seem/nfp02o3/
+
+This comment is created 1209 days after the CVE is registered
+
+CVE registered date: 2022-06-01 20:15:07.983000+00:00
+
+CVE Change History:
+1. 2025-10-30T19:19:41.540 | Modified Analysis | source=nvd@nist.gov | changeId=655C891C-2AE0-4C40-8DED-DD8BA9EB1FCA
+   - Added Reference Type: CISA-ADP: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190 Types: US Government Resource
+2. 2025-10-22T00:18:05.110 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=2FEB859F-7239-47D2-A3E9-2541B726B56F
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190
+3. 2025-10-21T20:19:08.360 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=5B8AA361-7E16-45BF-BAB3-4105D7D22218
+   - Removed Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190 -> None
+4. 2025-10-21T19:19:42.720 | CVE Modified | source=134c704f-9b21-4f2e-91b3-4a467353bcc0 | changeId=7657550F-5E54-40D8-BD5C-A3FAE988A864
+   - Added Reference: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-30190
+5. 2025-04-04T19:53:19.093 | Modified Analysis | source=nvd@nist.gov | changeId=26ED0C56-75E7-47A4-A052-7A6F251281A8
+   - Added CWE: NVD-CWE-noinfo
+   - Removed CWE: CWE-610 -> None
+   - Changed CPE Configuration: OR
+          *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+          *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+          *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+          *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+          *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770 -> OR
+          *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+          *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+          *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+          *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+          *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+          *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+          *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+          *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+          *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770
+   - Added Reference Type: Microsoft Corporation: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30190 Types: Vendor Advisory
+6. 2025-01-02T19:16:22.317 | CVE Modified | source=secure@microsoft.com | changeId=E7E3B69C-289C-453A-A3CE-96E4AC4F4964
+   - Changed Description: A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+ -> A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+   - Added Reference: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2022-30190
+   - Removed Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html -> None
+   - Removed Reference: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 -> None
+   - Removed Reference Type: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html Types: Exploit, Third Party Advisory, VDB Entry -> None
+   - Removed Reference Type: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 Types: Patch, Vendor Advisory -> None
+7. 2024-11-21T07:02:20.193 | CVE Modified | source=af854a3a-2127-422b-91ae-364da2661108 | changeId=3C727B1C-748A-463E-B708-B760300CC527
+   - Added Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html
+   - Added Reference: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190
+8. 2024-06-28T14:14:37.337 | Modified Analysis | source=nvd@nist.gov | changeId=24E1E2A3-B910-4A65-855A-FF0EAB01C696
+   - Changed Reference Type: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html No Types Assigned -> http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html Exploit, Third Party Advisory, VDB Entry
+   - Changed CPE Configuration: OR
+     *cpe:2.3:o:microsoft:windows_10:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:20h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h1:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1607:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1809:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:arm64:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:x64:*
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:* -> OR
+     *cpe:2.3:o:microsoft:windows_10_1507:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.10240.19325
+     *cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+     *cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+     *cpe:2.3:o:microsoft:windows_10_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+     *cpe:2.3:o:microsoft:windows_10_21h1:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19043.1766
+     *cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19044.1766
+     *cpe:2.3:o:microsoft:windows_11_21h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.22000.739
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.14393.5192
+     *cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.17763.3046
+     *cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.20348.770
+     *cpe:2.3:o:microsoft:windows_server_20h2:*:*:*:*:*:*:*:* versions up to (excluding) 10.0.19042.1766
+9. 2024-05-28T21:15:32.903 | CVE Modified | source=secure@microsoft.com | changeId=92390C65-BD7C-456A-876B-A4A1468E689B
+   - Changed Description: <p>A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.</p>
+<p>Please see the <a href="https://aka.ms/CVE-2022-30190-Guidance">MSRC Blog Entry</a> for important information about steps you can take to protect your system from this vulnerability.</p>
+ -> A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.
+Please see the MSRC Blog Entry for important information about steps you can take to protect your system from this vulnerability.
+
+10. 2024-05-14T10:33:38.883 | CVE Modified | source=secure@microsoft.com | changeId=D82940A8-E382-418E-92FA-7063C5181920
+11. 2023-12-20T22:15:27.167 | CVE Modified | source=secure@microsoft.com | changeId=7B5D5EEF-66E7-419F-A364-8A2D84BCA152
+   - Changed Description: Microsoft Windows Support Diagnostic Tool (MSDT) Remote Code Execution Vulnerability. -> <p>A remote code execution vulnerability exists when MSDT is called using the URL protocol from a calling application such as Word. An attacker who successfully exploits this vulnerability can run arbitrary code with the privileges of the calling application. The attacker can then install programs, view, change, or delete data, or create new accounts in the context allowed by the user’s rights.</p>
+<p>Please see the <a href="https://aka.ms/CVE-2022-30190-Guidance">MSRC Blog Entry</a> for important information about steps you can take to protect your system from this vulnerability.</p>
+
+12. 2023-08-08T14:22:24.967 | CWE Remap | source=nvd@nist.gov | changeId=8009CB8A-0635-4722-925E-2D8981592457
+   - Changed CWE: NVD-CWE-noinfo
+ -> CWE-610
+
+13. 2022-06-07T18:15:11.853 | CVE Modified | source=secure@microsoft.com | changeId=97DF4CFA-345E-4EDF-B324-60433470F40B
+   - Added Reference: http://packetstormsecurity.com/files/167438/Microsoft-Office-Word-MSDTJS-Code-Execution.html [No Types Assigned]
+14. 2022-06-02T14:00:58.747 | Initial Analysis | source=nvd@nist.gov | changeId=A8173673-64ED-4AD6-B4D3-5F157828B50C
+   - Added CVSS V2 Metadata: Victim must voluntarily interact with attack mechanism
+   - Added CVSS V2: NIST (AV:N/AC:M/Au:N/C:C/I:C/A:C)
+   - Added CVSS V3.1: NIST AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H
+   - Changed Reference Type: https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 No Types Assigned -> https://portal.msrc.microsoft.com/en-US/security-guidance/advisory/CVE-2022-30190 Patch, Vendor Advisory
+   - Added CWE: NIST NVD-CWE-noinfo
+   - Added CPE Configuration: OR
+     *cpe:2.3:o:microsoft:windows_10:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:20h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h1:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:21h2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1607:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_10:1809:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:arm64:*
+     *cpe:2.3:o:microsoft:windows_11:-:*:*:*:*:*:x64:*
+     *cpe:2.3:o:microsoft:windows_7:-:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_rt_8.1:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:-:sp2:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*
+     *cpe:2.3:o:microsoft:windows_server_2022:-:*:*:*:*:*:*:*
+
 

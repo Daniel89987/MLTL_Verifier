@@ -461,7 +461,9 @@ def reddit_posts(name, data):
 			found_sub = True
 			
 			#Check the post title for CVE mentions
-			post_permalink = time.get("permalink", "")
+			post_permalink = time.get("url", "")
+			
+			
 			check_title_for_cves(time["title"], time["created_utc"], post_permalink, time["redditId"])
 			
 			if "comments" in time:
@@ -511,7 +513,7 @@ if __name__ == "__main__":
 	name_api = "https://releasetrain.io/api/reddit/meta/subreddits"
 	info = requests.get(name_api)
 	
-	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=100")
+	response = requests.get("https://releasetrain.io/api/reddit/query/cve?q=CVE-&limit=200")
 	all_data = response.json()
 	
 	
